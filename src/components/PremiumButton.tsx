@@ -10,7 +10,13 @@ interface PremiumButtonProps {
   ariaLabel?: string;
 }
 
-export default function PremiumButton({ href, onClick, children, className = "", ariaLabel }: PremiumButtonProps) {
+export default function PremiumButton({
+  href,
+  onClick,
+  children,
+  className = "",
+  ariaLabel,
+}: PremiumButtonProps) {
   const content = (
     <>
       <span
@@ -19,9 +25,9 @@ export default function PremiumButton({ href, onClick, children, className = "",
           position: "relative",
           zIndex: 2,
           fontWeight: 600,
-          fontSize: "1.1rem",
-          color: "white",
-          marginRight: "0.2rem",
+          fontSize: "0.98rem",
+          color: "rgba(255, 255, 255, 0.94)",
+          letterSpacing: "-0.01em",
         }}
       >
         {children}
@@ -30,23 +36,23 @@ export default function PremiumButton({ href, onClick, children, className = "",
       <div
         className="premium-btn-circle"
         style={{
-          width: "42px",
-          height: "42px",
+          width: "36px",
+          height: "36px",
           borderRadius: "50%",
-          backgroundColor: "var(--accent-primary)",
+          background: "linear-gradient(135deg, #ff3b54 0%, #d9142c 100%)",
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
           marginLeft: "12px",
           position: "relative",
           zIndex: 2,
-          boxShadow: "0 0 15px rgba(255, 45, 70, 0.5)",
+          boxShadow: "inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 4px 12px rgba(255, 45, 70, 0.35)",
           flexShrink: 0,
         }}
       >
         <svg
-          width="18"
-          height="18"
+          width="16"
+          height="16"
           viewBox="0 0 24 24"
           fill="none"
           stroke="#ffffff"

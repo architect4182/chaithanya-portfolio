@@ -50,7 +50,7 @@ export default function AboutSection() {
             </motion.p>
           </div>
 
-          <div style={{ width: "1px", backgroundColor: "rgba(255, 50, 75, 0.2)", flexShrink: 0, display: "block", alignSelf: "stretch" }} className="about-divider"></div>
+          <div style={{ width: "1px", background: "linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.14), transparent)", flexShrink: 0, display: "block", alignSelf: "stretch" }} className="about-divider"></div>
 
           {/* Code Terminal Manifest Window */}
           <motion.div
@@ -58,18 +58,19 @@ export default function AboutSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.2 }}
-            whileHover={{ y: -4 }}
+            whileHover={{ y: -5 }}
+            className="glass-panel"
             style={{
               flex: "1 1 300px",
               minWidth: 0,
               maxWidth: "540px",
               width: "100%",
-              backgroundColor: "rgba(18, 5, 10, 0.72)",
-              backdropFilter: "blur(20px)",
-              WebkitBackdropFilter: "blur(20px)",
-              border: "1px solid rgba(255, 60, 90, 0.18)",
-              borderRadius: "20px",
-              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.8), inset 0 1px 1px rgba(255, 255, 255, 0.1)",
+              background: "linear-gradient(155deg, rgba(255, 255, 255, 0.065) 0%, rgba(255, 255, 255, 0.02) 45%, rgba(12, 10, 14, 0.65) 100%)",
+              backdropFilter: "blur(28px) saturate(145%)",
+              WebkitBackdropFilter: "blur(28px) saturate(145%)",
+              border: "1px solid rgba(255, 255, 255, 0.11)",
+              borderRadius: "24px",
+              boxShadow: "0 28px 56px -14px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(255, 255, 255, 0.2)",
               overflow: "hidden",
               fontFamily: "var(--font-geist-mono), monospace",
             }}
@@ -195,7 +196,7 @@ export default function AboutSection() {
       </motion.section>
 
       {/* Section Divider */}
-      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(255, 50, 75, 0.3), transparent)", margin: "0 0 6rem 0" }} />
+      <div style={{ height: "1px", background: "linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.12), transparent)", margin: "0 5% 4rem 5%" }} />
     </>
   );
 }

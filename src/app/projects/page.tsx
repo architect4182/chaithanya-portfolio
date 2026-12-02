@@ -5,66 +5,99 @@ import Navbar from "@/components/Navbar";
 import FloatingDock from "@/components/FloatingDock";
 import ProjectVideo from "@/components/ProjectVideo";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
 import { useState } from "react";
 import { allProjects } from "@/data/projects";
 
 export default function ProjectsPage() {
   const [filter, setFilter] = useState("All");
 
-  const filteredProjects = filter === "All"
-    ? allProjects
-    : allProjects.filter(p => p.filterCategories.includes(filter));
+  const filteredProjects =
+    filter === "All"
+      ? allProjects
+      : allProjects.filter((p) => p.filterCategories.includes(filter));
 
   const filters = ["All", "RealTime", "Data Analytics", "UI/UX", "Motion Design", "Products", "API Keys"];
 
   return (
     <>
       <FloatingDock />
-      <div style={{ padding: "1rem 5% 0 5%" }}>
+      <div style={{ padding: "1.5rem 5% 0 5%" }}>
         <Navbar />
       </div>
 
       <motion.section
-        initial={{ y: 50, opacity: 0 }}
+        initial={{ y: 36, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
         className="section-container"
-        style={{ minHeight: "60vh", paddingTop: "0rem" }}
+        style={{ minHeight: "60vh", paddingTop: "1.5rem" }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "3rem", flexWrap: "wrap", gap: "2rem" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: "2.5rem", flexWrap: "wrap", gap: "2rem" }}>
           <div>
-            <h1 style={{ fontSize: "5rem", fontWeight: 700, marginBottom: "1.5rem", background: "linear-gradient(180deg, #ffffff 40%, #ffa8b8 100%)", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Projects</h1>
-            <p style={{ color: "var(--text-muted)", fontSize: "1.2rem", maxWidth: "450px", lineHeight: "1.6" }}>
-              Building products that combine engineering,<br />design and analytics.
+            <span style={{ color: "var(--accent-primary)", fontWeight: 600, fontSize: "0.9rem", textTransform: "uppercase", letterSpacing: "1px" }}>
+              Archive
+            </span>
+            <h1
+              style={{
+                fontSize: "clamp(2.8rem, 6vw, 4.8rem)",
+                fontWeight: 700,
+                marginTop: "0.4rem",
+                marginBottom: "1rem",
+                letterSpacing: "-0.03em",
+                background: "linear-gradient(180deg, #ffffff 40%, #ffa8b8 100%)",
+                WebkitBackgroundClip: "text",
+                WebkitTextFillColor: "transparent",
+              }}
+            >
+              Projects
+            </h1>
+            <p style={{ color: "var(--text-muted)", fontSize: "1.1rem", maxWidth: "480px", lineHeight: "1.6" }}>
+              Building products that combine engineering, design and analytics.
             </p>
           </div>
         </div>
 
-        <div style={{ height: "1px", background: "rgba(255, 50, 75, 0.2)", marginBottom: "3rem", width: "100%" }}></div>
+        <div style={{ height: "1px", background: "rgba(255, 255, 255, 0.08)", marginBottom: "2rem", width: "100%" }} />
 
-        <div className="filter-nav">
-          {filters.map(f => (
-            <button
-              key={f}
-              onClick={() => setFilter(f)}
-              className={`filter-btn ${filter === f ? 'active' : ''}`}
-            >
-              {f}
-            </button>
-          ))}
+        <div className="filter-nav glass-filter-bar">
+          {filters.map((f) => {
+            const isActive = filter === f;
+            return (
+              <button
+                key={f}
+                onClick={() => setFilter(f)}
+                className={`filter-btn ${isActive ? "active" : ""}`}
+                style={{ position: "relative" }}
+              >
+                {isActive && (
+                  <motion.span
+                    layoutId="project-filter-glass"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="filter-pill-indicator"
+                  />
+                )}
+                <span style={{ position: "relative", zIndex: 2 }}>{f}</span>
+              </button>
+            );
+          })}
         </div>
 
-        <div className="projects-grid-3">
-          <AnimatePresence mode="popLayout">
-            {filteredProjects.map((project, i) => (
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={filter}
+            initial={{ opacity: 0, y: 14, filter: "blur(8px)" }}
+            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+            exit={{ opacity: 0, y: -10, filter: "blur(8px)" }}
+            transition={{ duration: 0.32, ease: [0.16, 1, 0.3, 1] }}
+            className="projects-grid-3"
+          >
+            {filteredProjects.map((project, index) => (
               <motion.div
                 key={project.title}
                 className="project-wrapper"
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
+                initial={{ opacity: 0, y: 12 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.35, delay: Math.min(index * 0.04, 0.24), ease: [0.16, 1, 0.3, 1] }}
                 style={{
                   display: "flex",
                   flexDirection: "column",
@@ -82,46 +115,52 @@ export default function ProjectsPage() {
                     contain: "paint",
                   }}
                 >
-                  <div style={{ position: "absolute", top: 0, left: 0, width: "100%", height: "100%", backgroundImage: `url(${project.image})`, backgroundSize: "cover", backgroundPosition: "center", zIndex: 0 }} />
+                  <div
+                    className="project-media-bg"
+                    style={{
+                      position: "absolute",
+                      top: 0,
+                      left: 0,
+                      width: "100%",
+                      height: "100%",
+                      backgroundImage: `url(${project.image})`,
+                      backgroundSize: "cover",
+                      backgroundPosition: "center",
+                      zIndex: 0,
+                    }}
+                  />
 
                   {project.video && (
-                    <ProjectVideo
-                      src={project.video}
-                      poster={project.image}
-                    />
+                    <ProjectVideo src={project.video} poster={project.image} />
                   )}
                   <div className="project-links desktop-links-only">
-                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: "0.5rem 1.5rem", whiteSpace: "nowrap" }}>
-                      Live Demo
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="glass-action-btn glass-action-primary">
+                      Live Demo ↗
                     </a>
-                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: "0.5rem 1.5rem", background: "rgba(255, 45, 70, 0.15)", color: "#fff", border: "1px solid rgba(255, 50, 75, 0.35)", whiteSpace: "nowrap" }}>
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="glass-action-btn">
                       GitHub
                     </a>
                   </div>
                 </div>
 
-                <div className="project-info" style={{ marginTop: "1.25rem" }}>
-                  <h3 style={{ color: "var(--text-white)", fontSize: "1.5rem", fontWeight: 700, margin: 0, marginBottom: "0.25rem" }}>{project.title}</h3>
-                  <p style={{ color: "var(--text-muted)", margin: 0, fontSize: "1rem" }}>{project.category}</p>
-                  {project.techStack && (
-                    <p style={{ color: "var(--accent-primary)", fontSize: "0.85rem", fontWeight: 500, margin: 0, marginTop: "0.5rem" }}>{project.techStack}</p>
-                  )}
+                <div className="project-info" style={{ marginTop: "0.95rem" }}>
+                  <h3 style={{ color: "var(--text-white)", fontSize: "1.35rem", fontWeight: 700, marginTop: 0, marginBottom: 0, letterSpacing: "-0.02em" }}>
+                    {project.title}
+                  </h3>
                 </div>
 
-                <div className="project-links-mobile" style={{ marginTop: "1rem" }}>
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: "0.5rem 1.5rem", whiteSpace: "nowrap" }}>
-                    Live Demo
+                <div className="project-links-mobile" style={{ marginTop: "0.85rem" }}>
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="glass-action-btn glass-action-primary">
+                    Live Demo ↗
                   </a>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="btn-primary" style={{ padding: "0.5rem 1.5rem", background: "rgba(255, 45, 70, 0.15)", color: "#fff", border: "1px solid rgba(255, 50, 75, 0.35)", whiteSpace: "nowrap" }}>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="glass-action-btn">
                     GitHub
                   </a>
                 </div>
-
-                <div className="mobile-project-divider" />
               </motion.div>
             ))}
-          </AnimatePresence>
-        </div>
+          </motion.div>
+        </AnimatePresence>
       </motion.section>
       <Footer />
     </>

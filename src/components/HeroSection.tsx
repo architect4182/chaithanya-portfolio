@@ -1,77 +1,116 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, Variants, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, Variants, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import Navbar from "./Navbar";
 import { cn } from "@/lib/utils";
 
 export default function HeroSection() {
+  const heroRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ["start start", "end start"],
+  });
+
+  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const headlineOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.12]);
+  const headlineScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+
+  const badgeY = useTransform(scrollYProgress, [0, 1], [0, -105]);
+  const badgeRotate = useTransform(scrollYProgress, [0, 1], [0, -1.8]);
+  const badgeOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.1]);
+
+  const footerRowY = useTransform(scrollYProgress, [0, 1], [0, 32]);
+  const footerRowOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
 
   const staggerContainer: Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.2,
+        staggerChildren: 0.18,
       },
     },
   };
 
   const textVariant: Variants = {
-    hidden: { y: 50, opacity: 0 },
-    show: { y: 0, opacity: 1, transition: { duration: 0.8, ease: "easeOut" } },
+    hidden: { y: 40, opacity: 0 },
+    show: { y: 0, opacity: 1, transition: { duration: 0.75, ease: "easeOut" } },
   };
 
   return (
-    <div className="hero-wrapper">
+    <div ref={heroRef} className="hero-wrapper">
       <div className="hero-content-layer">
         <Navbar />
 
         <main className="hero-content">
           <div className="hero-main-row">
             <motion.div
-              variants={staggerContainer}
-              initial="hidden"
-              animate="show"
+              style={{
+                y: headlineY,
+                opacity: headlineOpacity,
+                scale: headlineScale,
+                transformOrigin: "left center",
+              }}
               className="headline-container"
             >
-              <motion.p variants={textVariant} className="greeting">
-                Hey, I&apos;m an
-              </motion.p>
-              <h1 className="headline" style={{ position: "relative", zIndex: 10 }}>
-                <CustomMorph />
-              </h1>
+              <motion.div
+                variants={staggerContainer}
+                initial="hidden"
+                animate="show"
+              >
+                <motion.p variants={textVariant} className="greeting">
+                  Hey, I&apos;m an
+                </motion.p>
+                <h1 className="headline" style={{ position: "relative", zIndex: 10 }}>
+                  <CustomMorph />
+                </h1>
+              </motion.div>
             </motion.div>
 
             <motion.div
-              initial={{ x: 50, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              transition={{ duration: 1, delay: 0.6, ease: "easeOut" }}
+              style={{
+                y: badgeY,
+                rotate: badgeRotate,
+                opacity: badgeOpacity,
+              }}
               className="supporting-container"
             >
-              <EngineersLogBadge />
+              <motion.div
+                initial={{ x: 50, opacity: 0 }}
+                animate={{ x: 0, opacity: 1 }}
+                transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
+              >
+                <EngineersLogBadge />
+              </motion.div>
             </motion.div>
           </div>
 
-
           <motion.div
-            initial="hidden"
-            whileInView="show"
-            viewport={{ once: true, margin: "-50px" }}
-            variants={staggerContainer}
-            className="services-container"
+            style={{
+              y: footerRowY,
+              opacity: footerRowOpacity,
+            }}
           >
-            {[
-              { num: "#01", title: "Java & Spring Boot" },
-              { num: "#02", title: "Angular, React & Next.js" },
-              { num: "#03", title: "Microservices Architecture" },
-              { num: "#04", title: "DevOps & CI/CD" },
-            ].map((service, index) => (
-              <motion.div key={index} variants={textVariant} className="service-item">
-                <span className="service-number">{service.num}</span>
-                <p className="service-title">{service.title}</p>
-              </motion.div>
-            ))}
+            <motion.div
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true, margin: "-50px" }}
+              variants={staggerContainer}
+              className="services-container"
+            >
+              {[
+                { num: "01", title: "Java & Spring Boot" },
+                { num: "02", title: "Angular, React & Next.js" },
+                { num: "03", title: "Microservices Architecture" },
+                { num: "04", title: "DevOps & CI/CD" },
+              ].map((service, index) => (
+                <motion.div key={index} variants={textVariant} className="service-item">
+                  <span className="service-number">{service.num}</span>
+                  <p className="service-title">{service.title}</p>
+                </motion.div>
+              ))}
+            </motion.div>
           </motion.div>
         </main>
       </div>
@@ -171,18 +210,18 @@ export function MorphText({
 export function EngineersLogBadge() {
   return (
     <motion.div
-      className="engineers-log-badge"
-      whileHover={{ y: -4, rotate: 0 }}
+      className="engineers-log-badge glass-panel"
+      whileHover={{ y: -5, rotate: 0 }}
       transition={{ type: "spring", stiffness: 300, damping: 20 }}
       style={{
         position: "relative",
-        backgroundColor: "rgba(18, 18, 22, 0.88)",
-        backdropFilter: "blur(16px)",
-        WebkitBackdropFilter: "blur(16px)",
-        border: "1px solid rgba(255, 255, 255, 0.08)",
-        borderRadius: "14px",
+        background: "linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 45%, rgba(12, 10, 14, 0.62) 100%)",
+        backdropFilter: "blur(28px) saturate(145%)",
+        WebkitBackdropFilter: "blur(28px) saturate(145%)",
+        border: "1px solid rgba(255, 255, 255, 0.12)",
+        borderRadius: "18px",
         padding: "1.75rem 1.6rem 1.3rem 1.6rem",
-        boxShadow: "0 20px 40px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.06)",
+        boxShadow: "0 24px 48px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.22)",
         width: "100%",
         transform: "rotate(0.5deg)",
       }}

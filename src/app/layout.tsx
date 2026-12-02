@@ -25,6 +25,7 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 import SmoothScroll from "../components/SmoothScroll";
+import GlassEnvironment from "../components/GlassEnvironment";
 
 export const metadata: Metadata = {
   title: "Chaithanya | Portfolio",
@@ -44,6 +45,7 @@ export default function RootLayout({
         <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Outfit:wght@300;400;600;700&family=Space+Grotesk:wght@300;500;700&display=swap" rel="stylesheet" />
       </head>
       <body>
+        <GlassEnvironment />
         <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>

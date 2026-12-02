@@ -120,16 +120,15 @@ export default function ExperienceSection() {
                   <h3>{exp.role}</h3>
                 </div>
 
-                <div className="exp-company" style={{ display: "flex", alignItems: "center", gap: "0.6rem", marginTop: "0.6rem", marginBottom: "1.25rem" }}>
+                <div className="exp-company" style={{ display: "flex", alignItems: "center", gap: "0.7rem", marginTop: "0.6rem", marginBottom: "1.4rem" }}>
                   <img
                     src={exp.logo}
                     alt={exp.company}
                     style={{
-                      height: "34px",
-                      width: "34px",
+                      height: "32px",
+                      width: "32px",
                       objectFit: "contain",
-                      borderRadius: "8px",
-                      backgroundColor: "rgba(25, 4, 8, 0.6)",
+                      borderRadius: "6px",
                     }}
                   />
                   <span style={{ color: "var(--text-white)", fontSize: "1.05rem", fontWeight: 600 }}>
@@ -149,7 +148,7 @@ export default function ExperienceSection() {
           </div>
         </div>
 
-        {/* Right Column: Minimal Credentials & AI Stack */}
+        {/* Right Column: Open Editorial Credentials & Ecosystem */}
         <motion.div
           className="experience-sidebar"
           initial={{ opacity: 0, y: 24 }}
@@ -158,11 +157,11 @@ export default function ExperienceSection() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           style={{ transform: "translateZ(0)" }}
         >
-          <div className="stat-card" style={{ gap: "0.9rem" }}>
-            <span className="stat-label" style={{ display: "block", marginBottom: "0.2rem" }}>
+          <div>
+            <span className="stat-label" style={{ display: "block", marginBottom: "1rem" }}>
               Verified Credentials
             </span>
-            <div style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
+            <div style={{ display: "flex", flexDirection: "column" }}>
               {credentials.map((cert) => (
                 <a
                   key={cert.title}
@@ -176,44 +175,36 @@ export default function ExperienceSection() {
                     alt={cert.title}
                     loading="lazy"
                     style={{
-                      width: "32px",
-                      height: "32px",
-                      borderRadius: "8px",
+                      width: "28px",
+                      height: "28px",
+                      borderRadius: "6px",
                       objectFit: "cover",
                       flexShrink: 0,
-                      backgroundColor: "rgba(25, 4, 8, 0.6)",
                     }}
                   />
                   <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ color: "var(--text-white)", fontSize: "0.9rem", fontWeight: 600, lineHeight: 1.3 }}>
+                    <div style={{ color: "var(--text-white)", fontSize: "0.92rem", fontWeight: 600, lineHeight: 1.3 }}>
                       {cert.title}
                     </div>
                     <div style={{ color: "var(--text-muted)", fontSize: "0.78rem", marginTop: "0.15rem" }}>
                       {cert.subtitle}
                     </div>
                   </div>
-                  <span style={{ color: "var(--text-muted)", fontSize: "0.9rem", flexShrink: 0 }}>↗</span>
+                  <span className="credential-arrow">↗</span>
                 </a>
               ))}
             </div>
           </div>
 
-          <div className="stat-card">
-            <span className="stat-label" style={{ marginBottom: "0.85rem", display: "block" }}>
+          <div style={{ paddingTop: "0.5rem" }}>
+            <span className="stat-label" style={{ marginBottom: "1rem", display: "block" }}>
               AI &amp; Design Ecosystem
             </span>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.85rem 1.35rem" }}>
               {aiTools.map((tool) => (
                 <div
                   key={tool.name}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.45rem",
-                    backgroundColor: "rgba(25, 4, 8, 0.6)",
-                    padding: "0.38rem 0.7rem",
-                    borderRadius: "8px",
-                  }}
+                  className="ai-inline-item"
                 >
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "center", width: "16px", height: "16px" }}>
                     {tool.slug ? (
@@ -238,7 +229,7 @@ export default function ExperienceSection() {
                       tool.icon
                     )}
                   </div>
-                  <span style={{ color: "var(--text-white)", fontSize: "0.82rem", fontWeight: 500 }}>
+                  <span style={{ color: "rgba(255, 255, 255, 0.85)", fontSize: "0.88rem", fontWeight: 500 }}>
                     {tool.name}
                   </span>
                 </div>
