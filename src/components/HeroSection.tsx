@@ -36,7 +36,7 @@ export default function HeroSection() {
               className="headline-container"
             >
               <motion.p variants={textVariant} className="greeting">
-                Hey, I'm a
+                Hey, I&apos;m an
               </motion.p>
               <h1 className="headline" style={{ position: "relative", zIndex: 10 }}>
                 <CustomMorph />
@@ -82,10 +82,9 @@ export default function HeroSection() {
 export function CustomMorph() {
   return (
     <MorphText
-      words={["FullStack Developer", "UI/UX Designer", "Data Analyst"]}
-      interval={2800}
+      words={["IT Analyst"]}
       subtext="Crafting Seamless Digital Experiences."
-      fontSize="var(--hero-morph-size, clamp(2.2rem, 4.2vw, 4.6rem))"
+      fontSize="var(--hero-morph-size, clamp(2.4rem, 5.5vw, 5.8rem))"
     />
   );
 }
@@ -114,6 +113,7 @@ export function MorphText({
   const [index, setIndex] = useState(0);
 
   useEffect(() => {
+    if (words.length <= 1) return;
     const timer = setInterval(() => {
       setIndex((prev) => (prev + 1) % words.length);
     }, interval);
@@ -277,9 +277,9 @@ export function EngineersLogBadge() {
         <div style={{ height: "1px", borderBottom: "1px dashed rgba(255, 255, 255, 0.07)" }} />
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem" }}>
-          <span style={{ color: "#71717a", flexShrink: 0 }}>Enterprise Client:</span>
+          <span style={{ color: "#71717a", flexShrink: 0 }}>Company:</span>
           <span style={{ color: "#e4e4e7", textAlign: "right", lineHeight: "1.3" }}>
-            Hanover Insurance (via NTT DATA)
+            NTT DATA
           </span>
         </div>
 
