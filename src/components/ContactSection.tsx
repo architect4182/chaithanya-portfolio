@@ -88,7 +88,7 @@ export default function ContactSection() {
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
             style={{
-              fontSize: "clamp(2.1rem, 4.8vw, 3.8rem)",
+              fontSize: "clamp(1.75rem, 4.8vw, 3.6rem)",
               fontWeight: 800,
               lineHeight: 1.15,
               letterSpacing: "-0.03em",
@@ -138,8 +138,9 @@ export default function ContactSection() {
               style={{
                 display: "inline-flex",
                 alignItems: "center",
-                gap: "1.25rem",
-                padding: "0.55rem 0.65rem 0.55rem 1.5rem",
+                gap: "clamp(0.75rem, 2.5vw, 1.25rem)",
+                padding: "0.5rem 0.55rem 0.5rem clamp(1rem, 3.5vw, 1.5rem)",
+                maxWidth: "100%",
                 borderRadius: "9999px",
                 background: "rgba(22, 22, 26, 0.6)",
                 backdropFilter: "blur(20px)",
@@ -151,7 +152,7 @@ export default function ContactSection() {
               }}
             >
               {/* Text Information */}
-              <div style={{ textAlign: "left" }}>
+              <div style={{ textAlign: "left", minWidth: 0 }}>
                 <span
                   style={{
                     display: "block",
@@ -169,11 +170,12 @@ export default function ContactSection() {
                 <span
                   style={{
                     display: "block",
-                    fontSize: "clamp(0.95rem, 2vw, 1.1rem)",
+                    fontSize: "clamp(0.84rem, 3.2vw, 1.1rem)",
                     fontWeight: 600,
                     color: "#ffffff",
                     letterSpacing: "-0.01em",
                     fontFamily: "var(--font-geist-sans), sans-serif",
+                    overflowWrap: "anywhere",
                   }}
                 >
                   {email}

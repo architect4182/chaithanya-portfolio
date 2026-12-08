@@ -19,7 +19,7 @@ export default function AboutSection() {
           <h2 className="section-title" style={{ marginBottom: "3rem", marginTop: "0.5rem" }}>The person behind the code</h2>
         </div>
 
-        <div style={{ display: "flex", gap: "3rem", alignItems: "center", flexWrap: "wrap" }}>
+        <div className="about-layout">
           <div style={{ flex: "1 1 300px", minWidth: 0, display: "flex", flexDirection: "column", gap: "1.5rem", color: "var(--text-muted)", fontSize: "1.1rem" }}>
             <motion.p
               initial={{ opacity: 0, y: 15 }}
@@ -100,8 +100,8 @@ export default function AboutSection() {
             </div>
 
             {/* Window Body */}
-            <div style={{ padding: "1.4rem 1.4rem 1.2rem 1.4rem" }}>
-              <div style={{ fontSize: "clamp(0.76rem, 1.6vw, 0.85rem)", lineHeight: "1.75" }}>
+            <div className="about-terminal-body">
+              <div style={{ fontSize: "clamp(0.7rem, 2.7vw, 0.85rem)", lineHeight: "1.75", overflowX: "auto" }}>
                 <div style={{ color: "#71717a", marginBottom: "0.6rem" }}>
                   // Engineering Blueprint Manifest
                 </div>

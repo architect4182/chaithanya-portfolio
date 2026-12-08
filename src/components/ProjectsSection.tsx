@@ -101,19 +101,21 @@ export default function ProjectsSection() {
                 </div>
               </div>
 
-              <div className="project-info" style={{ marginTop: "1rem" }}>
-                <h3 style={{ color: "var(--text-white)", fontSize: "1.4rem", fontWeight: 700, marginTop: 0, marginBottom: 0, letterSpacing: "-0.02em" }}>
-                  {project.title}
-                </h3>
-              </div>
+              <div className="project-footer">
+                <div className="project-info">
+                  <h3 style={{ color: "var(--text-white)", fontSize: "clamp(1.15rem, 2.2vw, 1.4rem)", fontWeight: 700, marginTop: 0, marginBottom: 0, letterSpacing: "-0.02em" }}>
+                    {project.title}
+                  </h3>
+                </div>
 
-              <div className="project-links-mobile" style={{ marginTop: "1rem" }}>
-                <a href={project.link} target="_blank" rel="noopener noreferrer" className="glass-action-btn glass-action-primary">
-                  Live Demo ↗
-                </a>
-                <a href={project.github} target="_blank" rel="noopener noreferrer" className="glass-action-btn">
-                  GitHub
-                </a>
+                <div className="project-links-mobile">
+                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="glass-action-btn glass-action-primary">
+                    Live Demo ↗
+                  </a>
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="glass-action-btn">
+                    GitHub
+                  </a>
+                </div>
               </div>
             </motion.div>
           ))}

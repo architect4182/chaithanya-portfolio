@@ -21,7 +21,7 @@ export default function ProjectsPage() {
   return (
     <>
       <FloatingDock />
-      <div style={{ padding: "1.5rem 5% 0 5%" }}>
+      <div className="projects-nav-container">
         <Navbar />
       </div>
 
@@ -143,19 +143,21 @@ export default function ProjectsPage() {
                   </div>
                 </div>
 
-                <div className="project-info" style={{ marginTop: "0.95rem" }}>
-                  <h3 style={{ color: "var(--text-white)", fontSize: "1.35rem", fontWeight: 700, marginTop: 0, marginBottom: 0, letterSpacing: "-0.02em" }}>
-                    {project.title}
-                  </h3>
-                </div>
+                <div className="project-footer">
+                  <div className="project-info">
+                    <h3 style={{ color: "var(--text-white)", fontSize: "clamp(1.1rem, 2.2vw, 1.35rem)", fontWeight: 700, marginTop: 0, marginBottom: 0, letterSpacing: "-0.02em" }}>
+                      {project.title}
+                    </h3>
+                  </div>
 
-                <div className="project-links-mobile" style={{ marginTop: "0.85rem" }}>
-                  <a href={project.link} target="_blank" rel="noopener noreferrer" className="glass-action-btn glass-action-primary">
-                    Live Demo ↗
-                  </a>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="glass-action-btn">
-                    GitHub
-                  </a>
+                  <div className="project-links-mobile">
+                    <a href={project.link} target="_blank" rel="noopener noreferrer" className="glass-action-btn glass-action-primary">
+                      Live Demo ↗
+                    </a>
+                    <a href={project.github} target="_blank" rel="noopener noreferrer" className="glass-action-btn">
+                      GitHub
+                    </a>
+                  </div>
                 </div>
               </motion.div>
             ))}
