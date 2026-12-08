@@ -1,9 +1,15 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
-import { motion, Variants, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { useRef } from "react";
+import { motion, Variants, useScroll, useTransform } from "framer-motion";
 import Navbar from "./Navbar";
-import { cn } from "@/lib/utils";
+
+const ArrowUpRightSvg = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <line x1="7" y1="17" x2="17" y2="7" />
+    <polyline points="7 7 17 7 17 17" />
+  </svg>
+);
 
 export default function HeroSection() {
   const heroRef = useRef<HTMLDivElement>(null);
@@ -12,31 +18,75 @@ export default function HeroSection() {
     offset: ["start start", "end start"],
   });
 
-  const headlineY = useTransform(scrollYProgress, [0, 1], [0, -70]);
-  const headlineOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.12]);
-  const headlineScale = useTransform(scrollYProgress, [0, 1], [1, 0.96]);
+  const leftColY = useTransform(scrollYProgress, [0, 1], [0, -65]);
+  const leftColOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.12]);
 
-  const badgeY = useTransform(scrollYProgress, [0, 1], [0, -105]);
-  const badgeRotate = useTransform(scrollYProgress, [0, 1], [0, -1.8]);
-  const badgeOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.1]);
+  const visualY = useTransform(scrollYProgress, [0, 1], [0, -90]);
+  const visualOpacity = useTransform(scrollYProgress, [0, 0.82], [1, 0.15]);
 
   const footerRowY = useTransform(scrollYProgress, [0, 1], [0, -18]);
-  const footerRowOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
+  const footerRowOpacity = useTransform(scrollYProgress, [0, 0.68], [1, 0]);
 
   const staggerContainer: Variants = {
     hidden: { opacity: 0 },
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.18,
+        staggerChildren: 0.12,
       },
     },
   };
 
-  const textVariant: Variants = {
-    hidden: { y: 40, opacity: 0 },
-    show: { y: 0, opacity: 1, transition: { duration: 0.75, ease: "easeOut" } },
+  const itemVariant: Variants = {
+    hidden: { y: 28, opacity: 0 },
+    show: { y: 0, opacity: 1, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
   };
+
+  const capabilities = [
+    {
+      num: "01",
+      title: "Analysis & Business Solutions",
+      icon: (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10" />
+          <line x1="12" y1="20" x2="12" y2="4" />
+          <line x1="6" y1="20" x2="6" y2="14" />
+        </svg>
+      ),
+    },
+    {
+      num: "02",
+      title: "Java & Spring Boot",
+      icon: (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <polyline points="16 18 22 12 16 6" />
+          <polyline points="8 6 2 12 8 18" />
+        </svg>
+      ),
+    },
+    {
+      num: "03",
+      title: "SQL & Data Management",
+      icon: (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <ellipse cx="12" cy="5" rx="9" ry="3" />
+          <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3" />
+          <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5" />
+        </svg>
+      ),
+    },
+    {
+      num: "04",
+      title: "Enterprise Applications",
+      icon: (
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" />
+          <polyline points="3.27 6.96 12 12.01 20.73 6.96" />
+          <line x1="12" y1="22.08" x2="12" y2="12" />
+        </svg>
+      ),
+    },
+  ];
 
   return (
     <div ref={heroRef} className="hero-wrapper">
@@ -44,70 +94,80 @@ export default function HeroSection() {
         <Navbar />
 
         <main className="hero-content">
-          <div className="hero-main-row">
+          <div className="hero-main-row hero-split-grid">
+            {/* Left Typography & CTA Column */}
             <motion.div
               style={{
-                y: headlineY,
-                opacity: headlineOpacity,
-                scale: headlineScale,
-                transformOrigin: "left center",
+                y: leftColY,
+                opacity: leftColOpacity,
               }}
-              className="headline-container"
+              className="hero-left-col"
             >
-              <motion.div
-                variants={staggerContainer}
-                initial="hidden"
-                animate="show"
-              >
-                <motion.p variants={textVariant} className="greeting">
-                  Hey, I&apos;m an
+              <motion.div variants={staggerContainer} initial="hidden" animate="show">
+                <motion.div variants={itemVariant} className="hero-eyebrow">
+                  <span className="hero-eyebrow-line" />
+                  <span>HELLO, I&apos;M CHAITHANYA</span>
+                </motion.div>
+
+                <motion.h1 variants={itemVariant} className="hero-display-title">
+                  IT Analyst
+                </motion.h1>
+
+                <motion.p variants={itemVariant} className="hero-subtitle">
+                  Turning Business Requirements
+                  <br />
+                  Into <span className="hero-subtitle-accent">Technology Solutions.</span>
                 </motion.p>
-                <h1 className="headline" style={{ position: "relative", zIndex: 10 }}>
-                  <CustomMorph />
-                </h1>
+
+                <motion.p variants={itemVariant} className="hero-body-copy">
+                  Experienced in enterprise application development, backend engineering and business workflows.
+                </motion.p>
+
+                <motion.div variants={itemVariant} className="hero-cta-group">
+                  <a href="#projects" className="hero-btn-primary">
+                    <span>Explore My Work</span>
+                    <ArrowUpRightSvg />
+                  </a>
+                  <a href="#contact" className="hero-btn-secondary">
+                    Get In Touch
+                  </a>
+                </motion.div>
               </motion.div>
             </motion.div>
 
+            {/* Right 3D Orbital Globe + 4 Glass Cards */}
             <motion.div
               style={{
-                y: badgeY,
-                rotate: badgeRotate,
-                opacity: badgeOpacity,
+                y: visualY,
+                opacity: visualOpacity,
               }}
-              className="supporting-container"
+              className="hero-visual-col"
             >
-              <motion.div
-                initial={{ x: 50, opacity: 0 }}
-                animate={{ x: 0, opacity: 1 }}
-                transition={{ duration: 1, delay: 0.5, ease: "easeOut" }}
-              >
-                <EngineersLogBadge />
-              </motion.div>
+              <OrbitalArchitectureVisual />
             </motion.div>
           </div>
 
+          {/* Bottom 4 Numbered Capability Columns */}
           <motion.div
             style={{
               y: footerRowY,
               opacity: footerRowOpacity,
             }}
+            className="hero-bottom-strip-wrap"
           >
             <motion.div
               initial="hidden"
-              whileInView="show"
-              viewport={{ once: true, margin: "-50px" }}
+              animate="show"
               variants={staggerContainer}
-              className="services-container"
+              className="hero-bottom-strip"
             >
-              {[
-                { num: "01", title: "Java & Spring Boot" },
-                { num: "02", title: "Angular, React & Next.js" },
-                { num: "03", title: "Microservices Architecture" },
-                { num: "04", title: "DevOps & CI/CD" },
-              ].map((service, index) => (
-                <motion.div key={index} variants={textVariant} className="service-item">
-                  <span className="service-number">{service.num}</span>
-                  <p className="service-title">{service.title}</p>
+              {capabilities.map((cap) => (
+                <motion.div key={cap.num} variants={itemVariant} className="hero-cap-item">
+                  <span className="hero-cap-num">{cap.num}</span>
+                  <div className="hero-cap-row">
+                    <span className="hero-cap-icon">{cap.icon}</span>
+                    <span className="hero-cap-title">{cap.title}</span>
+                  </div>
                 </motion.div>
               ))}
             </motion.div>
@@ -118,256 +178,174 @@ export default function HeroSection() {
   );
 }
 
-export function CustomMorph() {
-  return (
-    <MorphText
-      words={["IT Analyst"]}
-      subtext="Crafting Seamless Digital Experiences."
-      fontSize="var(--hero-morph-size, clamp(2.4rem, 5.5vw, 5.8rem))"
-    />
-  );
-}
+function OrbitalArchitectureVisual() {
+  const barHeights = [22, 34, 28, 46, 38, 56, 68, 86];
 
-export interface MorphTextProps {
-  words?: string[];
-  interval?: number;
-  subtext?: string;
-  fontSize?: string;
-  fontFamily?: string;
-  className?: string;
-  textClassName?: string;
-  subtextClassName?: string;
-}
-
-export function MorphText({
-  words = ["DESIGN", "DEVELOP"],
-  interval = 2800,
-  subtext,
-  fontSize = "clamp(3rem, 15vw, 10rem)",
-  fontFamily = '"Space Grotesk", sans-serif',
-  className,
-  textClassName,
-  subtextClassName,
-}: MorphTextProps) {
-  const [index, setIndex] = useState(0);
-
-  useEffect(() => {
-    if (words.length <= 1) return;
-    const timer = setInterval(() => {
-      setIndex((prev) => (prev + 1) % words.length);
-    }, interval);
-    return () => clearInterval(timer);
-  }, [words.length, interval]);
-
-  return (
-    <div className={cn("morph-text-root", className)}>
-      <div
-        className={cn("morph-text-container", textClassName)}
-        style={{
-          fontSize,
-          fontWeight: 700,
-          fontFamily,
-          minHeight: "1.2em",
-          display: "flex",
-          alignItems: "center",
-          overflow: "hidden",
-        }}
-      >
-        <AnimatePresence mode="wait">
-          <motion.span
-            key={words[index]}
-            initial={{ y: 28, opacity: 0, filter: "blur(4px)" }}
-            animate={{ y: 0, opacity: 1, filter: "blur(0px)" }}
-            exit={{ y: -28, opacity: 0, filter: "blur(4px)" }}
-            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-            style={{
-              display: "inline-block",
-              whiteSpace: "nowrap",
-            }}
-          >
-            {words[index]}
-          </motion.span>
-        </AnimatePresence>
-      </div>
-
-      {subtext && (
-        <p
-          className={cn("morph-subtext", subtextClassName)}
-          style={{
-            fontSize: "1.2rem",
-            opacity: 0,
-            animation: "morph-fade-up 0.8s ease-out 0.4s forwards",
-            fontFamily,
-          }}
-        >
-          {subtext}
-        </p>
-      )}
-    </div>
-  );
-}
-
-export function EngineersLogBadge() {
   return (
     <motion.div
-      className="engineers-log-badge glass-panel"
-      whileHover={{ y: -5, rotate: 0 }}
-      transition={{ type: "spring", stiffness: 300, damping: 20 }}
-      style={{
-        position: "relative",
-        background: "linear-gradient(155deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.025) 45%, rgba(12, 10, 14, 0.62) 100%)",
-        backdropFilter: "blur(28px) saturate(145%)",
-        WebkitBackdropFilter: "blur(28px) saturate(145%)",
-        border: "1px solid rgba(255, 255, 255, 0.12)",
-        borderRadius: "18px",
-        padding: "1.75rem 1.6rem 1.3rem 1.6rem",
-        boxShadow: "0 24px 48px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.22)",
-        width: "100%",
-        transform: "rotate(0.5deg)",
-      }}
+      initial={{ opacity: 0, scale: 0.94 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
+      className="orbital-stage"
     >
-      {/* Brown Tape on top center */}
-      <div
-        style={{
-          position: "absolute",
-          top: "-11px",
-          left: "50%",
-          transform: "translateX(-50%)",
-          width: "clamp(72px, 20vw, 90px)",
-          height: "22px",
-          background: "linear-gradient(180deg, rgba(145, 100, 65, 0.72) 0%, rgba(105, 70, 42, 0.65) 100%)",
-          backdropFilter: "blur(4px)",
-          border: "1px solid rgba(180, 130, 90, 0.35)",
-          borderRadius: "2px",
-          boxShadow: "0 2px 5px rgba(0, 0, 0, 0.35)",
-          zIndex: 5,
-        }}
-      />
+      {/* Ambient Radial Backlight */}
+      <div className="orbital-glow" aria-hidden="true" />
 
-      {/* Header: // ENGINEER'S LOG and vol. 2025 */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          fontFamily: "var(--font-geist-mono), monospace",
-        }}
-      >
-        <span
-          style={{
-            color: "#f59e0b",
-            fontSize: "0.78rem",
-            fontWeight: 600,
-            letterSpacing: "0.08em",
-          }}
-        >
-          {"// ENGINEER'S LOG"}
-        </span>
-        <span
-          style={{
-            color: "#71717a",
-            fontSize: "0.74rem",
-            letterSpacing: "0.04em",
-          }}
-        >
-          vol. 2025
-        </span>
+      {/* SVG Connector Lines (Desktop/Tablet around centered globe) */}
+      <svg className="orbital-connectors" viewBox="0 0 760 500" fill="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="connLeft" x1="100%" y1="50%" x2="0%" y2="50%">
+            <stop offset="0%" stopColor="rgba(255, 85, 110, 0.72)" />
+            <stop offset="100%" stopColor="rgba(255, 65, 95, 0.22)" />
+          </linearGradient>
+          <linearGradient id="connRight" x1="0%" y1="50%" x2="100%" y2="50%">
+            <stop offset="0%" stopColor="rgba(255, 85, 110, 0.72)" />
+            <stop offset="100%" stopColor="rgba(255, 65, 95, 0.22)" />
+          </linearGradient>
+        </defs>
+        {/* Top-left filament */}
+        <path d="M 326 205 Q 272 172 224 156" stroke="url(#connLeft)" strokeWidth="1.2" />
+        <circle cx="224" cy="156" r="6" fill="rgba(255, 65, 95, 0.24)" />
+        <circle cx="224" cy="156" r="2.6" fill="#ff667e" />
+        {/* Bottom-left filament */}
+        <path d="M 326 274 Q 274 294 228 312" stroke="url(#connLeft)" strokeWidth="1.2" />
+        <circle cx="228" cy="312" r="6" fill="rgba(255, 65, 95, 0.24)" />
+        <circle cx="228" cy="312" r="2.6" fill="#ff667e" />
+        {/* Top-right filament */}
+        <path d="M 434 205 Q 488 174 536 160" stroke="url(#connRight)" strokeWidth="1.2" />
+        <circle cx="536" cy="160" r="6" fill="rgba(255, 65, 95, 0.24)" />
+        <circle cx="536" cy="160" r="2.6" fill="#ff667e" />
+        {/* Bottom-right filament */}
+        <path d="M 434 274 Q 488 296 534 316" stroke="url(#connRight)" strokeWidth="1.2" />
+        <circle cx="534" cy="316" r="6" fill="rgba(255, 65, 95, 0.24)" />
+        <circle cx="534" cy="316" r="2.6" fill="#ff667e" />
+      </svg>
+
+      {/* Center 3D Crimson-Obsidian Orbital Globe */}
+      <div className="orbital-globe-wrap" aria-hidden="true">
+        <img
+          src="/globe-hero.png"
+          alt=""
+          className="orbital-globe-img"
+        />
       </div>
 
-      {/* Divider */}
-      <div
-        style={{
-          height: "1px",
-          backgroundColor: "rgba(255, 255, 255, 0.06)",
-          margin: "0.75rem 0 1.25rem 0",
-        }}
-      />
-
-      {/* Script Quote */}
-      <p
-        style={{
-          fontFamily: "'Caveat', cursive, sans-serif",
-          fontSize: "clamp(1.15rem, 4vw, 1.38rem)",
-          lineHeight: "1.42",
-          color: "#f4f4f5",
-          letterSpacing: "0.02em",
-          marginBottom: "1.5rem",
-          fontWeight: 500,
-        }}
-      >
-        &ldquo;My standard is simple: when thousands of enterprise workers log in on Monday morning, everything must feel like warm butter.&rdquo;
-      </p>
-
-      {/* Details Table */}
-      <div
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          gap: "0.7rem",
-          fontFamily: "var(--font-geist-mono), monospace",
-          fontSize: "0.78rem",
-        }}
-      >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem" }}>
-          <span style={{ color: "#71717a", flexShrink: 0 }}>Main Weapons:</span>
-          <span style={{ color: "#e4e4e7", textAlign: "right" }}>Java 11/17, Spring, Angular, React</span>
+      {/* 4 Telemetry Frosted Glass Cards */}
+      <div className="orbital-cards-layer">
+        {/* Card 1: Development */}
+        <div className="orbital-card orbital-card-tl">
+          <div className="orbital-card-header">
+            <div className="orbital-card-title-group">
+              <span className="orbital-card-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="16 18 22 12 16 6" />
+                  <polyline points="8 6 2 12 8 18" />
+                </svg>
+              </span>
+              <div>
+                <div className="orbital-card-title">Development</div>
+                <div className="orbital-card-sub">Java · Spring Boot</div>
+              </div>
+            </div>
+            <span className="orbital-dots">•••</span>
+          </div>
+          <pre className="orbital-code">
+            <code>
+              <span className="code-accent">@RestController</span>
+              {"\n"}
+              <span className="code-muted">public class</span>{" "}
+              <span className="code-bright">ApiController</span> {"{\n"}
+              <span className="code-comment">  // Build. Scale. Deliver.</span>
+              {"\n}"}
+            </code>
+          </pre>
         </div>
 
-        <div style={{ height: "1px", borderBottom: "1px dashed rgba(255, 255, 255, 0.07)" }} />
-
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem" }}>
-          <span style={{ color: "#71717a", flexShrink: 0 }}>Company:</span>
-          <span style={{ color: "#e4e4e7", textAlign: "right", lineHeight: "1.3" }}>
-            NTT DATA
-          </span>
+        {/* Card 2: Data & Analysis */}
+        <div className="orbital-card orbital-card-tr">
+          <div className="orbital-card-header">
+            <div className="orbital-card-title-group">
+              <span className="orbital-card-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10" />
+                  <line x1="12" y1="20" x2="12" y2="4" />
+                  <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+              </span>
+              <div>
+                <div className="orbital-card-title">Data &amp; Analysis</div>
+                <div className="orbital-card-sub">SQL · Insights</div>
+              </div>
+            </div>
+            <span className="orbital-dots">•••</span>
+          </div>
+          <div className="orbital-chart">
+            {barHeights.map((h, idx) => (
+              <span key={idx} className="orbital-chart-bar" style={{ height: `${h}%` }} />
+            ))}
+          </div>
         </div>
 
-        <div style={{ height: "1px", borderBottom: "1px dashed rgba(255, 255, 255, 0.07)" }} />
-
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "1rem" }}>
-          <span style={{ color: "#71717a", flexShrink: 0 }}>Verified Badges:</span>
-          <a
-            href="https://skillsoft.digitalbadges.skillsoft.com/profile/chaithanyapedhagali653656/wallet"
-            target="_blank"
-            rel="noopener noreferrer"
-            style={{
-              color: "#f87171",
-              fontWeight: 600,
-              textDecoration: "none",
-              transition: "opacity 0.2s",
-            }}
-            onMouseEnter={(e) => (e.currentTarget.style.opacity = "0.8")}
-            onMouseLeave={(e) => (e.currentTarget.style.opacity = "1")}
-          >
-            200+ Credentials
-          </a>
+        {/* Card 3: Enterprise Systems */}
+        <div className="orbital-card orbital-card-bl">
+          <div className="orbital-card-header">
+            <div className="orbital-card-title-group">
+              <span className="orbital-card-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <circle cx="12" cy="5" r="2.5" />
+                  <circle cx="5" cy="19" r="2.5" />
+                  <circle cx="19" cy="19" r="2.5" />
+                  <path d="M12 7.5V12m0 0L6.5 16.8M12 12l5.5 4.8" />
+                </svg>
+              </span>
+              <div>
+                <div className="orbital-card-title">Enterprise Systems</div>
+                <div className="orbital-card-sub">Microservices · APIs</div>
+              </div>
+            </div>
+            <span className="orbital-dots">•••</span>
+          </div>
+          <div className="orbital-topology" aria-hidden="true">
+            <svg viewBox="0 0 180 56" className="orbital-topology-svg" fill="none">
+              <rect x="74" y="4" width="32" height="14" rx="3" stroke="#ff3d56" strokeWidth="1.2" fill="rgba(255,45,70,0.14)" />
+              <path d="M90 18 V28 M90 28 H32 V36 M90 28 V36 M90 28 H148 V36" stroke="rgba(255,90,110,0.55)" strokeWidth="1.2" />
+              <rect x="16" y="36" width="32" height="14" rx="3" stroke="rgba(255,70,95,0.55)" strokeWidth="1.2" fill="rgba(255,45,70,0.08)" />
+              <rect x="74" y="36" width="32" height="14" rx="3" stroke="rgba(255,70,95,0.55)" strokeWidth="1.2" fill="rgba(255,45,70,0.08)" />
+              <rect x="132" y="36" width="32" height="14" rx="3" stroke="rgba(255,70,95,0.55)" strokeWidth="1.2" fill="rgba(255,45,70,0.08)" />
+            </svg>
+          </div>
         </div>
-      </div>
 
-      {/* Bottom Divider */}
-      <div
-        style={{
-          height: "1px",
-          backgroundColor: "rgba(255, 255, 255, 0.06)",
-          margin: "1.2rem 0 0.85rem 0",
-        }}
-      />
-
-      {/* Footer: Crafted with caffeine & curiosity ☕ */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          fontFamily: "var(--font-geist-mono), monospace",
-        }}
-      >
-        <span style={{ color: "#71717a", fontSize: "0.72rem", letterSpacing: "0.02em" }}>
-          Crafted with caffeine &amp; curiosity
-        </span>
-        <span style={{ fontSize: "0.95rem" }} role="img" aria-label="coffee">
-          ☕
-        </span>
+        {/* Card 4: Architecture */}
+        <div className="orbital-card orbital-card-br">
+          <div className="orbital-card-header">
+            <div className="orbital-card-title-group">
+              <span className="orbital-card-icon">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                  <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                  <polyline points="2 17 12 22 22 17" />
+                  <polyline points="2 12 12 17 22 12" />
+                </svg>
+              </span>
+              <div>
+                <div className="orbital-card-title">Architecture</div>
+                <div className="orbital-card-sub">Scalable Solutions</div>
+              </div>
+            </div>
+            <span className="orbital-dots">•••</span>
+          </div>
+          <div className="orbital-cloud" aria-hidden="true">
+            <svg width="56" height="40" viewBox="0 0 64 46" fill="none">
+              <path
+                d="M19 38H47C53.6274 38 59 32.6274 59 26C59 19.776 54.262 14.6579 48.1912 14.0598C45.9255 6.99375 39.3077 2 31.5 2C21.835 2 14 9.83502 14 19.5C14 20.1173 14.032 20.7271 14.0942 21.3278C8.96935 22.3901 5 26.9422 5 32.4C5 35.4928 7.50721 38 10.6 38H19Z"
+                stroke="#ff3d56"
+                strokeWidth="1.6"
+                fill="rgba(255,45,70,0.08)"
+              />
+              <path d="M32 32V18M32 18L26.5 23.5M32 18L37.5 23.5" stroke="#ff5c72" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </div>
+        </div>
       </div>
     </motion.div>
   );
