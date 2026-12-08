@@ -159,10 +159,35 @@ export default function ProjectsPage() {
                   </div>
                 </div>
 
-                <div className="project-info" style={{ marginTop: "0.85rem" }}>
-                  <h3 style={{ color: "var(--text-white)", fontSize: "clamp(1.1rem, 2.2vw, 1.35rem)", fontWeight: 700, marginTop: 0, marginBottom: 0, letterSpacing: "-0.02em" }}>
-                    {project.title}
-                  </h3>
+                <div className="project-title-row">
+                  <div className="project-info">
+                    <h3 style={{ color: "var(--text-white)", fontSize: "clamp(1.08rem, 2.2vw, 1.35rem)", fontWeight: 700, marginTop: 0, marginBottom: 0, letterSpacing: "-0.02em" }}>
+                      {project.title}
+                    </h3>
+                  </div>
+
+                  <div className="project-touch-actions">
+                    <a
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="glass-icon-circle"
+                      aria-label={`${project.title} GitHub`}
+                      title="GitHub"
+                    >
+                      <GitHubIcon />
+                    </a>
+                    <a
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="glass-icon-circle glass-icon-circle-live"
+                      aria-label={`${project.title} Live Demo`}
+                      title="Live Demo"
+                    >
+                      <ArrowUpRightIcon />
+                    </a>
+                  </div>
                 </div>
               </motion.div>
             ))}
