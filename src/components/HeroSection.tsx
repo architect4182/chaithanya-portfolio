@@ -20,7 +20,7 @@ export default function HeroSection() {
   const badgeRotate = useTransform(scrollYProgress, [0, 1], [0, -1.8]);
   const badgeOpacity = useTransform(scrollYProgress, [0, 0.8], [1, 0.1]);
 
-  const footerRowY = useTransform(scrollYProgress, [0, 1], [0, 32]);
+  const footerRowY = useTransform(scrollYProgress, [0, 1], [0, -18]);
   const footerRowOpacity = useTransform(scrollYProgress, [0, 0.65], [1, 0]);
 
   const staggerContainer: Variants = {
