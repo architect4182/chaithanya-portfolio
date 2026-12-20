@@ -55,7 +55,7 @@ export default function ProjectVideo({ src, poster, style, className }: ProjectV
       loop
       muted
       playsInline
-      preload="none"
+      preload="metadata"
       poster={poster}
       className={className}
       style={{

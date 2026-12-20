@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef } from "react";
-import { motion, Variants, useScroll, useTransform } from "framer-motion";
+import { motion, Variants } from "framer-motion";
 import Navbar from "./Navbar";
 
 const ArrowUpRightSvg = () => (
@@ -12,34 +11,19 @@ const ArrowUpRightSvg = () => (
 );
 
 export default function HeroSection() {
-  const heroRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: heroRef,
-    offset: ["start start", "end start"],
-  });
-
-  const leftColY = useTransform(scrollYProgress, [0, 1], [0, -65]);
-  const leftColOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0.12]);
-
-  const visualY = useTransform(scrollYProgress, [0, 1], [0, -90]);
-  const visualOpacity = useTransform(scrollYProgress, [0, 0.82], [1, 0.15]);
-
-  const footerRowY = useTransform(scrollYProgress, [0, 1], [0, -18]);
-  const footerRowOpacity = useTransform(scrollYProgress, [0, 0.68], [1, 0]);
-
   const staggerContainer: Variants = {
-    hidden: { opacity: 0 },
+    hidden: { opacity: 1 },
     show: {
       opacity: 1,
       transition: {
-        staggerChildren: 0.12,
+        staggerChildren: 0.04,
       },
     },
   };
 
   const itemVariant: Variants = {
-    hidden: { y: 28, opacity: 0 },
-    show: { y: 0, opacity: 1, transition: { duration: 0.7, ease: [0.16, 1, 0.3, 1] } },
+    hidden: { y: 8, opacity: 1 },
+    show: { y: 0, opacity: 1, transition: { duration: 0.28, ease: [0.16, 1, 0.3, 1] } },
   };
 
   const capabilities = [
@@ -89,20 +73,14 @@ export default function HeroSection() {
   ];
 
   return (
-    <div ref={heroRef} className="hero-wrapper">
+    <div className="hero-wrapper">
       <div className="hero-content-layer">
         <Navbar />
 
         <main className="hero-content">
           <div className="hero-main-row hero-split-grid">
             {/* Left Typography & CTA Column */}
-            <motion.div
-              style={{
-                y: leftColY,
-                opacity: leftColOpacity,
-              }}
-              className="hero-left-col"
-            >
+            <div className="hero-left-col">
               <motion.div variants={staggerContainer} initial="hidden" animate="show">
                 <motion.div variants={itemVariant} className="hero-eyebrow">
                   <span className="hero-eyebrow-line" />
@@ -133,28 +111,16 @@ export default function HeroSection() {
                   </a>
                 </motion.div>
               </motion.div>
-            </motion.div>
+            </div>
 
             {/* Right 3D Orbital Globe + 4 Glass Cards */}
-            <motion.div
-              style={{
-                y: visualY,
-                opacity: visualOpacity,
-              }}
-              className="hero-visual-col"
-            >
+            <div className="hero-visual-col">
               <OrbitalArchitectureVisual />
-            </motion.div>
+            </div>
           </div>
 
           {/* Bottom 4 Numbered Capability Columns */}
-          <motion.div
-            style={{
-              y: footerRowY,
-              opacity: footerRowOpacity,
-            }}
-            className="hero-bottom-strip-wrap"
-          >
+          <div className="hero-bottom-strip-wrap">
             <motion.div
               initial="hidden"
               animate="show"
@@ -171,7 +137,7 @@ export default function HeroSection() {
                 </motion.div>
               ))}
             </motion.div>
-          </motion.div>
+          </div>
         </main>
       </div>
     </div>
@@ -182,12 +148,7 @@ function OrbitalArchitectureVisual() {
   const barHeights = [22, 34, 28, 46, 38, 56, 68, 86];
 
   return (
-    <motion.div
-      initial={{ opacity: 0, scale: 0.94 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.9, delay: 0.25, ease: [0.16, 1, 0.3, 1] }}
-      className="orbital-stage"
-    >
+    <div className="orbital-stage">
       {/* Ambient Radial Backlight */}
       <div className="orbital-glow" aria-hidden="true" />
 
@@ -226,6 +187,9 @@ function OrbitalArchitectureVisual() {
         <img
           src="/globe-hero.png"
           alt=""
+          loading="eager"
+          decoding="sync"
+          fetchPriority="high"
           className="orbital-globe-img"
         />
       </div>
@@ -347,6 +311,6 @@ function OrbitalArchitectureVisual() {
           </div>
         </div>
       </div>
-    </motion.div>
+    </div>
   );
 }

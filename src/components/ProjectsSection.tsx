@@ -41,7 +41,7 @@ export default function ProjectsSection() {
             Featured Work
           </span>
           <h2 className="section-title" style={{ marginBottom: 0, marginTop: "0.5rem" }}>
-            Selected Projects
+            From Pixels to Platforms
           </h2>
         </div>
         <Link

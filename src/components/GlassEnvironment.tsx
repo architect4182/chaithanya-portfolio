@@ -6,35 +6,38 @@ import { motion, useScroll, useSpring } from "framer-motion";
 export default function GlassEnvironment() {
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
-    stiffness: 180,
-    damping: 28,
+    stiffness: 280,
+    damping: 32,
     restDelta: 0.001,
   });
 
   const spotlightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    let frameId: number | null = null;
-    let latestX = 50;
-    let latestY = 20;
+    if (typeof window === "undefined") return;
+    if (!window.matchMedia("(hover: hover)").matches) return;
 
-    const handlePointerMove = (e: MouseEvent) => {
-      latestX = (e.clientX / window.innerWidth) * 100;
-      latestY = (e.clientY / window.innerHeight) * 100;
+    let frameId: number | null = null;
+    let latestX = 0;
+    let latestY = 0;
+
+    const handlePointerMove = (e: PointerEvent) => {
+      latestX = e.clientX - 280;
+      latestY = e.clientY - 280;
 
       if (frameId !== null) return;
       frameId = window.requestAnimationFrame(() => {
         if (spotlightRef.current) {
-          spotlightRef.current.style.setProperty("--mx", `${latestX}%`);
-          spotlightRef.current.style.setProperty("--my", `${latestY}%`);
+          spotlightRef.current.style.transform = `translate3d(${latestX}px, ${latestY}px, 0)`;
+          spotlightRef.current.style.opacity = "1";
         }
         frameId = null;
       });
     };
 
-    window.addEventListener("mousemove", handlePointerMove, { passive: true });
+    window.addEventListener("pointermove", handlePointerMove, { passive: true });
     return () => {
-      window.removeEventListener("mousemove", handlePointerMove);
+      window.removeEventListener("pointermove", handlePointerMove);
       if (frameId !== null) window.cancelAnimationFrame(frameId);
     };
   }, []);
@@ -54,10 +57,11 @@ export default function GlassEnvironment() {
           background: "linear-gradient(90deg, rgba(255, 255, 255, 0.3), #ff2d46, rgba(255, 255, 255, 0.85))",
           zIndex: 2000,
           pointerEvents: "none",
+          willChange: "transform",
         }}
       />
 
-      {/* Fixed Liquid Ambient Depth Backdrop */}
+      {/* Pre-baked GPU-composited Ambient Backdrop (zero heavy full-screen CSS blur repaints) */}
       <div className="ambient-canvas" aria-hidden="true">
         <div className="ambient-orb ambient-orb-1" />
         <div className="ambient-orb ambient-orb-2" />

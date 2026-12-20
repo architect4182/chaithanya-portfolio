@@ -1,33 +1,30 @@
 "use client";
 
-import { ReactLenis } from 'lenis/react';
-import 'lenis/dist/lenis.css';
-import { useState, useEffect } from 'react';
+import { useEffect } from "react";
 
+/**
+ * Uses native 120Hz OS compositor scrolling for zero frame-latency wheel and touch physics,
+ * with smooth in-page anchor navigation when clicking hash links.
+ */
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
-  const [mounted, setMounted] = useState(false);
-
   useEffect(() => {
-    setMounted(true);
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest("a");
+      if (!target) return;
+      const href = target.getAttribute("href");
+      if (!href || (!href.startsWith("#") && !href.startsWith("/#"))) return;
+      const id = href.replace(/^\/?#/, "");
+      if (!id) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      window.history.replaceState(null, "", `#${id}`);
+    };
+
+    document.addEventListener("click", handleAnchorClick);
+    return () => document.removeEventListener("click", handleAnchorClick);
   }, []);
 
-  if (!mounted) {
-    return <>{children}</>;
-  }
-
-  return (
-    <ReactLenis
-      root
-      options={{
-        lerp: 0.1,
-        wheelMultiplier: 1.0,
-        touchMultiplier: 1.2,
-        smoothWheel: true,
-        syncTouch: false,
-      }}
-    >
-      {children}
-    </ReactLenis>
-  );
+  return <>{children}</>;
 }
-
