@@ -42,6 +42,7 @@ export interface MobileAppProject {
   name: string;
   tagline: string;
   category: string;
+  filterCategories: string[];
   summary: string;
   problemStatement: string;
   uxSolution: string;
@@ -75,6 +76,7 @@ export const mobileApps: MobileAppProject[] = [
     name: "KYRO",
     tagline: "Cards & Payments Mobile Wallet",
     category: "FinTech Mobile UI/UX • iOS, Android & Web",
+    filterCategories: ["FinTech", "iOS & Android", "Expo"],
     summary:
       "A high-contrast FinTech wallet and virtual card platform engineered with Expo, NativeWind, and Zustand—combining instant virtual card issuance, granular security controls, and segmented spending telemetry.",
     problemStatement:
@@ -294,6 +296,7 @@ export const mobileApps: MobileAppProject[] = [
     name: "Crave",
     tagline: "Modern Food Delivery & Live Tracking",
     category: "Consumer Mobile Commerce • Expo Router",
+    filterCategories: ["Consumer", "iOS & Android", "Expo"],
     summary:
       "A crisp botanical-emerald food delivery experience built with Expo Router and React Native Reanimated—featuring visual discovery filters, deep dish customization, coupon checkout, and 4-stage live order tracking.",
     problemStatement:

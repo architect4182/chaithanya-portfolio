@@ -85,7 +85,7 @@ export default function MobileAppDetailView({ app, nextApp }: MobileAppDetailVie
           transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
           className="case-breadcrumb-row"
         >
-          <Link href="/#mobile-apps" className="case-back-pill" aria-label="Back to Mobile Apps">
+          <Link href="/mobile-apps" className="case-back-pill" aria-label="Back to Mobile Apps">
             <ArrowLeftIcon />
             <span>Back</span>
           </Link>

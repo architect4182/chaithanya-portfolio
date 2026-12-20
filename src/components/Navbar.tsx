@@ -15,7 +15,7 @@ const navItems = [
 
 const projectOptions = [
   { label: "Web Projects", sub: "From Pixels to Platforms", href: "/projects" },
-  { label: "Mobile Apps", sub: "From Pocket to Platform", href: "/#mobile-apps" },
+  { label: "Mobile Apps", sub: "From Pocket to Platform", href: "/mobile-apps" },
 ];
 
 export default function Navbar() {
