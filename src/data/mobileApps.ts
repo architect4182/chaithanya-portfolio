@@ -50,6 +50,7 @@ export interface MobileAppProject {
   accentHex: string;
   accentSecondaryHex: string;
   accentGlowRgba: string;
+  logoSrc: string;
   platforms: string[];
   techStack: string[];
   /**
@@ -85,6 +86,7 @@ export const mobileApps: MobileAppProject[] = [
     accentHex: "#C4B5FD",
     accentSecondaryHex: "#625595",
     accentGlowRgba: "rgba(196, 181, 253, 0.24)",
+    logoSrc: "/mobile/kyro-icon.png",
     platforms: ["iOS", "Android", "Expo Web"],
     techStack: [
       "Expo ~58.1",
@@ -264,22 +266,22 @@ export const mobileApps: MobileAppProject[] = [
     ],
     reviews: [
       {
-        author: "Rohan Kulkarni",
+        author: "Siddharth V.",
         role: "Product Designer",
         focus: "Card Stack & Controls",
         quote:
           "Honestly didn't expect a wallet UI to feel this calm. The dark card deck with those soft lavender highlights just works, and freezing a card right from the home screen beats digging through five settings menus.",
       },
       {
-        author: "Ananya Nair",
-        role: "iOS Beta Tester",
+        author: "Sneha Reddy",
+        role: "Beta Tester",
         focus: "Typography & Readability",
         quote:
           "Checking my balance and tapping Show Details for the CVV is effortless. Switching to monospace for the card digits was such a smart call—it looks crisp and nothing feels squished.",
       },
       {
-        author: "Vikramaditya Rao",
-        role: "Software Engineer",
+        author: "Kiran Patel",
+        role: "Backend Engineer",
         focus: "Dark Theme & Tab Bar",
         quote:
           "Finally a dark-mode finance app that sticks to real OLED black without harsh neon clutter everywhere. Even the floating bottom bar feels light and stays out of your way.",
@@ -303,6 +305,7 @@ export const mobileApps: MobileAppProject[] = [
     accentHex: "#218C5A",
     accentSecondaryHex: "#7ED9A2",
     accentGlowRgba: "rgba(33, 140, 90, 0.28)",
+    logoSrc: "/mobile/crave-icon.png",
     platforms: ["iOS", "Android", "Expo Router Web"],
     techStack: [
       "Expo ~58.1",
@@ -482,22 +485,22 @@ export const mobileApps: MobileAppProject[] = [
     ],
     reviews: [
       {
-        author: "Meera Subramanian",
+        author: "Divya K.",
         role: "Early Tester",
         focus: "Visual Calm & Food Cards",
         quote:
           "Most delivery apps scream at you with ten popups the second they open. Crave feels super relaxed—the soft mint background actually lets the food photography stand out.",
       },
       {
-        author: "Karthik Menon",
-        role: "Frontend Developer",
+        author: "Nikhil Verma",
+        role: "UI Engineer",
         focus: "Customization & Checkout",
         quote:
           "The checkout flow makes total sense. Watching the coupon discount and final total update as I add toppings or swap portions means there are zero surprises at payment.",
       },
       {
-        author: "Sana Sheikh",
-        role: "UX Researcher",
+        author: "Pooja Sharma",
+        role: "UX Designer",
         focus: "Live Home Widget",
         quote:
           "Having the live order card sitting right on the home screen saying '14 min away' is my favorite detail. You get your delivery status in one quick glance instead of jumping between screens.",

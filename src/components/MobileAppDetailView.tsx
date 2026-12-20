@@ -110,8 +110,21 @@ export default function MobileAppDetailView({ app, nextApp }: MobileAppDetailVie
               ))}
             </div>
 
-            <h1 className="case-hero-title">{app.name}</h1>
-            <p className="case-hero-tagline">{app.tagline}</p>
+            <div className="case-brand-lockup">
+              <img
+                src={app.logoSrc}
+                alt={`${app.name} app icon`}
+                width={68}
+                height={68}
+                loading="eager"
+                decoding="async"
+                className="case-app-logo"
+              />
+              <div>
+                <h1 className="case-hero-title">{app.name}</h1>
+                <p className="case-hero-tagline">{app.tagline}</p>
+              </div>
+            </div>
             <p className="case-hero-summary">{app.summary}</p>
 
             {/* Problem & UX Solution Bento Pair */}
@@ -417,11 +430,22 @@ export default function MobileAppDetailView({ app, nextApp }: MobileAppDetailVie
         {/* Next Mobile Case Study Banner */}
         <section className="case-next-wrap">
           <Link href={`/mobile-apps/${nextApp.slug}`} className="case-next-card">
-            <div>
-              <span className="case-eyebrow">Next Mobile Case Study</span>
-              <h3 className="case-next-title">
-                {nextApp.name} — {nextApp.tagline}
-              </h3>
+            <div className="case-next-brand">
+              <img
+                src={nextApp.logoSrc}
+                alt={`${nextApp.name} app icon`}
+                width={48}
+                height={48}
+                loading="lazy"
+                decoding="async"
+                className="mobile-app-logo"
+              />
+              <div>
+                <span className="case-eyebrow">Next Mobile Case Study</span>
+                <h3 className="case-next-title">
+                  {nextApp.name} — {nextApp.tagline}
+                </h3>
+              </div>
             </div>
             <span className="case-next-btn">
               <span>Explore {nextApp.name}</span>

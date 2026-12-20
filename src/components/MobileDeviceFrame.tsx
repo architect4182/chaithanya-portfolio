@@ -18,7 +18,9 @@ export default function MobileDeviceFrame({
 }: MobileDeviceFrameProps) {
   const isKyro = app.slug === "kyro";
   const displayCaption = caption ?? `${app.name} Home Screen`;
-  const showingScreenshot = Boolean(app.homeScreenshotSrc && !screenNumber);
+  const showingScreenshot = Boolean(
+    app.homeScreenshotSrc && (!screenNumber || screenNumber === "01"),
+  );
 
   return (
     <div

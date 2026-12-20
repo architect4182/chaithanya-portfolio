@@ -107,9 +107,20 @@ export default function MobileAppsSection() {
                 </div>
               </div>
 
-              <div className="mobile-showcase-heading">
-                <h3 className="mobile-showcase-title">{app.name}</h3>
-                <p className="mobile-showcase-tagline">{app.tagline}</p>
+              <div className="mobile-brand-lockup">
+                <img
+                  src={app.logoSrc}
+                  alt={`${app.name} app icon`}
+                  width={52}
+                  height={52}
+                  loading="eager"
+                  decoding="async"
+                  className="mobile-app-logo"
+                />
+                <div className="mobile-showcase-heading">
+                  <h3 className="mobile-showcase-title">{app.name}</h3>
+                  <p className="mobile-showcase-tagline">{app.tagline}</p>
+                </div>
               </div>
 
               <p className="mobile-showcase-desc">{app.summary}</p>

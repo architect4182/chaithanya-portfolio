@@ -18,27 +18,6 @@ const projectOptions = [
   { label: "Mobile Apps", sub: "From Pocket to Platform", href: "/#mobile-apps" },
 ];
 
-const ChevronDownIcon = ({ open }: { open: boolean }) => (
-  <svg
-    width="12"
-    height="12"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2.4"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    style={{
-      transform: open ? "rotate(180deg)" : "rotate(0deg)",
-      transition: "transform 0.2s ease",
-      opacity: 0.75,
-    }}
-  >
-    <polyline points="6 9 12 15 18 9" />
-  </svg>
-);
-
 export default function Navbar() {
   const pathname = usePathname();
   const [hovered, setHovered] = useState<string | null>(null);
@@ -106,10 +85,7 @@ export default function Navbar() {
                         className="nav-pill-indicator"
                       />
                     )}
-                    <span className="nav-pill-inner">
-                      {item.label}
-                      <ChevronDownIcon open={projectsOpen} />
-                    </span>
+                    <span className="nav-pill-inner">{item.label}</span>
                   </button>
 
                   <AnimatePresence>
@@ -193,10 +169,7 @@ export default function Navbar() {
                     className="nav-pill-indicator"
                   />
                 )}
-                <span className="nav-pill-inner">
-                  {item.label}
-                  <ChevronDownIcon open={projectsOpen} />
-                </span>
+                <span className="nav-pill-inner">{item.label}</span>
               </button>
             );
           }
