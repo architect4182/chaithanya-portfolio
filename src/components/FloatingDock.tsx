@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 
@@ -8,15 +8,37 @@ export default function FloatingDock() {
   const pathname = usePathname();
   const isHomePage = pathname === "/";
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [isInContact, setIsInContact] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const { scrollY } = useScroll();
 
+  const evaluateDockState = useCallback(
+    (latestScrollY: number) => {
+      setHasScrolled(latestScrollY > 420);
+
+      if (isHomePage && typeof document !== "undefined") {
+        const contactEl = document.getElementById("contact");
+        if (contactEl) {
+          const rect = contactEl.getBoundingClientRect();
+          setIsInContact(rect.top < window.innerHeight * 0.72);
+          return;
+        }
+      }
+      setIsInContact(false);
+    },
+    [isHomePage]
+  );
+
   useMotionValueEvent(scrollY, "change", (latest) => {
-    const shouldShow = latest > 420;
-    if (shouldShow !== hasScrolled) {
-      setHasScrolled(shouldShow);
-    }
+    evaluateDockState(latest);
   });
+
+  useEffect(() => {
+    evaluateDockState(window.scrollY);
+    const onResize = () => evaluateDockState(window.scrollY);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
+  }, [evaluateDockState]);
 
   const isVisible = !isHomePage || hasScrolled;
 
@@ -94,53 +116,75 @@ export default function FloatingDock() {
     },
   ];
 
+  const visibleDockItems = isInContact
+    ? allDockItems.filter((item) => item.id === "home")
+    : allDockItems;
+
   return (
     <div
       style={{
         position: "fixed",
         bottom: "calc(1rem + env(safe-area-inset-bottom, 0px))",
-        left: "50%",
-        transform: "translateX(-50%) translateZ(0)",
+        left: "clamp(1rem, 2.5vw, 1.75rem)",
+        transform: "translateZ(0)",
         zIndex: 1000,
         pointerEvents: isVisible ? "auto" : "none",
       }}
     >
       <motion.div
+        layout
         initial={{ y: 80, opacity: 0 }}
         animate={{ y: isVisible ? 0 : 80, opacity: isVisible ? 1 : 0 }}
-        transition={{ type: "spring", stiffness: 360, damping: 28 }}
+        transition={{
+          type: "spring",
+          stiffness: 360,
+          damping: 28,
+          layout: { type: "spring", stiffness: 420, damping: 32 },
+        }}
         className="glass-dock"
         onMouseLeave={() => setHoveredId(null)}
       >
-        {allDockItems.map((item) => (
-          <motion.a
-            key={item.id}
-            href={item.href}
-            target={item.target}
-            rel={item.target ? "noopener noreferrer" : undefined}
-            onMouseEnter={() => setHoveredId(item.id)}
-            whileHover={{ y: -5, scale: 1.16 }}
-            whileTap={{ scale: 0.92 }}
-            transition={{ type: "spring", stiffness: 450, damping: 24 }}
-            className="glass-dock-item"
-            title={item.name}
-          >
-            <AnimatePresence>
-              {hoveredId === item.id && (
-                <motion.span
-                  initial={{ opacity: 0, y: 6, scale: 0.9 }}
-                  animate={{ opacity: 1, y: 0, scale: 1 }}
-                  exit={{ opacity: 0, y: 4, scale: 0.9 }}
-                  transition={{ duration: 0.16 }}
-                  className="glass-dock-tooltip"
-                >
-                  {item.name}
-                </motion.span>
-              )}
-            </AnimatePresence>
-            {item.icon}
-          </motion.a>
-        ))}
+        <AnimatePresence initial={false} mode="popLayout">
+          {visibleDockItems.map((item) => (
+            <motion.a
+              key={item.id}
+              layout
+              href={item.href}
+              target={item.target}
+              rel={item.target ? "noopener noreferrer" : undefined}
+              onClick={(e) => {
+                if (isHomePage && item.id === "home") {
+                  e.preventDefault();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }}
+              onMouseEnter={() => setHoveredId(item.id)}
+              initial={{ opacity: 0, scale: 0.65 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.65 }}
+              whileHover={{ y: -5, scale: 1.16 }}
+              whileTap={{ scale: 0.92 }}
+              transition={{ type: "spring", stiffness: 450, damping: 24 }}
+              className="glass-dock-item"
+              title={item.name}
+            >
+              <AnimatePresence>
+                {hoveredId === item.id && (
+                  <motion.span
+                    initial={{ opacity: 0, y: 6, scale: 0.9 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, y: 4, scale: 0.9 }}
+                    transition={{ duration: 0.16 }}
+                    className="glass-dock-tooltip"
+                  >
+                    {item.name}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+              {item.icon}
+            </motion.a>
+          ))}
+        </AnimatePresence>
       </motion.div>
     </div>
   );
