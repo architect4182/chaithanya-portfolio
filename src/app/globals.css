@@ -3554,3 +3554,109 @@ body {
         margin-bottom: 3rem;
     }
 }
+
+/* =========================================================
+   Floating 3D Venom Goo "Let's Collab" Button
+   ========================================================= */
+:root {
+    --venom-right: 124px;
+    --venom-bottom: 62px;
+    --venom-w: 680px;
+    --venom-h: 560px;
+}
+
+.venom-frame {
+    position: fixed;
+    right: calc(var(--venom-right) - var(--venom-w) / 2);
+    bottom: calc(var(--venom-bottom) - var(--venom-h) / 2);
+    z-index: 950;
+    width: min(var(--venom-w), 100vw);
+    height: var(--venom-h);
+    border: 0;
+    background: transparent;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+    -webkit-mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+    mask-image: radial-gradient(closest-side, #000 72%, transparent 100%);
+}
+
+html.goo-ready .venom-frame {
+    opacity: 1;
+}
+
+.venom-hit {
+    position: fixed;
+    z-index: 951;
+    right: var(--venom-right);
+    bottom: var(--venom-bottom);
+    transform: translate(50%, 50%);
+    display: grid;
+    place-items: center;
+    height: 60px;
+    padding: 0 30px;
+    border-radius: 999px;
+    text-decoration: none;
+    color: #e9e9ea;
+    font-family: var(--font-geist-sans), var(--primary-font), sans-serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    background:
+        radial-gradient(60% 50% at 50% 110%, rgba(255, 255, 255, 0.16), transparent 70%),
+        linear-gradient(180deg, #3a3a3a 0%, #111 24%, #000 58%, #0b0b0b 82%, #262626 100%);
+    box-shadow:
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -1.5px 1px rgba(255, 255, 255, 0.18),
+        inset 0 0 0 1.5px #000,
+        0 0 0 1px rgba(251, 249, 245, 0.16),
+        0 16px 30px -10px rgba(0, 0, 0, 0.8);
+    transition: transform 0.4s ease;
+}
+
+.venom-hit:hover {
+    transform: translate(50%, 50%) translateY(-3px) scale(1.03);
+}
+
+html.goo-ready .venom-hit {
+    right: auto;
+    bottom: auto;
+    transform: none;
+    padding: 0;
+    color: transparent;
+    background: transparent;
+    box-shadow: none;
+    transition: none;
+}
+
+html.goo-ready .venom-hit:hover {
+    transform: none;
+}
+
+html.venom-engaged,
+html.venom-engaged * {
+    cursor: none !important;
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 900px) {
+    .venom-frame {
+        display: none !important;
+    }
+
+    .venom-hit {
+        right: 16px !important;
+        left: auto !important;
+        top: auto !important;
+        bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)) !important;
+        width: auto !important;
+        transform: none !important;
+        height: 46px !important;
+        padding: 0 22px !important;
+        font-size: 15px !important;
+    }
+
+    .venom-hit:hover {
+        transform: translateY(-2px) scale(1.02) !important;
+    }
+}

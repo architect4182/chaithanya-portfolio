@@ -26,6 +26,7 @@ const spaceGrotesk = Space_Grotesk({
 
 import SmoothScroll from "../components/SmoothScroll";
 import GlassEnvironment from "../components/GlassEnvironment";
+import LetsCollabButton from "../components/LetsCollabButton";
 
 export const metadata: Metadata = {
   title: "Chaithanya | Portfolio",
@@ -46,6 +47,7 @@ export default function RootLayout({
       <body>
         <GlassEnvironment />
         <SmoothScroll>{children}</SmoothScroll>
+        <LetsCollabButton />
       </body>
     </html>
   );
