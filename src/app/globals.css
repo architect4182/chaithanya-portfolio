@@ -451,7 +451,7 @@ body {
 }
 
 /* =========================================================
-   Hero Content, Typography & 3D Orbital Stage
+   Hero Content & Editorial Typography
    ========================================================= */
 .hero-content {
     flex-grow: 1;
@@ -463,19 +463,232 @@ body {
 
 .hero-main-row.hero-split-grid {
     display: flex;
-    flex-direction: row-reverse;
     justify-content: space-between;
     align-items: center;
-    gap: 2.5rem;
+    gap: 3rem;
     margin: auto 0 2.5rem 0;
     width: 100%;
+    position: relative;
+    z-index: 4;
 }
 
 .hero-left-col {
-    flex: 0 1 440px;
+    flex: 1 1 460px;
+    max-width: 560px;
     min-width: 0;
     position: relative;
-    z-index: 6;
+}
+
+.hero-eyebrow-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.35rem;
+    margin-bottom: 1.05rem;
+}
+
+.hero-eyebrow-row .hero-eyebrow {
+    margin-bottom: 0;
+}
+
+.hero-live-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.56);
+}
+
+.hero-status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 8px rgba(52, 211, 153, 0.75);
+}
+
+.hero-email-copy {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    border: none;
+    background: transparent;
+    padding: 0.35rem 0;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.58);
+    cursor: pointer;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    transition: color 0.2s ease, border-color 0.2s ease;
+    white-space: nowrap;
+}
+
+.hero-email-copy:hover {
+    color: #ffffff;
+    border-bottom-color: rgba(255, 45, 70, 0.75);
+}
+
+/* Right Interactive System Architecture Layers (Open Hairline Editorial Style) */
+.hero-visual-col {
+    flex: 1 1 480px;
+    width: 100%;
+    max-width: 580px;
+    min-width: 0;
+    position: relative;
+}
+
+.hero-craft-root {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+}
+
+.hero-craft-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 0.85rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+}
+
+.hero-craft-kicker {
+    color: var(--accent-primary);
+    font-weight: 600;
+}
+
+.hero-craft-count {
+    color: rgba(255, 255, 255, 0.42);
+}
+
+.hero-craft-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.hero-craft-row {
+    position: relative;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 0.25s ease;
+}
+
+.hero-craft-row::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--accent-primary);
+    transform: scaleY(0);
+    transform-origin: top;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-craft-row.active {
+    border-bottom-color: rgba(255, 255, 255, 0.2);
+}
+
+.hero-craft-row.active::before {
+    transform: scaleY(1);
+}
+
+.hero-craft-trigger {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 1.05rem 0 1.05rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    text-align: left;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.hero-craft-title-wrap {
+    display: flex;
+    align-items: baseline;
+    gap: 0.85rem;
+    min-width: 0;
+}
+
+.hero-craft-num {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: rgba(255, 45, 70, 0.72);
+    transition: color 0.2s ease;
+}
+
+.hero-craft-row.active .hero-craft-num {
+    color: var(--accent-primary);
+}
+
+.hero-craft-title {
+    font-size: 1.12rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: rgba(255, 255, 255, 0.62);
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-craft-row.active .hero-craft-title,
+.hero-craft-trigger:hover .hero-craft-title {
+    color: #ffffff;
+}
+
+.hero-craft-role {
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.74rem;
+    color: rgba(255, 255, 255, 0.42);
+    white-space: nowrap;
+}
+
+.hero-craft-row.active .hero-craft-role {
+    color: rgba(255, 255, 255, 0.72);
+}
+
+.hero-craft-panel-wrap {
+    overflow: hidden;
+}
+
+.hero-craft-panel {
+    padding: 0 0 1.15rem 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+}
+
+.hero-craft-summary {
+    margin: 0;
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: rgba(235, 224, 228, 0.74);
+}
+
+.hero-craft-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    font-family: var(--font-geist-mono), monospace;
+    font-size: 0.73rem;
+}
+
+.hero-craft-stack {
+    color: rgba(255, 255, 255, 0.58);
+}
+
+.hero-craft-metric {
+    color: var(--accent-primary);
+    font-weight: 600;
 }
 
 .hero-eyebrow {
@@ -590,83 +803,60 @@ body {
     color: #ffffff;
 }
 
-/* Hero Character Visual Column */
-.hero-visual-col {
-    flex: 1 1 560px;
-    min-width: 0;
-    max-width: 680px;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.hero-character-stage {
-    position: relative;
-    width: 100%;
-    max-width: 640px;
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    margin: 0 auto;
-}
-
-.hero-character-img {
-    position: relative;
-    z-index: 2;
-    width: 100%;
-    height: auto;
-    max-height: min(620px, 66vh);
-    object-fit: contain;
-    display: block;
-    transform: translate3d(0, 0, 0);
-}
-
-/* Bottom Hero Capability Strip */
-.hero-bottom-strip-wrap {
+/* Bottom Single-Line Editorial Telemetry Bar */
+.hero-telemetry-bar {
     width: 100%;
     margin-top: auto;
-}
-
-.hero-bottom-strip {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 1.5rem 2rem;
     padding-top: 1.35rem;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.25rem 2rem;
+    align-items: end;
 }
 
-.hero-cap-item {
+.hero-telemetry-item {
     display: flex;
     flex-direction: column;
-    gap: 0.45rem;
+    gap: 0.32rem;
+    min-width: 0;
 }
 
-.hero-cap-num {
+.hero-telemetry-label {
     font-family: var(--font-geist-mono), monospace;
-    font-size: 0.74rem;
+    font-size: 0.68rem;
     font-weight: 600;
-    color: rgba(255, 45, 70, 0.85);
-    letter-spacing: 0.06em;
+    letter-spacing: 0.1em;
+    color: rgba(255, 45, 70, 0.86);
 }
 
-.hero-cap-row {
-    display: flex;
-    align-items: center;
-    gap: 0.55rem;
-}
-
-.hero-cap-icon {
-    color: var(--accent-primary);
-    display: inline-flex;
-    flex-shrink: 0;
-}
-
-.hero-cap-title {
-    font-size: 0.9rem;
+.hero-telemetry-value {
+    font-size: 0.88rem;
     font-weight: 500;
-    color: rgba(255, 255, 255, 0.86);
+    color: rgba(255, 255, 255, 0.84);
     line-height: 1.35;
+}
+
+.hero-telemetry-action {
+    align-items: flex-start;
+}
+
+.hero-telemetry-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    text-decoration: none;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: #ffffff;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.26);
+    padding-bottom: 1px;
+    transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.hero-telemetry-link:hover {
+    border-bottom-color: var(--accent-primary);
+    transform: translateX(2px);
 }
 
 /* =========================================================
@@ -754,23 +944,24 @@ body {
         flex-direction: column;
         align-items: flex-start;
         gap: 2.25rem;
-        margin-top: 1rem;
+        margin-top: 1.25rem;
+        margin-bottom: 2.25rem;
     }
 
     .hero-left-col {
         flex: 1 1 auto;
         width: 100%;
-        max-width: 640px;
+        max-width: 680px;
     }
 
     .hero-visual-col {
         flex: 1 1 auto;
         width: 100%;
-        max-width: 660px;
-        margin: 0 auto;
+        max-width: 680px;
+        margin: 0;
     }
 
-    .hero-bottom-strip {
+    .hero-telemetry-bar {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 1.25rem 2rem;
     }
@@ -814,14 +1005,6 @@ body {
         width: 30px !important;
         height: 30px !important;
         margin-left: 8px !important;
-    }
-
-    .hero-character-stage {
-        max-width: 500px;
-    }
-
-    .hero-character-img {
-        max-height: 480px;
     }
 
     .trusted-container {
@@ -950,8 +1133,36 @@ body {
     }
 
     .hero-main-row.hero-split-grid {
+        margin-top: 0.85rem;
+        margin-bottom: 1.75rem;
         gap: 2rem;
-        margin-bottom: 2rem;
+    }
+
+    .hero-craft-trigger {
+        padding: 0.9rem 0 0.9rem 0.85rem;
+    }
+
+    .hero-craft-title {
+        font-size: 1rem;
+    }
+
+    .hero-craft-role {
+        display: none;
+    }
+
+    .hero-craft-panel {
+        padding: 0 0 1rem 0.85rem;
+    }
+
+    .hero-telemetry-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1rem 1.25rem;
+        padding-top: 1.15rem;
+    }
+
+    .hero-telemetry-value,
+    .hero-telemetry-link {
+        font-size: 0.82rem;
     }
 
     .hero-eyebrow {
@@ -980,25 +1191,6 @@ body {
         font-size: 0.86rem;
     }
 
-    /* Mobile Character Visual Layout */
-    .hero-character-stage {
-        max-width: min(400px, 92vw);
-    }
-
-    .hero-character-img {
-        max-height: 400px;
-    }
-
-    .hero-bottom-strip {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 1rem 1.15rem;
-        padding-top: 1.15rem;
-    }
-
-    .hero-cap-title {
-        font-size: 0.8rem;
-    }
-
     .about-divider {
         display: none !important;
     }
@@ -1013,7 +1205,7 @@ body {
 }
 
 @media (max-width: 360px) {
-    .hero-bottom-strip {
+    .hero-telemetry-bar {
         grid-template-columns: 1fr;
     }
 }
