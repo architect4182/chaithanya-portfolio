@@ -127,14 +127,17 @@ export default function CredentialsSection() {
     const state = { a: 0 };
 
     const render = () => {
-      const radius = Math.min(540, window.innerWidth * 0.86) * 0.85;
+      const radius = Math.min(540, window.innerWidth * 0.86) * 0.92;
       cards.forEach((c, i) => {
         const deg = i * step - state.a;
         const rad = (deg * Math.PI) / 180;
-        const front = (Math.cos(rad) + 1) / 2;
-        c.style.transform = `translate3d(${Math.sin(rad) * radius}px, 0, ${(Math.cos(rad) - 1) * radius}px) rotateY(${deg * 0.6}deg)`;
-        c.style.opacity = String(0.12 + 0.88 * front * front);
-        c.style.zIndex = String(Math.round(front * 100));
+        const cos = Math.cos(rad);
+        const vis = Math.max(0, Math.min(1, (cos - 0.34) / 0.66));
+        const smooth = vis * vis * (3 - 2 * vis);
+        c.style.transform = `translate3d(${Math.sin(rad) * radius}px, 0, ${(cos - 1) * radius}px) rotateY(${deg * 0.6}deg)`;
+        c.style.opacity = String(smooth);
+        c.style.zIndex = String(Math.round(Math.max(0, cos) * 100));
+        c.style.pointerEvents = smooth > 0.2 ? "auto" : "none";
       });
     };
 
@@ -247,6 +250,7 @@ export default function CredentialsSection() {
         c.style.transform = "";
         c.style.opacity = "";
         c.style.zIndex = "";
+        c.style.pointerEvents = "";
       });
     };
   }, []);
