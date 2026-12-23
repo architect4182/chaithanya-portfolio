@@ -5455,3 +5455,69 @@ html.venom-engaged * {
         font-size: 14px !important;
     }
 }
+
+/* =========================================================
+   Launch Screen Curtain (#launch)
+   ========================================================= */
+#launch {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    overflow: hidden;
+    isolation: isolate;
+    background: #000;
+    user-select: none;
+    animation: launch-out 0.6s 3.4s forwards;
+}
+
+#launch svg {
+    position: absolute;
+    left: 0;
+    top: -160%;
+    width: 200%;
+    height: 160%;
+    animation:
+        launch-up 2.8s cubic-bezier(0.5, 0, 0.5, 1) forwards,
+        launch-drift 1.4s linear infinite;
+}
+
+#launch b {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font: 900 13vw Impact, "Arial Narrow", sans-serif;
+    color: #fff;
+    mix-blend-mode: difference;
+}
+
+@keyframes launch-up {
+    to {
+        top: -25%;
+    }
+}
+
+@keyframes launch-drift {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@keyframes launch-out {
+    to {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #launch svg {
+        display: none;
+    }
+
+    #launch {
+        animation-delay: 0.3s;
+    }
+}

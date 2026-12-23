@@ -81,6 +81,12 @@ export default function RootLayout({
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
       </head>
       <body>
+        <div id="launch" aria-hidden="true">
+          <svg viewBox="0 0 800 600" preserveAspectRatio="none" fill="#fff">
+            <path d="M0 0H800V560Q700 600 600 560T400 560T200 560T0 560Z" />
+          </svg>
+          <b>PORTFOLIO</b>
+        </div>
         <GlassEnvironment />
         <SmoothScroll>{children}</SmoothScroll>
         <LetsCollabButton />
