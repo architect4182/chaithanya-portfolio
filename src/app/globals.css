@@ -3661,7 +3661,7 @@ body {
 
 .case-eyebrow {
     display: inline-block;
-    color: var(--accent-primary);
+    color: rgba(255, 255, 255, 0.56);
     font-weight: 600;
     font-size: 0.84rem;
     text-transform: uppercase;
@@ -4891,6 +4891,341 @@ body {
 @media (prefers-reduced-motion: reduce) {
     .all {
         transition: none;
+    }
+}
+
+/* =========================================================
+   What I Do Section (.do)
+   ========================================================= */
+.do {
+    position: relative;
+    z-index: 2;
+    font-family: var(--primary-font), sans-serif;
+    color: #fff;
+    background: #000;
+    padding: 80px 0;
+    overflow: hidden;
+}
+
+.do * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.do h2 {
+    font-size: clamp(3.5rem, 12vw, 11rem);
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-weight: 700;
+    padding: 0 clamp(20px, 5vw, 72px) 40px;
+}
+
+.do h2 span {
+    color: transparent;
+    -webkit-text-stroke: 2px #fff;
+}
+
+.do .panels {
+    display: flex;
+    gap: 10px;
+    height: 560px;
+    padding: 0 clamp(20px, 5vw, 72px);
+}
+
+.do button {
+    font: inherit;
+    color: #fff;
+    background: #0d0d0d;
+    border: 1px solid #333;
+    border-radius: 28px;
+    flex: 1;
+    min-width: 0;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-align: left;
+    transition:
+        flex 0.6s cubic-bezier(0.7, 0, 0.2, 1),
+        background 0.4s,
+        color 0.4s;
+}
+
+.do button[aria-expanded="true"] {
+    flex: 5;
+    background: #fff;
+    color: #000;
+}
+
+.do .side {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+    font-size: 1.8rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.do .body {
+    position: absolute;
+    inset: auto auto 0 0;
+    width: min(560px, 42vw);
+    padding: 36px;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.4s;
+    display: block;
+}
+
+.do [aria-expanded="true"] .side {
+    display: none;
+}
+
+.do [aria-expanded="true"] .body {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0.25s;
+}
+
+.do .body b {
+    display: block;
+    font-size: clamp(2.4rem, 4.5vw, 4.5rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    font-weight: 700;
+}
+
+.do .body span {
+    display: block;
+    font-size: 1.2rem;
+    margin: 16px 0 20px;
+    line-height: 1.5;
+}
+
+.do .body i {
+    display: inline-block;
+    font-style: normal;
+    border: 1px solid #000;
+    border-radius: 99px;
+    padding: 6px 14px;
+    margin: 0 6px 8px 0;
+}
+
+.do .strip {
+    display: flex;
+    width: max-content;
+    margin-top: 56px;
+    animation: do-strip-run 30s linear infinite;
+}
+
+.do .strip p {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 700;
+    white-space: nowrap;
+    padding-right: 0.4em;
+    color: #444;
+}
+
+@keyframes do-strip-run {
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+@media (max-width: 800px) {
+    .do .panels {
+        flex-direction: column;
+        height: auto;
+    }
+
+    .do button,
+    .do button[aria-expanded="true"] {
+        flex: none;
+        min-height: 76px;
+    }
+
+    .do .side {
+        position: static;
+        display: block;
+        writing-mode: horizontal-tb;
+        rotate: none;
+        transform: none;
+        padding: 0 24px;
+        font-size: 1.5rem;
+    }
+
+    .do .body {
+        position: static;
+        width: auto;
+        display: none;
+    }
+
+    .do [aria-expanded="true"] .body {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .do .strip {
+        animation: none;
+    }
+
+    .do button,
+    .do .body {
+        transition: none;
+    }
+}
+
+/* =========================================================
+   Contact Section (.contact)
+   ========================================================= */
+.contact {
+    position: relative;
+    z-index: 2;
+    font-family: var(--primary-font), sans-serif;
+    color: #fff;
+    max-width: 1200px;
+    margin: auto;
+    padding: 48px 20px;
+}
+
+.contact * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+.contact .card {
+    --x: 70%;
+    --y: 30%;
+    border: 1px solid #333;
+    border-radius: 32px;
+    overflow: hidden;
+    background:
+        radial-gradient(420px circle at var(--x) var(--y), #ffffff26, #0000 70%),
+        radial-gradient(#333 1px, #0000 1.5px) 0 0 / 22px 22px,
+        #080808;
+}
+
+.contact .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 32px;
+    padding: clamp(28px, 5vw, 64px);
+}
+
+.contact h2 {
+    font-size: clamp(2.4rem, 5vw, 4.4rem);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+    max-width: 13ch;
+    font-weight: 700;
+}
+
+.contact h2 span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #fff;
+}
+
+.contact p {
+    color: #aaa;
+    margin-top: 16px;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+.contact .badge {
+    position: relative;
+    width: 190px;
+    height: 190px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    text-decoration: none;
+}
+
+.contact .badge svg {
+    position: absolute;
+    inset: 0;
+    animation: contact-badge-spin 14s linear infinite;
+    fill: currentColor;
+    font-size: 15px;
+    letter-spacing: 2px;
+}
+
+.contact .badge b {
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    background: #fff;
+    color: #000;
+    display: grid;
+    place-items: center;
+    font-size: 2.4rem;
+    transition: transform 0.3s;
+}
+
+.contact .badge:hover b {
+    transform: scale(1.12) rotate(45deg);
+}
+
+@keyframes contact-badge-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.contact nav {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #333;
+}
+
+.contact nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 28px;
+    font-size: 1.4rem;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    transition:
+        background 0.3s,
+        color 0.3s;
+}
+
+.contact nav a + a {
+    border-left: 1px solid #333;
+}
+
+.contact nav a:hover,
+.contact nav a:focus-visible {
+    background: #fff;
+    color: #000;
+}
+
+@media (max-width: 700px) {
+    .contact nav {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .contact nav a:nth-child(3) {
+        border-left: 0;
+    }
+
+    .contact nav a:nth-child(n + 3) {
+        border-top: 1px solid #333;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact .badge svg {
+        animation: none;
     }
 }
 
