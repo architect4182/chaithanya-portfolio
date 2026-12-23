@@ -59,6 +59,7 @@ export default function EcosystemSection() {
   const btnRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const handlePointerMove = (e: React.PointerEvent<HTMLElement>) => {
+    if (e.pointerType !== "mouse" || window.innerWidth <= 640) return;
     const dock = dockRef.current;
     if (!dock) return;
     const base = dock.clientHeight - 24;
