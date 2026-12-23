@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface CredentialItem {
   mark: string;
+  logo: string;
   title: string;
   subtitle: string;
   href: string;
@@ -16,22 +17,25 @@ interface CredentialItem {
 
 const CREDENTIALS: CredentialItem[] = [
   {
-    mark: "Microsoft AB-100",
-    title: "Agentic AI Business Solutions Architect Expert",
+    mark: "Microsoft",
+    logo: "https://api.companyenrich.com/logo/microsoft.com",
+    title: "AB-100 - Agentic AI Business Solutions Architect Expert",
     subtitle: "Expert",
     href: "https://learn.microsoft.com/en-us/users/chaithanyapedhagali-6544/credentials/e71bec39af4b81eb?ref=https%3A%2F%2Fwww.linkedin.com%2F",
     color: "80 140 255",
     variant: "big",
   },
   {
-    mark: "Microsoft AI-103",
-    title: "Azure AI Apps and Agents Developer Associate",
+    mark: "Microsoft",
+    logo: "https://api.companyenrich.com/logo/microsoft.com",
+    title: "AI-103 - Azure AI Apps and Agents Developer Associate",
     subtitle: "Associate",
     href: "https://learn.microsoft.com/en-us/users/ChaithanyaPedhagali-6544/credentials/5DC9A0BDE6777F27?ref=https%3a%2f%2fwww.linkedin.com%2f",
     color: "40 200 210",
   },
   {
     mark: "Skillsoft",
+    logo: "https://api.companyenrich.com/logo/skillsoft.com",
     title: "Verified Digital Badge Wallet",
     subtitle: "Verified certifications",
     count: "200+",
@@ -41,6 +45,7 @@ const CREDENTIALS: CredentialItem[] = [
   },
   {
     mark: "IBM",
+    logo: "https://api.companyenrich.com/logo/ibm.com",
     title: "Introduction to Artificial Intelligence",
     subtitle: "Coursera, Aug 2020",
     href: "https://coursera.org/verify/6KWARKMGZ8BT",
@@ -48,6 +53,7 @@ const CREDENTIALS: CredentialItem[] = [
   },
   {
     mark: "DataCamp",
+    logo: "https://api.companyenrich.com/logo/datacamp.com",
     title: "Introduction to Python",
     subtitle: "Verified",
     href: "https://www.datacamp.com/completed/statement-of-accomplishment/course/6004d9aef8eeac2762313d46d643901664b33c06",
@@ -253,7 +259,7 @@ export default function CredentialsSection() {
       <div className="creds-grid">
         {CREDENTIALS.map((cred, index) => (
           <a
-            key={cred.mark}
+            key={cred.href}
             ref={(el) => {
               cardRefs.current[index] = el;
             }}
@@ -264,7 +270,9 @@ export default function CredentialsSection() {
             style={{ "--c": cred.color } as React.CSSProperties}
           >
             <div className="creds-top">
-              <span className="creds-mark">{cred.mark}</span>
+              <span className="creds-mark">
+                <img src={cred.logo} alt={cred.mark} loading="lazy" />
+              </span>
               <span className="creds-arrow" aria-hidden="true">
                 &#8599;
               </span>

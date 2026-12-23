@@ -29,6 +29,7 @@ const GrokIcon = () => (
 interface EcoTool {
   name: string;
   color: string;
+  bg?: string;
   slug?: string;
   slugColor?: string;
   domain?: string;
@@ -36,13 +37,19 @@ interface EcoTool {
 }
 
 const TOOLS: EcoTool[] = [
-  { name: "ChatGPT", color: "30 200 150", icon: <AiFillOpenAI color="#FFFFFF" /> },
+  {
+    name: "ChatGPT",
+    color: "235 240 248",
+    bg: "linear-gradient(160deg, rgba(255, 255, 255, 0.96), rgba(195, 205, 218, 0.82))",
+    icon: <AiFillOpenAI color="#000000" />,
+  },
   { name: "Claude", color: "225 120 80", slug: "claude", slugColor: "white" },
   { name: "Google Gemini", color: "80 140 255", domain: "gemini.google.com" },
   { name: "Copilot", color: "120 135 175", slug: "githubcopilot", slugColor: "white" },
   { name: "Grok", color: "130 130 130", icon: <GrokIcon /> },
   { name: "Codex", color: "30 160 110", icon: <AiFillOpenAI color="#FFFFFF" /> },
   { name: "Antigravity", color: "90 105 245", domain: "antigravity.google" },
+  { name: "Stitch", color: "70 165 255", domain: "stitch.withgoogle.com" },
   { name: "Figma", color: "165 85 245", icon: <FigmaIcon /> },
   { name: "Framer", color: "0 140 245", slug: "framer", slugColor: "white" },
 ];
@@ -106,7 +113,13 @@ export default function EcosystemSection() {
             type="button"
             className="eco-btn"
             aria-label={tool.name}
-            style={{ "--c": tool.color, "--i": index } as React.CSSProperties}
+            style={
+              {
+                "--c": tool.color,
+                "--i": index,
+                ...(tool.bg ? { background: tool.bg } : {}),
+              } as React.CSSProperties
+            }
             onClick={(e) => e.currentTarget.classList.add("hop")}
             onAnimationEnd={(e) => {
               e.currentTarget.classList.remove("hop");
