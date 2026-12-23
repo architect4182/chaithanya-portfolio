@@ -4,7 +4,6 @@ import FloatingDock from "../components/FloatingDock";
 import HeroSection from "../components/HeroSection";
 import TechnologiesSection from "../components/TechnologiesSection";
 import AboutSection from "../components/AboutSection";
-import ExperienceSection from "../components/ExperienceSection";
 import EcosystemSection from "../components/EcosystemSection";
 import CredentialsSection from "../components/CredentialsSection";
 import MobileAppsSection from "../components/MobileAppsSection";
@@ -20,7 +19,6 @@ export default function Home() {
       <HeroSection />
       <TechnologiesSection />
       <AboutSection />
-      <ExperienceSection />
       <EcosystemSection />
       <CredentialsSection />
       <MobileAppsSection />
