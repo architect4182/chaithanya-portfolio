@@ -1799,7 +1799,7 @@ function layoutButton() {
 }
 function resize() {
   layoutButton();
-  const dpr = Math.min(devicePixelRatio || 1, 1.25) * quality;
+  const dpr = Math.min(devicePixelRatio || 1, 1.0) * quality;
   W = Math.max(1, Math.round(innerWidth * dpr));
   H = Math.max(1, Math.round(innerHeight * dpr));
   canvas.width = W; canvas.height = H;
@@ -1816,15 +1816,19 @@ function frame(now) {
   let dt = (now - last) / 1000; last = now;
   if (dt > 0.1) dt = 0.1;
   frameEma += (dt - frameEma) * 0.05;
-  acc += dt;
-  let n = 0;
-  while (acc >= SUB && n < 40 && !window.VenomButton?._debug.paused) { step(SUB); acc -= SUB; n++; }
-  if (n === 40) acc = 0;
+  const idle = awareNow < 0.01 && hand.vis < 0.01 && btn.lift < 0.05 && btn.press < 0.01 && btn.intro > 0.99 && strands.length === 0;
+  if (!idle || cur.present) {
+    acc += dt;
+    let n = 0;
+    while (acc >= SUB && n < 40 && !window.VenomButton?._debug.paused) { step(SUB); acc -= SUB; n++; }
+    if (n === 40) acc = 0;
+  } else {
+    acc = 0;
+  }
   // the OS cursor hides while the rendered 3D hand stands in for it
   const eng = hand.on && hand.vis > 0.35;
   if (eng !== document.body.classList.contains('is-engaged')) { document.body.classList.toggle('is-engaged', eng); if (parent !== window) parent.postMessage({ venom: 'engaged', on: eng }, '*'); }
   // idle = cursor far, nothing reaching, button resting: stop drawing (the idle burst creates strands, so it still animates)
-  const idle = awareNow < 0.01 && hand.vis < 0.01 && btn.lift < 0.05 && btn.press < 0.01 && btn.intro > 0.99 && strands.length === 0;
   idleTick = idle ? idleTick + 1 : 0;
   if (!idle || idleTick < 3) render(); // fully idle: keep the last frame, draw nothing
   // adaptive resolution if the GPU struggles

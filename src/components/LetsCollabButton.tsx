@@ -43,6 +43,11 @@ export default function LetsCollabButton({
     let readyTimer: number | null = null;
     let loadTimer: number | null = null;
     let idleId: number | null = null;
+    let moveRaf: number | null = null;
+    let lastClientX = 0;
+    let lastClientY = 0;
+    let lastPointerType = "mouse";
+    let wasNearFrame = false;
 
     const gpuFastEnough = () => {
       try {
@@ -77,7 +82,7 @@ export default function LetsCollabButton({
         }
         v._debug.paused = false;
         t.sort((a, b) => a - b);
-        return t[2] < 10;
+        return t[2] < 12;
       } catch {
         return false;
       }
@@ -106,28 +111,73 @@ export default function LetsCollabButton({
       hit.style.height = "";
     };
 
-    const send = (
+    const sendRaw = (
       t: "move" | "down" | "up" | "leave" | "layout",
-      e?: PointerEvent
+      clientX = 0,
+      clientY = 0,
+      pointerType = "mouse"
     ) => {
       if (!ready || !rect || !frame.contentWindow) return;
       frame.contentWindow.postMessage(
         {
           venom: "ptr",
           t,
-          x: e ? e.clientX - rect.left : 0,
-          y: e ? e.clientY - rect.top : 0,
-          pt: e ? e.pointerType : "mouse",
+          x: clientX - rect.left,
+          y: clientY - rect.top,
+          pt: pointerType,
         },
         "*"
       );
     };
 
-    const onPointerMove = (e: PointerEvent) => send("move", e);
-    const onPointerDown = (e: PointerEvent) => send("down", e);
-    const onPointerUp = (e: PointerEvent) => send("up", e);
-    const onPointerLeave = () => send("leave");
-    const onBlur = () => send("leave");
+    const isNearFrame = (clientX: number, clientY: number) => {
+      if (!rect) measure();
+      if (!rect) return false;
+      const x = clientX - rect.left;
+      const y = clientY - rect.top;
+      return x >= -120 && x <= rect.width + 120 && y >= -120 && y <= rect.height + 120;
+    };
+
+    const onPointerMove = (e: PointerEvent) => {
+      lastClientX = e.clientX;
+      lastClientY = e.clientY;
+      lastPointerType = e.pointerType;
+
+      if (moveRaf !== null) return;
+      moveRaf = window.requestAnimationFrame(() => {
+        moveRaf = null;
+        if (!ready || !rect) return;
+        const near = isNearFrame(lastClientX, lastClientY);
+        if (near) {
+          wasNearFrame = true;
+          sendRaw("move", lastClientX, lastClientY, lastPointerType);
+        } else if (wasNearFrame) {
+          wasNearFrame = false;
+          sendRaw("leave");
+        }
+      });
+    };
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (!isNearFrame(e.clientX, e.clientY)) return;
+      sendRaw("down", e.clientX, e.clientY, e.pointerType);
+    };
+
+    const onPointerUp = (e: PointerEvent) => {
+      if (!wasNearFrame && !isNearFrame(e.clientX, e.clientY)) return;
+      sendRaw("up", e.clientX, e.clientY, e.pointerType);
+    };
+
+    const onPointerLeave = () => {
+      wasNearFrame = false;
+      sendRaw("leave");
+    };
+
+    const onBlur = () => {
+      wasNearFrame = false;
+      sendRaw("leave");
+    };
+
     const onResize = () => {
       if (window.innerWidth <= 900) {
         ready = false;
@@ -136,7 +186,7 @@ export default function LetsCollabButton({
         return;
       }
       measure();
-      send("layout");
+      sendRaw("layout");
       place();
     };
 
@@ -201,6 +251,7 @@ export default function LetsCollabButton({
     return () => {
       if (readyTimer !== null) window.clearTimeout(readyTimer);
       if (loadTimer !== null) window.clearTimeout(loadTimer);
+      if (moveRaf !== null) window.cancelAnimationFrame(moveRaf);
       if (idleId !== null && "cancelIdleCallback" in window) {
         window.cancelIdleCallback(idleId);
       }

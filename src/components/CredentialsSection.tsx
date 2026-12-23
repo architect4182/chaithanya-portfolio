@@ -16,17 +16,17 @@ interface CredentialItem {
 
 const CREDENTIALS: CredentialItem[] = [
   {
-    mark: "Microsoft",
+    mark: "Microsoft AB-100",
     title: "Agentic AI Business Solutions Architect Expert",
-    subtitle: "AB-100, Expert",
+    subtitle: "Expert",
     href: "https://learn.microsoft.com/en-us/users/chaithanyapedhagali-6544/credentials/e71bec39af4b81eb?ref=https%3A%2F%2Fwww.linkedin.com%2F",
     color: "80 140 255",
     variant: "big",
   },
   {
-    mark: "Microsoft",
+    mark: "Microsoft AI-103",
     title: "Azure AI Apps and Agents Developer Associate",
-    subtitle: "AI-103, Associate",
+    subtitle: "Associate",
     href: "https://learn.microsoft.com/en-us/users/ChaithanyaPedhagali-6544/credentials/5DC9A0BDE6777F27?ref=https%3a%2f%2fwww.linkedin.com%2f",
     color: "40 200 210",
   },
@@ -75,18 +75,34 @@ export default function CredentialsSection() {
     ).matches;
 
     const glowHandlers = cards.map((card) => {
+      let glowRaf: number | null = null;
+      let gx = 0;
+      let gy = 0;
       const onPointerMove = (e: PointerEvent) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
-        card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+        gx = e.clientX;
+        gy = e.clientY;
+        if (glowRaf !== null) return;
+        glowRaf = window.requestAnimationFrame(() => {
+          glowRaf = null;
+          const r = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${((gx - r.left) / r.width) * 100}%`);
+          card.style.setProperty("--my", `${((gy - r.top) / r.height) * 100}%`);
+        });
       };
-      card.addEventListener("pointermove", onPointerMove);
-      return { card, onPointerMove };
+      card.addEventListener("pointermove", onPointerMove, { passive: true });
+      return {
+        card,
+        onPointerMove,
+        cancel: () => {
+          if (glowRaf !== null) window.cancelAnimationFrame(glowRaf);
+        },
+      };
     });
 
     if (still) {
       return () => {
-        glowHandlers.forEach(({ card, onPointerMove }) => {
+        glowHandlers.forEach(({ card, onPointerMove, cancel }) => {
+          cancel();
           card.removeEventListener("pointermove", onPointerMove);
         });
       };
@@ -104,7 +120,7 @@ export default function CredentialsSection() {
         const deg = i * step - state.a;
         const rad = (deg * Math.PI) / 180;
         const front = (Math.cos(rad) + 1) / 2;
-        c.style.transform = `translateX(${Math.sin(rad) * radius}px) translateZ(${(Math.cos(rad) - 1) * radius}px) rotateY(${deg * 0.6}deg)`;
+        c.style.transform = `translate3d(${Math.sin(rad) * radius}px, 0, ${(Math.cos(rad) - 1) * radius}px) rotateY(${deg * 0.6}deg)`;
         c.style.opacity = String(0.12 + 0.88 * front * front);
         c.style.zIndex = String(Math.round(front * 100));
       });
@@ -116,10 +132,9 @@ export default function CredentialsSection() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=2600",
+          end: "+=1600",
           pin: true,
-          scrub: 1,
-          snap: 1 / (cards.length - 1),
+          scrub: 0.4,
           invalidateOnRefresh: true,
           onRefresh: render,
         },
@@ -200,7 +215,8 @@ export default function CredentialsSection() {
     section.addEventListener("click", onClickCapture, true);
 
     return () => {
-      glowHandlers.forEach(({ card, onPointerMove }) => {
+      glowHandlers.forEach(({ card, onPointerMove, cancel }) => {
+        cancel();
         card.removeEventListener("pointermove", onPointerMove);
       });
       focusHandlers.forEach(({ card, onFocus }) => {

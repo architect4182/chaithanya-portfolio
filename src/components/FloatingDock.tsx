@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import { motion, useScroll, useMotionValueEvent, AnimatePresence } from "framer-motion";
 import { usePathname } from "next/navigation";
 
@@ -12,33 +12,38 @@ export default function FloatingDock() {
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const { scrollY } = useScroll();
 
-  const evaluateDockState = useCallback(
-    (latestScrollY: number) => {
-      setHasScrolled(latestScrollY > 420);
-
-      if (isHomePage && typeof document !== "undefined") {
-        const contactEl = document.getElementById("contact");
-        if (contactEl) {
-          const rect = contactEl.getBoundingClientRect();
-          setIsInContact(rect.top < window.innerHeight * 0.72);
-          return;
-        }
-      }
-      setIsInContact(false);
-    },
-    [isHomePage]
-  );
-
   useMotionValueEvent(scrollY, "change", (latest) => {
-    evaluateDockState(latest);
+    const next = latest > 420;
+    setHasScrolled((prev) => (prev === next ? prev : next));
   });
 
   useEffect(() => {
-    evaluateDockState(window.scrollY);
-    const onResize = () => evaluateDockState(window.scrollY);
-    window.addEventListener("resize", onResize, { passive: true });
-    return () => window.removeEventListener("resize", onResize);
-  }, [evaluateDockState]);
+    setHasScrolled(window.scrollY > 420);
+
+    if (!isHomePage) {
+      setIsInContact(false);
+      return;
+    }
+
+    const contactEl = document.getElementById("contact");
+    if (!contactEl) {
+      setIsInContact(false);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setIsInContact(entry.isIntersecting);
+      },
+      {
+        threshold: 0,
+        rootMargin: "0px 0px -28% 0px",
+      }
+    );
+
+    observer.observe(contactEl);
+    return () => observer.disconnect();
+  }, [isHomePage]);
 
   const isVisible = !isHomePage || hasScrolled;
 
