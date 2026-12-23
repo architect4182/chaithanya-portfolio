@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
+import localFont from "next/font/local";
 import {
   Geist,
   Geist_Mono,
-  Instrument_Sans,
   Mulish,
   Outfit,
   Sora,
@@ -45,10 +45,11 @@ const mulish = Mulish({
   weight: ["600", "700"],
 });
 
-const instrumentSans = Instrument_Sans({
+const instrumentSans = localFont({
+  src: "../fonts/instrument-sans-latin.woff2",
   variable: "--font-instrument-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "400 700",
+  display: "swap",
 });
 
 const sourceCodePro = Source_Code_Pro({
