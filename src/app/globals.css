@@ -210,8 +210,7 @@ body {
     background: #ffffff;
     padding: 0;
     width: 100%;
-    border-bottom-left-radius: 40px;
-    border-bottom-right-radius: 40px;
+    border-radius: 0;
     display: flex;
     flex-direction: column;
     position: relative;
@@ -224,7 +223,7 @@ body {
     margin: 0 auto;
     min-height: 92vh;
     min-height: 92svh;
-    padding: 28px clamp(20px, 5vw, 64px) 44px;
+    padding: 28px clamp(20px, 5vw, 64px) 96px;
     background: #ffffff;
     color: #000000;
     font-family: var(--primary-font), sans-serif;
@@ -457,7 +456,7 @@ body {
 @media (max-width: 600px) {
     .hero-b-card {
         min-height: auto;
-        padding: 20px 20px 32px;
+        padding: 20px 20px 76px;
         gap: 32px;
     }
 
@@ -1243,9 +1242,10 @@ body {
    ========================================================= */
 .trusted-brands {
     background: #000000;
-    padding: 3.5rem 5%;
-    border-radius: 0;
-    margin-top: 0;
+    padding: 4.5rem 5% 3.5rem;
+    border-top-left-radius: 56px;
+    border-top-right-radius: 56px;
+    margin-top: -56px;
     position: relative;
     z-index: 10;
     border-top: none;
@@ -1403,8 +1403,7 @@ body {
     .hero-wrapper {
         min-height: auto;
         padding: 0;
-        border-bottom-left-radius: 28px;
-        border-bottom-right-radius: 28px;
+        border-radius: 0;
     }
 
     .projects-nav-container {
@@ -1416,9 +1415,10 @@ body {
     }
 
     .trusted-brands {
-        border-radius: 0;
-        margin-top: 0;
-        padding: 2.25rem 4.5%;
+        border-top-left-radius: 36px;
+        border-top-right-radius: 36px;
+        margin-top: -36px;
+        padding: 3.25rem 4.5% 2.25rem;
     }
 
     .navbar {
@@ -5960,7 +5960,7 @@ html.theme-light .section-title {
     -webkit-text-fill-color: transparent;
 }
 
-/* Hero flips from White Card on Black -> Black Card on White */
+/* Hero flips from White Canvas on Black -> Black Canvas on White */
 html.theme-light .hero-wrapper,
 html.theme-light .hero-b-card {
     background: #000000;
