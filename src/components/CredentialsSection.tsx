@@ -124,20 +124,73 @@ export default function CredentialsSection() {
     section.classList.add("ring");
 
     const step = 360 / cards.length;
-    const state = { a: 0 };
+    const state = { a: 0, row: 0 };
 
     const render = () => {
-      const radius = Math.min(540, window.innerWidth * 0.86) * 0.92;
+      const vw = window.innerWidth;
+      const vh = window.innerHeight;
+      const baseW = Math.min(540, vw * 0.86);
+      const baseH = Math.min(310, vh * 0.56);
+      const radius = baseW * 0.92;
+      const row = state.row;
+      const isDesktopOrTablet = vw >= 700;
+
       cards.forEach((c, i) => {
         const deg = i * step - state.a;
         const rad = (deg * Math.PI) / 180;
         const cos = Math.cos(rad);
         const vis = Math.max(0, Math.min(1, (cos - 0.34) / 0.66));
         const smooth = vis * vis * (3 - 2 * vis);
-        c.style.transform = `translate3d(${Math.sin(rad) * radius}px, 0, ${(cos - 1) * radius}px) rotateY(${deg * 0.6}deg)`;
-        c.style.opacity = String(smooth);
-        c.style.zIndex = String(Math.round(Math.max(0, cos) * 100));
-        c.style.pointerEvents = smooth > 0.2 ? "auto" : "none";
+
+        const rx = Math.sin(rad) * radius;
+        const rz = (cos - 1) * radius;
+        const rRotY = deg * 0.6;
+
+        let rowX = 0;
+        let rowY = 0;
+        let rowScale = 1;
+
+        if (isDesktopOrTablet) {
+          const gap = 18;
+          const topRow = i < 3;
+          const cols = topRow ? 3 : 2;
+          const colIdx = topRow ? i : i - 3;
+          const availW = Math.min(1200, vw * 0.92);
+          const targetW = (availW - gap * 2) / 3;
+          const maxVertScale = (vh * 0.33) / baseH;
+          rowScale = Math.min(0.76, targetW / baseW, maxVertScale);
+          const cellStep = baseW * rowScale + gap;
+          const rowHeight = baseH * rowScale;
+          rowX = (colIdx - (cols - 1) / 2) * cellStep;
+          rowY = (topRow ? -0.52 : 0.52) * (rowHeight + gap) + 12;
+        } else {
+          const gap = 10;
+          const rowIdx = Math.floor(i / 2);
+          const cols = rowIdx < 2 ? 2 : 1;
+          const colIdx = i % 2;
+          const availW = vw * 0.92;
+          const targetW = (availW - gap) / 2;
+          const maxVertScale = (vh * 0.21) / baseH;
+          rowScale = Math.min(0.56, targetW / baseW, maxVertScale);
+          const cellStep = baseW * rowScale + gap;
+          const rowHeight = baseH * rowScale;
+          rowX = (colIdx - (cols - 1) / 2) * cellStep;
+          rowY = (rowIdx - 1) * (rowHeight + gap) + 14;
+        }
+
+        const x = rx + (rowX - rx) * row;
+        const y = rowY * row;
+        const z = rz * (1 - row);
+        const ryDeg = rRotY * (1 - row);
+        const sc = 1 + (rowScale - 1) * row;
+        const op = smooth + (1 - smooth) * row;
+
+        c.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${ryDeg}deg) scale(${sc})`;
+        c.style.opacity = String(op);
+        c.style.zIndex = String(
+          row > 0.5 ? 20 + i : Math.round(Math.max(0, cos) * 100)
+        );
+        c.style.pointerEvents = op > 0.2 ? "auto" : "none";
       });
     };
 
@@ -147,7 +200,7 @@ export default function CredentialsSection() {
         scrollTrigger: {
           trigger: section,
           start: "top top",
-          end: "+=1600",
+          end: "+=2200",
           pin: true,
           scrub: 0.4,
           invalidateOnRefresh: true,
@@ -158,16 +211,27 @@ export default function CredentialsSection() {
         state,
         {
           a: step * (cards.length - 1),
+          duration: 0.72,
           ease: "none",
           onUpdate: render,
         },
         0
-      );
+      ).to(
+        state,
+        {
+          row: 1,
+          duration: 0.2,
+          ease: "power2.inOut",
+          onUpdate: render,
+        },
+        0.74
+      ).to({}, { duration: 0.06 }, 0.94);
+
       if (giantEl) {
         tl.fromTo(
           giantEl,
-          { x: 0 },
-          { x: () => -window.innerWidth, ease: "none" },
+          { x: 0, opacity: 1 },
+          { x: () => -window.innerWidth * 0.85, opacity: 0.35, duration: 0.94, ease: "none" },
           0
         );
       }
@@ -182,7 +246,7 @@ export default function CredentialsSection() {
         if (!st) return;
         window.scrollTo(
           0,
-          st.start + ((st.end - st.start) * i) / (cards.length - 1)
+          st.start + (st.end - st.start) * ((0.72 * i) / (cards.length - 1))
         );
       };
       card.addEventListener("focus", onFocus);
