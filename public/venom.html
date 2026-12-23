@@ -1034,6 +1034,7 @@ function setLabel(svgText) {
       uploadLabel();
       layoutButton();
       labelAmt = 0; labelTarget = 1;
+      idleTick = 0;
       if (name) { hitEl.setAttribute('aria-label', name); hitEl.textContent = name; }
       resolve();
     };
@@ -1054,6 +1055,7 @@ async function setLabelText(text) {
   labelInkW = m.actualBoundingBoxLeft + m.actualBoundingBoxRight;
   uploadLabel();
   labelAmt = 0; labelTarget = 1;
+  idleTick = 0;
   hitEl.setAttribute('aria-label', text); hitEl.textContent = text;
   layoutButton();
 }
@@ -1805,6 +1807,7 @@ function resize() {
   canvas.width = W; canvas.height = H;
   DPR = W / viewW(); // device pixels per virtual px: the scale-up happens here
   makeGBuffer();
+  idleTick = 0;
 }
 addEventListener('resize', resize);
 resize();
@@ -1816,7 +1819,7 @@ function frame(now) {
   let dt = (now - last) / 1000; last = now;
   if (dt > 0.1) dt = 0.1;
   frameEma += (dt - frameEma) * 0.05;
-  const idle = awareNow < 0.01 && hand.vis < 0.01 && btn.lift < 0.05 && btn.press < 0.01 && btn.intro > 0.99 && strands.length === 0;
+  const idle = awareNow < 0.01 && hand.vis < 0.01 && btn.lift < 0.05 && btn.press < 0.01 && btn.intro > 0.99 && time > 0.65 && Math.abs(labelTarget - labelAmt) < 0.01 && strands.length === 0;
   if (!idle || cur.present) {
     acc += dt;
     let n = 0;
