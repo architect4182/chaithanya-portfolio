@@ -6,9 +6,30 @@ export default function LaunchCurtain() {
   const [done, setDone] = useState(false);
 
   useEffect(() => {
+    const root = document.documentElement;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const timer = window.setTimeout(() => setDone(true), reduced ? 700 : 2400);
-    return () => window.clearTimeout(timer);
+
+    if (reduced) {
+      const doneTimer = window.setTimeout(() => setDone(true), 650);
+      return () => window.clearTimeout(doneTimer);
+    }
+
+    root.classList.add("launch-pending");
+
+    const revealTimer = window.setTimeout(() => {
+      root.classList.add("launch-reveal");
+    }, 1520);
+
+    const cleanupTimer = window.setTimeout(() => {
+      root.classList.remove("launch-pending", "launch-reveal");
+      setDone(true);
+    }, 2450);
+
+    return () => {
+      window.clearTimeout(revealTimer);
+      window.clearTimeout(cleanupTimer);
+      root.classList.remove("launch-pending", "launch-reveal");
+    };
   }, []);
 
   if (done) return null;
@@ -18,7 +39,9 @@ export default function LaunchCurtain() {
       id="launch"
       aria-hidden="true"
       onAnimationEnd={(e) => {
-        if (e.animationName === "launch-out") setDone(true);
+        if (e.animationName === "launch-out") {
+          setDone(true);
+        }
       }}
     >
       <svg viewBox="0 0 800 600" preserveAspectRatio="none" fill="#fff">
