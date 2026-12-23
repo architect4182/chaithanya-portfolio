@@ -16,17 +16,17 @@ interface CredentialItem {
 
 const CREDENTIALS: CredentialItem[] = [
   {
-    mark: "AB-100",
+    mark: "Microsoft",
     title: "Agentic AI Business Solutions Architect Expert",
-    subtitle: "Microsoft Certified, Expert",
+    subtitle: "AB-100, Expert",
     href: "https://learn.microsoft.com/en-us/users/chaithanyapedhagali-6544/credentials/e71bec39af4b81eb?ref=https%3A%2F%2Fwww.linkedin.com%2F",
     color: "80 140 255",
     variant: "big",
   },
   {
-    mark: "AI-103",
+    mark: "Microsoft",
     title: "Azure AI Apps and Agents Developer Associate",
-    subtitle: "Microsoft Certified, Associate",
+    subtitle: "AI-103, Associate",
     href: "https://learn.microsoft.com/en-us/users/ChaithanyaPedhagali-6544/credentials/5DC9A0BDE6777F27?ref=https%3a%2f%2fwww.linkedin.com%2f",
     color: "40 200 210",
   },
