@@ -35,7 +35,7 @@ export default function TechnologiesSection() {
     },
     {
       name: "Next.js",
-      icon: <SiNextdotjs size={22} color="#FFFFFF" />,
+      icon: <SiNextdotjs size={22} color="currentColor" />,
       glow: "rgba(255, 255, 255, 0.45)",
     },
   ];
@@ -54,7 +54,7 @@ export default function TechnologiesSection() {
       >
         <div className="trusted-label">
           <p>Core Technologies</p>
-          <p style={{ color: "rgba(255, 255, 255, 0.48)", fontWeight: 400 }}>I Work With</p>
+          <p className="trusted-sublabel">I Work With</p>
         </div>
         <div className="brands-list">
           {technologies.map((tech) => (

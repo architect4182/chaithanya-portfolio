@@ -60,6 +60,7 @@ const sourceCodePro = Source_Code_Pro({
 import SmoothScroll from "../components/SmoothScroll";
 import GlassEnvironment from "../components/GlassEnvironment";
 import LetsCollabButton from "../components/LetsCollabButton";
+import LaunchCurtain from "../components/LaunchCurtain";
 
 export const metadata: Metadata = {
   title: "Chaithanya | Portfolio",
@@ -74,19 +75,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${sora.variable} ${spaceGrotesk.variable} ${mulish.variable} ${instrumentSans.variable} ${sourceCodePro.variable}`}
     >
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("portfolio-theme")==="light"){document.documentElement.classList.add("theme-light")}}catch(e){}`,
+          }}
+        />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />
       </head>
       <body>
-        <div id="launch" aria-hidden="true">
-          <svg viewBox="0 0 800 600" preserveAspectRatio="none" fill="#fff">
-            <path d="M0 0H800V560Q700 600 600 560T400 560T200 560T0 560Z" />
-          </svg>
-          <b>PORTFOLIO</b>
-        </div>
+        <LaunchCurtain />
         <GlassEnvironment />
         <SmoothScroll>{children}</SmoothScroll>
         <LetsCollabButton />

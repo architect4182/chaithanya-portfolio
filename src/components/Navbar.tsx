@@ -14,14 +14,73 @@ const PROJECT_OPTIONS = [
   { label: "Mobile", sub: "From pocket to platform", href: "/mobile-apps" },
 ] as const;
 
+const THEME_STORAGE_KEY = "portfolio-theme";
+const THEME_EVENT = "portfolio-theme-change";
+
+const MoonIcon = () => (
+  <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M21 12.79A9 9 0 1 1 11.21 3a7 7 0 0 0 9.79 9.79z" />
+  </svg>
+);
+
+const SunIcon = () => (
+  <svg
+    width="12"
+    height="12"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2.3"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    aria-hidden="true"
+  >
+    <circle cx="12" cy="12" r="4.5" />
+    <line x1="12" y1="2" x2="12" y2="4.2" />
+    <line x1="12" y1="19.8" x2="12" y2="22" />
+    <line x1="4.93" y1="4.93" x2="6.5" y2="6.5" />
+    <line x1="17.5" y1="17.5" x2="19.07" y2="19.07" />
+    <line x1="2" y1="12" x2="4.2" y2="12" />
+    <line x1="19.8" y1="12" x2="22" y2="12" />
+    <line x1="4.93" y1="19.07" x2="6.5" y2="17.5" />
+    <line x1="17.5" y1="6.5" x2="19.07" y2="4.93" />
+  </svg>
+);
+
 export default function Navbar({ variant = "dark" }: NavbarProps) {
   const pathname = usePathname();
   const [projectsOpen, setProjectsOpen] = useState(false);
+  const [isDark, setIsDark] = useState(true);
   const menuWrapRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setProjectsOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    const syncTheme = () => {
+      setIsDark(!document.documentElement.classList.contains("theme-light"));
+    };
+    syncTheme();
+    window.addEventListener(THEME_EVENT, syncTheme);
+    window.addEventListener("storage", syncTheme);
+    return () => {
+      window.removeEventListener(THEME_EVENT, syncTheme);
+      window.removeEventListener("storage", syncTheme);
+    };
+  }, []);
+
+  const toggleTheme = () => {
+    const nextDark = !isDark;
+    document.documentElement.classList.toggle("theme-light", !nextDark);
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, nextDark ? "dark" : "light");
+    } catch {
+      // Ignore storage failures in restricted contexts
+    }
+    setIsDark(nextDark);
+    window.dispatchEvent(new CustomEvent(THEME_EVENT));
+  };
 
   useEffect(() => {
     const handleOutside = (e: MouseEvent) => {
@@ -79,6 +138,20 @@ export default function Navbar({ variant = "dark" }: NavbarProps) {
             </div>
           )}
         </div>
+
+        <button
+          type="button"
+          role="switch"
+          aria-checked={isDark}
+          aria-label={isDark ? "Dark mode enabled, switch to light mode" : "Light mode enabled, switch to dark mode"}
+          title={isDark ? "Dark mode: On" : "Dark mode: Off"}
+          className={`ios-theme-switch${isDark ? " is-dark" : ""}`}
+          onClick={toggleTheme}
+        >
+          <span className="ios-theme-thumb" aria-hidden="true">
+            {isDark ? <MoonIcon /> : <SunIcon />}
+          </span>
+        </button>
 
         <PremiumButton
           href="mailto:chaithanya.pr41@gmail.com"
