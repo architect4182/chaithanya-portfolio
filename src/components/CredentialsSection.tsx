@@ -320,52 +320,53 @@ export default function CredentialsSection() {
   }, []);
 
   return (
-    <section
-      id="credentials"
-      ref={sectionRef}
-      className="creds"
-      aria-label="Verified credentials"
-    >
-      <h2>Verified credentials</h2>
-      <div ref={giantRef} className="creds-giant" aria-hidden="true">
-        CERTIFIED &bull; CERTIFIED &bull; CERTIFIED
-      </div>
-      <div className="creds-grid">
-        {CREDENTIALS.map((cred, index) => (
-          <a
-            key={cred.href}
-            ref={(el) => {
-              cardRefs.current[index] = el;
-            }}
-            href={cred.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={`creds-card${cred.variant ? ` ${cred.variant}` : ""}`}
-            style={
-              {
-                "--c": cred.color,
-                ...(cred.cardBg ? { background: cred.cardBg } : {}),
-              } as React.CSSProperties
-            }
-          >
-            <div className="creds-top">
-              <span className="creds-mark">
-                <img src={cred.logo} alt={cred.mark} loading="lazy" />
-              </span>
-              <span className="creds-arrow" aria-hidden="true">
-                &#8599;
-              </span>
-            </div>
-            <div>
-              {cred.count ? (
-                <div className="creds-count">{cred.count}</div>
-              ) : null}
-              <h3>{cred.title}</h3>
-              <p>{cred.subtitle}</p>
-            </div>
-          </a>
-        ))}
-      </div>
-    </section>
+    <div id="credentials" className="creds-pin-host">
+      <section
+        ref={sectionRef}
+        className="creds"
+        aria-label="Verified credentials"
+      >
+        <h2>Verified credentials</h2>
+        <div ref={giantRef} className="creds-giant" aria-hidden="true">
+          CERTIFIED &bull; CERTIFIED &bull; CERTIFIED
+        </div>
+        <div className="creds-grid">
+          {CREDENTIALS.map((cred, index) => (
+            <a
+              key={cred.href}
+              ref={(el) => {
+                cardRefs.current[index] = el;
+              }}
+              href={cred.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`creds-card${cred.variant ? ` ${cred.variant}` : ""}`}
+              style={
+                {
+                  "--c": cred.color,
+                  ...(cred.cardBg ? { background: cred.cardBg } : {}),
+                } as React.CSSProperties
+              }
+            >
+              <div className="creds-top">
+                <span className="creds-mark">
+                  <img src={cred.logo} alt={cred.mark} loading="lazy" />
+                </span>
+                <span className="creds-arrow" aria-hidden="true">
+                  &#8599;
+                </span>
+              </div>
+              <div>
+                {cred.count ? (
+                  <div className="creds-count">{cred.count}</div>
+                ) : null}
+                <h3>{cred.title}</h3>
+                <p>{cred.subtitle}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </section>
+    </div>
   );
 }
