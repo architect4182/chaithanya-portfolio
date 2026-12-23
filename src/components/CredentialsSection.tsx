@@ -11,9 +11,13 @@ interface CredentialItem {
   subtitle: string;
   href: string;
   color: string;
+  cardBg?: string;
   count?: string;
   variant?: "big" | "wide";
 }
+
+const MICROSOFT_CARD_BG =
+  "radial-gradient(circle at 12% 16%, rgba(242, 80, 34, 0.26), transparent 44%), radial-gradient(circle at 36% 14%, rgba(127, 186, 0, 0.22), transparent 42%), radial-gradient(circle at 18% 46%, rgba(0, 164, 239, 0.34), transparent 52%), radial-gradient(circle at 42% 40%, rgba(255, 185, 0, 0.18), transparent 44%), linear-gradient(165deg, rgba(0, 164, 239, 0.28), #0b0d14 64%), #0b0d14";
 
 const CREDENTIALS: CredentialItem[] = [
   {
@@ -22,7 +26,8 @@ const CREDENTIALS: CredentialItem[] = [
     title: "AB-100 - Agentic AI Business Solutions Architect Expert",
     subtitle: "Expert",
     href: "https://learn.microsoft.com/en-us/users/chaithanyapedhagali-6544/credentials/e71bec39af4b81eb?ref=https%3A%2F%2Fwww.linkedin.com%2F",
-    color: "80 140 255",
+    color: "0 164 239",
+    cardBg: MICROSOFT_CARD_BG,
     variant: "big",
   },
   {
@@ -31,7 +36,8 @@ const CREDENTIALS: CredentialItem[] = [
     title: "AI-103 - Azure AI Apps and Agents Developer Associate",
     subtitle: "Associate",
     href: "https://learn.microsoft.com/en-us/users/ChaithanyaPedhagali-6544/credentials/5DC9A0BDE6777F27?ref=https%3a%2f%2fwww.linkedin.com%2f",
-    color: "40 200 210",
+    color: "0 164 239",
+    cardBg: MICROSOFT_CARD_BG,
   },
   {
     mark: "Skillsoft",
@@ -40,7 +46,7 @@ const CREDENTIALS: CredentialItem[] = [
     subtitle: "Verified certifications",
     count: "200+",
     href: "https://skillsoft.digitalbadges.skillsoft.com/profile/chaithanyapedhagali653656/wallet",
-    color: "145 115 255",
+    color: "42 78 148",
     variant: "wide",
   },
   {
@@ -49,7 +55,7 @@ const CREDENTIALS: CredentialItem[] = [
     title: "Introduction to Artificial Intelligence",
     subtitle: "Coursera, Aug 2020",
     href: "https://coursera.org/verify/6KWARKMGZ8BT",
-    color: "60 110 230",
+    color: "84 139 237",
   },
   {
     mark: "DataCamp",
@@ -57,7 +63,7 @@ const CREDENTIALS: CredentialItem[] = [
     title: "Introduction to Python",
     subtitle: "Verified",
     href: "https://www.datacamp.com/completed/statement-of-accomplishment/course/6004d9aef8eeac2762313d46d643901664b33c06",
-    color: "30 220 130",
+    color: "3 218 92",
   },
 ];
 
@@ -267,7 +273,12 @@ export default function CredentialsSection() {
             target="_blank"
             rel="noopener noreferrer"
             className={`creds-card${cred.variant ? ` ${cred.variant}` : ""}`}
-            style={{ "--c": cred.color } as React.CSSProperties}
+            style={
+              {
+                "--c": cred.color,
+                ...(cred.cardBg ? { background: cred.cardBg } : {}),
+              } as React.CSSProperties
+            }
           >
             <div className="creds-top">
               <span className="creds-mark">
