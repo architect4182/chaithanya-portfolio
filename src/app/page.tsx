@@ -20,9 +20,9 @@ export default function Home() {
       <TechnologiesSection />
       <AboutSection />
       <EcosystemSection />
-      <CredentialsSection />
       <MobileAppsSection />
       <ProjectsSection />
+      <CredentialsSection />
       <ServicesSection />
       <ContactSection />
       <Footer />

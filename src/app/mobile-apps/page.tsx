@@ -1,11 +1,37 @@
 "use client";
 
+import Link from "next/link";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import FloatingDock from "@/components/FloatingDock";
-import MobileAppCard from "@/components/MobileAppCard";
-import { motion } from "framer-motion";
 import { mobileApps } from "@/data/mobileApps";
+
+interface AppPageMeta {
+  subtitle: string;
+  tech: string;
+  stats: { value: string; label: string }[];
+}
+
+const APP_PAGE_META: Record<"kyro" | "crave", AppPageMeta> = {
+  kyro: {
+    subtitle: "Cards and payments wallet",
+    tech: "Expo, NativeWind, Zustand",
+    stats: [
+      { value: "5", label: "core screens" },
+      { value: "3", label: "card networks" },
+      { value: "3", label: "platforms" },
+    ],
+  },
+  crave: {
+    subtitle: "Food delivery with live tracking",
+    tech: "Expo Router, React Native Reanimated",
+    stats: [
+      { value: "10+", label: "app routes" },
+      { value: "4", label: "tracking stages" },
+      { value: "5", label: "menu filters" },
+    ],
+  },
+};
 
 export default function MobileAppsPage() {
   return (
@@ -15,70 +41,61 @@ export default function MobileAppsPage() {
         <Navbar />
       </div>
 
-      <motion.section
-        initial={{ y: 24, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
-        className="section-container"
-        style={{ minHeight: "65vh", paddingTop: "1.5rem" }}
-      >
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-end",
-            marginBottom: "2.25rem",
-            flexWrap: "wrap",
-            gap: "2rem",
-          }}
-        >
-          <div>
-            <span
-              style={{
-                color: "var(--accent-primary)",
-                fontWeight: 600,
-                fontSize: "0.9rem",
-                textTransform: "uppercase",
-                letterSpacing: "1px",
-              }}
-            >
-              Archive
-            </span>
-            <h1
-              style={{
-                fontSize: "clamp(2.5rem, 6vw, 4.8rem)",
-                fontWeight: 700,
-                marginTop: "0.4rem",
-                marginBottom: "0.85rem",
-                letterSpacing: "-0.03em",
-                background: "linear-gradient(180deg, #ffffff 40%, #ffa8b8 100%)",
-                WebkitBackgroundClip: "text",
-                backgroundClip: "text",
-                WebkitTextFillColor: "transparent",
-              }}
-            >
-              Mobile Apps
-            </h1>
-            <p
-              style={{
-                color: "var(--text-muted)",
-                fontSize: "clamp(0.98rem, 2.2vw, 1.1rem)",
-                maxWidth: "540px",
-                lineHeight: "1.6",
-              }}
-            >
-              From Pocket to Platform — Cross-platform iOS, Android, and Web applications built with
-              Expo, React Native, and modern mobile design systems.
-            </p>
-          </div>
-        </div>
+      <main className="apps">
+        <h1>Mobile apps</h1>
 
-        <div className="mobile-bento-grid">
-          {mobileApps.map((app, index) => (
-            <MobileAppCard key={app.slug} app={app} index={index} />
-          ))}
-        </div>
-      </motion.section>
+        {mobileApps.map((app) => {
+          const meta = APP_PAGE_META[app.slug];
+          return (
+            <article key={app.slug} className={app.slug}>
+              <div className="stage">
+                {app.homeScreenshotSrc && (
+                  <img
+                    src={app.homeScreenshotSrc}
+                    alt={`${app.name} home screen`}
+                  />
+                )}
+              </div>
+
+              <div className="info">
+                <h2>{app.name}</h2>
+                <p>{meta.subtitle}</p>
+                <p className="tech">{meta.tech}</p>
+
+                <div className="stats">
+                  {meta.stats.map((st) => (
+                    <div key={st.label}>
+                      <b>{st.value}</b>
+                      {st.label}
+                    </div>
+                  ))}
+                </div>
+
+                <div className="links">
+                  <Link className="main" href={`/mobile-apps/${app.slug}`}>
+                    View case study
+                  </Link>
+                  <a
+                    href={app.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live app
+                  </a>
+                  <a
+                    href={app.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </main>
+
       <Footer />
     </>
   );
