@@ -52,6 +52,8 @@ export default function Navbar({ variant = "dark" }: NavbarProps) {
   const [projectsOpen, setProjectsOpen] = useState(false);
   const [isDark, setIsDark] = useState(true);
   const menuWrapRef = useRef<HTMLDivElement>(null);
+  const switchRef = useRef<HTMLButtonElement>(null);
+  const fallbackTimerRef = useRef<number | null>(null);
 
   useEffect(() => {
     setProjectsOpen(false);
@@ -67,19 +69,75 @@ export default function Navbar({ variant = "dark" }: NavbarProps) {
     return () => {
       window.removeEventListener(THEME_EVENT, syncTheme);
       window.removeEventListener("storage", syncTheme);
+      if (fallbackTimerRef.current !== null) {
+        window.clearTimeout(fallbackTimerRef.current);
+      }
     };
   }, []);
 
   const toggleTheme = () => {
     const nextDark = !isDark;
-    document.documentElement.classList.toggle("theme-light", !nextDark);
-    try {
-      window.localStorage.setItem(THEME_STORAGE_KEY, nextDark ? "dark" : "light");
-    } catch {
-      // Ignore storage failures in restricted contexts
+    const applyTheme = () => {
+      document.documentElement.classList.toggle("theme-light", !nextDark);
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, nextDark ? "dark" : "light");
+      } catch {
+        // Ignore storage failures in restricted contexts
+      }
+      setIsDark(nextDark);
+      window.dispatchEvent(new CustomEvent(THEME_EVENT));
+    };
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
+
+    if (!reduceMotion && typeof doc.startViewTransition === "function") {
+      const rect = switchRef.current?.getBoundingClientRect();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = doc.startViewTransition(() => {
+        applyTheme();
+      });
+
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 580,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+        })
+        .catch(() => {});
+      return;
     }
-    setIsDark(nextDark);
-    window.dispatchEvent(new CustomEvent(THEME_EVENT));
+
+    if (!reduceMotion) {
+      document.documentElement.classList.add("theme-animating");
+      if (fallbackTimerRef.current !== null) {
+        window.clearTimeout(fallbackTimerRef.current);
+      }
+      fallbackTimerRef.current = window.setTimeout(() => {
+        document.documentElement.classList.remove("theme-animating");
+        fallbackTimerRef.current = null;
+      }, 520);
+    }
+
+    applyTheme();
   };
 
   useEffect(() => {
@@ -140,6 +198,7 @@ export default function Navbar({ variant = "dark" }: NavbarProps) {
         </div>
 
         <button
+          ref={switchRef}
           type="button"
           role="switch"
           aria-checked={isDark}
@@ -149,7 +208,7 @@ export default function Navbar({ variant = "dark" }: NavbarProps) {
           onClick={toggleTheme}
         >
           <span className="ios-theme-thumb" aria-hidden="true">
-            {isDark ? <MoonIcon /> : <SunIcon />}
+            {isDark ? <MoonIcon key="moon" /> : <SunIcon key="sun" />}
           </span>
         </button>
 

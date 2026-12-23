@@ -5592,6 +5592,66 @@ html.venom-engaged * {
     }
 }
 
+.ios-theme-thumb svg {
+    animation: ios-theme-icon-pop 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes ios-theme-icon-pop {
+    from {
+        opacity: 0;
+        transform: rotate(-45deg) scale(0.65);
+    }
+    to {
+        opacity: 1;
+        transform: rotate(0deg) scale(1);
+    }
+}
+
+/* Circular View Transition & Fallback Crossfade for Theme Toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+    z-index: 1;
+}
+
+::view-transition-new(root) {
+    z-index: 9998;
+}
+
+html.theme-animating body,
+html.theme-animating .ambient-canvas,
+html.theme-animating .hero-wrapper,
+html.theme-animating .hero-b-card,
+html.theme-animating .trusted-brands,
+html.theme-animating .about-split,
+html.theme-animating .eco,
+html.theme-animating .work,
+html.theme-animating .web,
+html.theme-animating .web article,
+html.theme-animating .creds,
+html.theme-animating .creds.ring,
+html.theme-animating .creds-card,
+html.theme-animating .do,
+html.theme-animating .do button,
+html.theme-animating .contact .card,
+html.theme-animating .footer,
+html.theme-animating .glass-dock,
+html.theme-animating .all,
+html.theme-animating .apps,
+html.theme-animating .cs,
+html.theme-animating .cs-main .card {
+    transition:
+        background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        background 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 /* =========================================================
    Light Mode Theme (Black <-> White Inversion, excluding Venom)
    ========================================================= */
