@@ -6,51 +6,48 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 interface CredentialItem {
   mark: string;
+  seal: string;
   logo: string;
   title: string;
   subtitle: string;
   href: string;
   color: string;
-  cardBg?: string;
-  count?: string;
   variant?: "big" | "wide";
 }
-
-const MICROSOFT_CARD_BG =
-  "radial-gradient(circle at 12% 16%, rgba(242, 80, 34, 0.26), transparent 44%), radial-gradient(circle at 36% 14%, rgba(127, 186, 0, 0.22), transparent 42%), radial-gradient(circle at 18% 46%, rgba(0, 164, 239, 0.34), transparent 52%), radial-gradient(circle at 42% 40%, rgba(255, 185, 0, 0.18), transparent 44%), linear-gradient(165deg, rgba(0, 164, 239, 0.28), #0b0d14 64%), #0b0d14";
 
 const CREDENTIALS: CredentialItem[] = [
   {
     mark: "Microsoft",
+    seal: "AB-100",
     logo: "https://api.companyenrich.com/logo/microsoft.com",
-    title: "AB-100 - Agentic AI Business Solutions Architect Expert",
+    title: "Agentic AI Business Solutions Architect Expert",
     subtitle: "Expert",
     href: "https://learn.microsoft.com/en-us/users/chaithanyapedhagali-6544/credentials/e71bec39af4b81eb?ref=https%3A%2F%2Fwww.linkedin.com%2F",
     color: "0 164 239",
-    cardBg: MICROSOFT_CARD_BG,
     variant: "big",
   },
   {
     mark: "Microsoft",
+    seal: "AI-103",
     logo: "https://api.companyenrich.com/logo/microsoft.com",
-    title: "AI-103 - Azure AI Apps and Agents Developer Associate",
+    title: "Azure AI Apps and Agents Developer Associate",
     subtitle: "Associate",
     href: "https://learn.microsoft.com/en-us/users/ChaithanyaPedhagali-6544/credentials/5DC9A0BDE6777F27?ref=https%3a%2f%2fwww.linkedin.com%2f",
     color: "0 164 239",
-    cardBg: MICROSOFT_CARD_BG,
   },
   {
     mark: "Skillsoft",
+    seal: "200+",
     logo: "https://api.companyenrich.com/logo/skillsoft.com",
     title: "Verified Digital Badge Wallet",
     subtitle: "Verified certifications",
-    count: "200+",
     href: "https://skillsoft.digitalbadges.skillsoft.com/profile/chaithanyapedhagali653656/wallet",
     color: "42 78 148",
     variant: "wide",
   },
   {
     mark: "IBM",
+    seal: "AI",
     logo: "https://api.companyenrich.com/logo/ibm.com",
     title: "Introduction to Artificial Intelligence",
     subtitle: "Coursera, Aug 2020",
@@ -59,6 +56,7 @@ const CREDENTIALS: CredentialItem[] = [
   },
   {
     mark: "DataCamp",
+    seal: "Python",
     logo: "https://api.companyenrich.com/logo/datacamp.com",
     title: "Introduction to Python",
     subtitle: "Verified",
@@ -123,20 +121,32 @@ export default function CredentialsSection() {
     gsap.registerPlugin(ScrollTrigger);
     section.classList.add("ring");
 
+    const h2El = section.querySelector("h2");
     const step = 360 / cards.length;
     const state = { a: 0, row: 0 };
 
     const render = () => {
-      const vw = window.innerWidth;
-      const vh = window.innerHeight;
-      const baseW = Math.min(540, vw * 0.86);
-      const baseH = Math.min(310, vh * 0.56);
+      const vw = section.clientWidth || window.innerWidth;
+      const vh = section.clientHeight || window.innerHeight;
+      const baseW = cards[0]?.offsetWidth || Math.min(540, vw * 0.86);
+      const baseH = cards[0]?.offsetHeight || Math.min(310, vh * 0.56);
       const radius = baseW * 0.92;
       const row = state.row;
-      const isDesktopOrTablet = vw >= 700;
+
+      const h2Bottom = h2El
+        ? h2El.offsetTop + h2El.offsetHeight
+        : vw <= 640
+          ? 56
+          : 72;
+      const safeTop = h2Bottom + (vw <= 640 ? 14 : 20);
+      const safeBottom = vw <= 640 ? 74 : 78;
+      const safeH = Math.max(220, vh - safeTop - safeBottom);
+      const centerOffsetY = safeTop + safeH / 2 - vh * 0.54;
 
       cards.forEach((c, i) => {
-        const deg = i * step - state.a;
+        // Normalize angle to [-180, 180] so cards always stay front-facing and unwind smoothly
+        const rawDeg = i * step - state.a;
+        const deg = ((((rawDeg + 180) % 360) + 360) % 360) - 180;
         const rad = (deg * Math.PI) / 180;
         const cos = Math.cos(rad);
         const vis = Math.max(0, Math.min(1, (cos - 0.34) / 0.66));
@@ -150,32 +160,38 @@ export default function CredentialsSection() {
         let rowY = 0;
         let rowScale = 1;
 
-        if (isDesktopOrTablet) {
+        if (vw >= 960) {
           const gap = 18;
           const topRow = i < 3;
           const cols = topRow ? 3 : 2;
           const colIdx = topRow ? i : i - 3;
           const availW = Math.min(1200, vw * 0.92);
           const targetW = (availW - gap * 2) / 3;
-          const maxVertScale = (vh * 0.33) / baseH;
-          rowScale = Math.min(0.76, targetW / baseW, maxVertScale);
+          const maxVertScale = (safeH - gap) / (baseH * 2);
+          rowScale = Math.max(
+            0.35,
+            Math.min(0.78, targetW / baseW, maxVertScale)
+          );
           const cellStep = baseW * rowScale + gap;
           const rowHeight = baseH * rowScale;
           rowX = (colIdx - (cols - 1) / 2) * cellStep;
-          rowY = (topRow ? -0.52 : 0.52) * (rowHeight + gap) + 12;
+          rowY = (topRow ? -0.5 : 0.5) * (rowHeight + gap) + centerOffsetY;
         } else {
-          const gap = 10;
+          const gap = vw <= 640 ? 10 : 16;
           const rowIdx = Math.floor(i / 2);
           const cols = rowIdx < 2 ? 2 : 1;
           const colIdx = i % 2;
           const availW = vw * 0.92;
           const targetW = (availW - gap) / 2;
-          const maxVertScale = (vh * 0.21) / baseH;
-          rowScale = Math.min(0.56, targetW / baseW, maxVertScale);
+          const maxVertScale = (safeH - gap * 2) / (baseH * 3);
+          rowScale = Math.max(
+            0.32,
+            Math.min(0.68, targetW / baseW, maxVertScale)
+          );
           const cellStep = baseW * rowScale + gap;
           const rowHeight = baseH * rowScale;
           rowX = (colIdx - (cols - 1) / 2) * cellStep;
-          rowY = (rowIdx - 1) * (rowHeight + gap) + 14;
+          rowY = (rowIdx - 1) * (rowHeight + gap) + centerOffsetY;
         }
 
         const x = rx + (rowX - rx) * row;
@@ -185,8 +201,8 @@ export default function CredentialsSection() {
         const sc = 1 + (rowScale - 1) * row;
         const op = smooth + (1 - smooth) * row;
 
-        c.style.transform = `translate3d(${x}px, ${y}px, ${z}px) rotateY(${ryDeg}deg) scale(${sc})`;
-        c.style.opacity = String(op);
+        c.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, ${z.toFixed(2)}px) rotateY(${ryDeg.toFixed(2)}deg) scale(${sc.toFixed(4)})`;
+        c.style.opacity = op.toFixed(4);
         c.style.zIndex = String(
           row > 0.5 ? 20 + i : Math.round(Math.max(0, cos) * 100)
         );
@@ -202,7 +218,7 @@ export default function CredentialsSection() {
           start: "top top",
           end: "+=2200",
           pin: true,
-          scrub: 0.4,
+          scrub: 0.25,
           invalidateOnRefresh: true,
           onRefresh: render,
         },
@@ -211,33 +227,75 @@ export default function CredentialsSection() {
         state,
         {
           a: step * (cards.length - 1),
-          duration: 0.72,
+          duration: 0.68,
           ease: "none",
           onUpdate: render,
         },
         0
-      ).to(
-        state,
-        {
-          row: 1,
-          duration: 0.2,
-          ease: "power2.inOut",
-          onUpdate: render,
-        },
-        0.74
-      ).to({}, { duration: 0.06 }, 0.94);
+      )
+        .to(
+          state,
+          {
+            row: 1,
+            duration: 0.2,
+            ease: "power2.inOut",
+            onUpdate: render,
+          },
+          0.7
+        )
+        .to({}, { duration: 0.1 }, 0.9);
 
       if (giantEl) {
         tl.fromTo(
           giantEl,
           { x: 0, opacity: 1 },
-          { x: () => -window.innerWidth * 0.85, opacity: 0.35, duration: 0.94, ease: "none" },
+          {
+            x: () => -window.innerWidth * 0.85,
+            opacity: 0.35,
+            duration: 0.9,
+            ease: "none",
+          },
           0
         );
       }
     }, section);
 
     render();
+
+    let refreshRaf: number | null = null;
+    let lastBodyHeight = document.body.scrollHeight;
+    const scheduleRefresh = () => {
+      if (refreshRaf !== null) return;
+      refreshRaf = window.requestAnimationFrame(() => {
+        refreshRaf = null;
+        ScrollTrigger.refresh();
+        render();
+      });
+    };
+
+    const resizeObserver = new ResizeObserver(() => {
+      const nextHeight = document.body.scrollHeight;
+      if (Math.abs(nextHeight - lastBodyHeight) > 2) {
+        lastBodyHeight = nextHeight;
+        scheduleRefresh();
+      } else {
+        render();
+      }
+    });
+    resizeObserver.observe(document.body);
+    resizeObserver.observe(section);
+
+    const onWindowLoad = () => {
+      lastBodyHeight = document.body.scrollHeight;
+      scheduleRefresh();
+    };
+    window.addEventListener("load", onWindowLoad);
+    if ("fonts" in document) {
+      void document.fonts.ready.then(() => {
+        lastBodyHeight = document.body.scrollHeight;
+        scheduleRefresh();
+      });
+    }
 
     const focusHandlers = cards.map((card, i) => {
       const onFocus = () => {
@@ -246,7 +304,7 @@ export default function CredentialsSection() {
         if (!st) return;
         window.scrollTo(
           0,
-          st.start + (st.end - st.start) * ((0.72 * i) / (cards.length - 1))
+          st.start + (st.end - st.start) * ((0.68 * i) / (cards.length - 1))
         );
       };
       card.addEventListener("focus", onFocus);
@@ -294,6 +352,9 @@ export default function CredentialsSection() {
     section.addEventListener("click", onClickCapture, true);
 
     return () => {
+      if (refreshRaf !== null) window.cancelAnimationFrame(refreshRaf);
+      resizeObserver.disconnect();
+      window.removeEventListener("load", onWindowLoad);
       glowHandlers.forEach(({ card, onPointerMove, cancel }) => {
         cancel();
         card.removeEventListener("pointermove", onPointerMove);
@@ -326,6 +387,23 @@ export default function CredentialsSection() {
         className="creds"
         aria-label="Verified credentials"
       >
+        <svg
+          width="0"
+          height="0"
+          aria-hidden="true"
+          style={{ position: "absolute", pointerEvents: "none" }}
+        >
+          <defs>
+            <filter id="creds-metal-noise">
+              <feTurbulence
+                type="fractalNoise"
+                baseFrequency="0.004 0.9"
+                numOctaves={3}
+              />
+              <feColorMatrix type="saturate" values="0" />
+            </filter>
+          </defs>
+        </svg>
         <h2>Verified credentials</h2>
         <div ref={giantRef} className="creds-giant" aria-hidden="true">
           CERTIFIED &bull; CERTIFIED &bull; CERTIFIED
@@ -341,39 +419,44 @@ export default function CredentialsSection() {
               target="_blank"
               rel="noopener noreferrer"
               className={`creds-card${cred.variant ? ` ${cred.variant}` : ""}`}
-              style={
-                {
-                  "--c": cred.color,
-                  ...(cred.cardBg ? { background: cred.cardBg } : {}),
-                } as React.CSSProperties
-              }
+              style={{ "--c": cred.color } as React.CSSProperties}
             >
+              <svg className="creds-noise" aria-hidden="true">
+                <rect
+                  width="100%"
+                  height="100%"
+                  filter="url(#creds-metal-noise)"
+                />
+              </svg>
+              <span className="creds-glare" aria-hidden="true" />
               <div className="creds-top">
                 <span className="creds-mark">
                   <img src={cred.logo} alt={cred.mark} loading="lazy" />
                 </span>
-                <span className="creds-arrow" aria-hidden="true">
-                  <svg
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.2"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <line x1="7" y1="17" x2="17" y2="7" />
-                    <polyline points="7 7 17 7 17 17" />
-                  </svg>
-                </span>
+                <span className="creds-seal">{cred.seal}</span>
               </div>
-              <div>
-                {cred.count ? (
-                  <div className="creds-count">{cred.count}</div>
-                ) : null}
+              <div className="creds-content">
                 <h3>{cred.title}</h3>
-                <p>{cred.subtitle}</p>
+                <div className="creds-bottom">
+                  <p>{cred.subtitle}</p>
+                  <span className="creds-verify">
+                    Verify credential
+                    <svg
+                      width="12"
+                      height="12"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.3"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <line x1="7" y1="17" x2="17" y2="7" />
+                      <polyline points="7 7 17 7 17 17" />
+                    </svg>
+                  </span>
+                </div>
               </div>
             </a>
           ))}

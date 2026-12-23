@@ -1,5 +1,14 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Outfit, Sora, Space_Grotesk } from "next/font/google";
+import {
+  Geist,
+  Geist_Mono,
+  Instrument_Sans,
+  Mulish,
+  Outfit,
+  Sora,
+  Source_Code_Pro,
+  Space_Grotesk,
+} from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -30,6 +39,24 @@ const spaceGrotesk = Space_Grotesk({
   weight: ["300", "500", "700"],
 });
 
+const mulish = Mulish({
+  variable: "--font-mulish",
+  subsets: ["latin"],
+  weight: ["600", "700"],
+});
+
+const instrumentSans = Instrument_Sans({
+  variable: "--font-instrument-sans",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+});
+
+const sourceCodePro = Source_Code_Pro({
+  variable: "--font-source-code-pro",
+  subsets: ["latin"],
+  weight: ["500"],
+});
+
 import SmoothScroll from "../components/SmoothScroll";
 import GlassEnvironment from "../components/GlassEnvironment";
 import LetsCollabButton from "../components/LetsCollabButton";
@@ -45,7 +72,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${sora.variable} ${spaceGrotesk.variable}`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${sora.variable} ${spaceGrotesk.variable} ${mulish.variable} ${instrumentSans.variable} ${sourceCodePro.variable}`}
+    >
       <head>
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://res.cloudinary.com" />

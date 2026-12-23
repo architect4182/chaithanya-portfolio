@@ -43,39 +43,51 @@ export default function MobileAppsSection() {
         <Link href="/mobile-apps">View all projects</Link>
       </header>
 
-      <div className="work-grid">
+      <div className="ex">
         {mobileApps.map((app) => {
           const meta = PRESENTATION_BY_SLUG[app.slug];
           return (
-            <article key={app.slug} className={meta.theme}>
-              <h3>{app.name}</h3>
-              <p>{meta.subtitle}</p>
+            <article
+              key={app.slug}
+              tabIndex={0}
+              className={app.slug === "kyro" ? "k" : "c"}
+            >
+              <div>
+                <h3>{app.name}</h3>
+                <p>{meta.subtitle}</p>
+                <ul>
+                  {meta.stats.map((st) => (
+                    <li key={st.label}>
+                      <b>{st.value}</b> {st.label}
+                    </li>
+                  ))}
+                </ul>
+                <p className="l">
+                  <Link className="b" href={`/mobile-apps/${app.slug}`}>
+                    View case study
+                  </Link>
+                  <a
+                    href={app.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live app
+                  </a>
+                  <a
+                    href={app.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                </p>
+              </div>
               {app.homeScreenshotSrc && (
                 <img
                   src={app.homeScreenshotSrc}
                   alt={`${app.name} home screen`}
-                  loading="lazy"
                 />
               )}
-              <div className="work-stats">
-                {meta.stats.map((st) => (
-                  <div key={st.label}>
-                    <b>{st.value}</b>
-                    {st.label}
-                  </div>
-                ))}
-              </div>
-              <div className="work-links">
-                <Link className="main" href={`/mobile-apps/${app.slug}`}>
-                  View case study
-                </Link>
-                <a href={app.liveUrl} target="_blank" rel="noopener noreferrer">
-                  Live app
-                </a>
-                <a href={app.repoUrl} target="_blank" rel="noopener noreferrer">
-                  GitHub
-                </a>
-              </div>
             </article>
           );
         })}
