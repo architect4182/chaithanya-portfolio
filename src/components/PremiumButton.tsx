@@ -33,29 +33,13 @@ export default function PremiumButton({
         {children}
       </span>
 
-      <div
-        className="premium-btn-circle"
-        style={{
-          width: "36px",
-          height: "36px",
-          borderRadius: "50%",
-          background: "linear-gradient(135deg, #ff3b54 0%, #d9142c 100%)",
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          marginLeft: "12px",
-          position: "relative",
-          zIndex: 2,
-          boxShadow: "inset 0 1px 1px rgba(255, 255, 255, 0.35), 0 4px 12px rgba(255, 45, 70, 0.35)",
-          flexShrink: 0,
-        }}
-      >
+      <div className="premium-btn-circle">
         <svg
           width="16"
           height="16"
           viewBox="0 0 24 24"
           fill="none"
-          stroke="#ffffff"
+          stroke="currentColor"
           strokeWidth="2.5"
           strokeLinecap="round"
           strokeLinejoin="round"
