@@ -29,7 +29,7 @@ const SCENE_COLORS = [
 export default function ProjectsPage() {
   const [filter, setFilter] = useState<string>("All");
   const pageRef = useRef<HTMLElement>(null);
-  const sceneRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const sceneRefs = useRef<(HTMLElement | null)[]>([]);
 
   const filteredProjects =
     filter === "All"
@@ -82,29 +82,6 @@ export default function ProjectsPage() {
     };
   }, [filteredProjects]);
 
-  const handleScenePointerMove = (
-    e: React.PointerEvent<HTMLAnchorElement>
-  ) => {
-    if (
-      e.pointerType !== "mouse" ||
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    ) {
-      return;
-    }
-    const win = e.currentTarget.querySelector(".win") as HTMLElement | null;
-    if (!win) return;
-    const rx = (0.5 - e.clientY / window.innerHeight) * 10;
-    const ry = (e.clientX / window.innerWidth - 0.5) * 14;
-    win.style.transform = `rotateY(${ry}deg) rotateX(${rx}deg)`;
-  };
-
-  const handleScenePointerLeave = (
-    e: React.PointerEvent<HTMLAnchorElement>
-  ) => {
-    const win = e.currentTarget.querySelector(".win") as HTMLElement | null;
-    if (win) win.style.transform = "";
-  };
-
   return (
     <>
       <FloatingDock />
@@ -137,26 +114,21 @@ export default function ProjectsPage() {
               SCENE_COLORS[(globalIndex >= 0 ? globalIndex : idx) % SCENE_COLORS.length];
 
             return (
-              <a
+              <article
                 key={project.title}
                 ref={(el) => {
                   sceneRefs.current[idx] = el;
                 }}
                 className="scene"
-                href={project.link || project.github}
-                target="_blank"
-                rel="noopener noreferrer"
                 data-c={sceneColor}
-                onPointerMove={handleScenePointerMove}
-                onPointerLeave={handleScenePointerLeave}
               >
                 <span className="giant" aria-hidden="true">
                   {project.title} {project.title}
                 </span>
 
-                <span className="win">
+                <div className="win">
                   <span className="dots" />
-                  <span className="win-stage">
+                  <div className="win-stage">
                     <img src={project.image} alt={`${project.title} preview`} />
                     {project.video && (
                       <ProjectVideo
@@ -165,15 +137,31 @@ export default function ProjectsPage() {
                         style={{ borderRadius: 0, objectPosition: "top" }}
                       />
                     )}
-                  </span>
-                </span>
+                  </div>
+                </div>
 
-                <span className="name">
+                <div className="name">
                   <b>{project.title}</b>
-                  <span>{project.filterCategories[0] || project.category}</span>
-                  <em>View project</em>
-                </span>
-              </a>
+                  <div className="scene-actions">
+                    <a
+                      className="scene-btn-primary"
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      View project
+                    </a>
+                    <a
+                      className="scene-btn-secondary"
+                      href={project.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub
+                    </a>
+                  </div>
+                </div>
+              </article>
             );
           })}
         </div>
