@@ -1,48 +1,47 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
-import {
-  Geist,
-  Geist_Mono,
-  Mulish,
-  Outfit,
-  Sora,
-  Source_Code_Pro,
-  Space_Grotesk,
-} from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
+const geistSans = localFont({
+  src: "../fonts/geist-sans-latin.woff2",
   variable: "--font-geist-sans",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const geistMono = Geist_Mono({
+const geistMono = localFont({
+  src: "../fonts/geist-mono-latin.woff2",
   variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: "100 900",
+  display: "swap",
 });
 
-const sora = Sora({
+const sora = localFont({
+  src: "../fonts/sora-latin.woff2",
   variable: "--font-sora",
-  subsets: ["latin"],
-  weight: ["300", "400", "600"],
+  weight: "300 600",
+  display: "swap",
 });
 
-const outfit = Outfit({
+const outfit = localFont({
+  src: "../fonts/outfit-latin.woff2",
   variable: "--font-outfit",
-  subsets: ["latin"],
-  weight: ["300", "400", "600", "700"],
+  weight: "300 700",
+  display: "swap",
 });
 
-const spaceGrotesk = Space_Grotesk({
+const spaceGrotesk = localFont({
+  src: "../fonts/space-grotesk-latin.woff2",
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["300", "500", "700"],
+  weight: "300 700",
+  display: "swap",
 });
 
-const mulish = Mulish({
+const mulish = localFont({
+  src: "../fonts/mulish-latin.woff2",
   variable: "--font-mulish",
-  subsets: ["latin"],
-  weight: ["600", "700"],
+  weight: "600 700",
+  display: "swap",
 });
 
 const instrumentSans = localFont({
@@ -52,10 +51,11 @@ const instrumentSans = localFont({
   display: "swap",
 });
 
-const sourceCodePro = Source_Code_Pro({
+const sourceCodePro = localFont({
+  src: "../fonts/source-code-pro-latin.woff2",
   variable: "--font-source-code-pro",
-  subsets: ["latin"],
-  weight: ["500"],
+  weight: "500",
+  display: "swap",
 });
 
 import SmoothScroll from "../components/SmoothScroll";
