@@ -1,0 +1,268 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+
+interface CredentialItem {
+  mark: string;
+  title: string;
+  subtitle: string;
+  href: string;
+  color: string;
+  count?: string;
+  variant?: "big" | "wide";
+}
+
+const CREDENTIALS: CredentialItem[] = [
+  {
+    mark: "AB-100",
+    title: "Agentic AI Business Solutions Architect Expert",
+    subtitle: "Microsoft Certified, Expert",
+    href: "https://learn.microsoft.com/en-us/users/chaithanyapedhagali-6544/credentials/e71bec39af4b81eb?ref=https%3A%2F%2Fwww.linkedin.com%2F",
+    color: "80 140 255",
+    variant: "big",
+  },
+  {
+    mark: "AI-103",
+    title: "Azure AI Apps and Agents Developer Associate",
+    subtitle: "Microsoft Certified, Associate",
+    href: "https://learn.microsoft.com/en-us/users/ChaithanyaPedhagali-6544/credentials/5DC9A0BDE6777F27?ref=https%3a%2f%2fwww.linkedin.com%2f",
+    color: "40 200 210",
+  },
+  {
+    mark: "Skillsoft",
+    title: "Verified Digital Badge Wallet",
+    subtitle: "Verified certifications",
+    count: "200+",
+    href: "https://skillsoft.digitalbadges.skillsoft.com/profile/chaithanyapedhagali653656/wallet",
+    color: "145 115 255",
+    variant: "wide",
+  },
+  {
+    mark: "IBM",
+    title: "Introduction to Artificial Intelligence",
+    subtitle: "Coursera, Aug 2020",
+    href: "https://coursera.org/verify/6KWARKMGZ8BT",
+    color: "60 110 230",
+  },
+  {
+    mark: "DataCamp",
+    title: "Introduction to Python",
+    subtitle: "Verified",
+    href: "https://www.datacamp.com/completed/statement-of-accomplishment/course/6004d9aef8eeac2762313d46d643901664b33c06",
+    color: "30 220 130",
+  },
+];
+
+export default function CredentialsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const giantRef = useRef<HTMLDivElement>(null);
+  const cardRefs = useRef<Array<HTMLAnchorElement | null>>([]);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const giantEl = giantRef.current;
+    if (!section) return;
+
+    const cards = cardRefs.current.filter(
+      (c): c is HTMLAnchorElement => c !== null
+    );
+    if (cards.length === 0) return;
+
+    const still = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const glowHandlers = cards.map((card) => {
+      const onPointerMove = (e: PointerEvent) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${((e.clientX - r.left) / r.width) * 100}%`);
+        card.style.setProperty("--my", `${((e.clientY - r.top) / r.height) * 100}%`);
+      };
+      card.addEventListener("pointermove", onPointerMove);
+      return { card, onPointerMove };
+    });
+
+    if (still) {
+      return () => {
+        glowHandlers.forEach(({ card, onPointerMove }) => {
+          card.removeEventListener("pointermove", onPointerMove);
+        });
+      };
+    }
+
+    gsap.registerPlugin(ScrollTrigger);
+    section.classList.add("ring");
+
+    const step = 360 / cards.length;
+    const state = { a: 0 };
+
+    const render = () => {
+      const radius = Math.min(540, window.innerWidth * 0.86) * 0.85;
+      cards.forEach((c, i) => {
+        const deg = i * step - state.a;
+        const rad = (deg * Math.PI) / 180;
+        const front = (Math.cos(rad) + 1) / 2;
+        c.style.transform = `translateX(${Math.sin(rad) * radius}px) translateZ(${(Math.cos(rad) - 1) * radius}px) rotateY(${deg * 0.6}deg)`;
+        c.style.opacity = String(0.12 + 0.88 * front * front);
+        c.style.zIndex = String(Math.round(front * 100));
+      });
+    };
+
+    let tl: gsap.core.Timeline | null = null;
+    const ctx = gsap.context(() => {
+      tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: section,
+          start: "top top",
+          end: "+=2600",
+          pin: true,
+          scrub: 1,
+          snap: 1 / (cards.length - 1),
+          invalidateOnRefresh: true,
+          onRefresh: render,
+        },
+      });
+      tl.to(
+        state,
+        {
+          a: step * (cards.length - 1),
+          ease: "none",
+          onUpdate: render,
+        },
+        0
+      );
+      if (giantEl) {
+        tl.fromTo(
+          giantEl,
+          { x: 0 },
+          { x: () => -window.innerWidth, ease: "none" },
+          0
+        );
+      }
+    }, section);
+
+    render();
+
+    const focusHandlers = cards.map((card, i) => {
+      const onFocus = () => {
+        if (!card.matches(":focus-visible")) return;
+        const st = tl?.scrollTrigger;
+        if (!st) return;
+        window.scrollTo(
+          0,
+          st.start + ((st.end - st.start) * i) / (cards.length - 1)
+        );
+      };
+      card.addEventListener("focus", onFocus);
+      return { card, onFocus };
+    });
+
+    let lastX: number | null = null;
+    let moved = 0;
+
+    const onPointerDown = (e: PointerEvent) => {
+      if (e.button === 0) {
+        lastX = e.clientX;
+        moved = 0;
+      }
+    };
+
+    const onWindowPointerMove = (e: PointerEvent) => {
+      if (lastX === null) return;
+      const dx = lastX - e.clientX;
+      lastX = e.clientX;
+      moved += Math.abs(dx);
+      const st = tl?.scrollTrigger;
+      if (!st) return;
+      window.scrollTo({
+        top: Math.min(st.end, Math.max(st.start, window.scrollY + dx * 2.5)),
+        behavior: "auto",
+      });
+    };
+
+    const onPointerEnd = () => {
+      lastX = null;
+    };
+
+    const onDragStart = (e: DragEvent) => e.preventDefault();
+    const onClickCapture = (e: MouseEvent) => {
+      if (moved > 8) e.preventDefault();
+    };
+
+    window.addEventListener("resize", render);
+    section.addEventListener("pointerdown", onPointerDown);
+    window.addEventListener("pointermove", onWindowPointerMove);
+    window.addEventListener("pointerup", onPointerEnd);
+    window.addEventListener("pointercancel", onPointerEnd);
+    section.addEventListener("dragstart", onDragStart);
+    section.addEventListener("click", onClickCapture, true);
+
+    return () => {
+      glowHandlers.forEach(({ card, onPointerMove }) => {
+        card.removeEventListener("pointermove", onPointerMove);
+      });
+      focusHandlers.forEach(({ card, onFocus }) => {
+        card.removeEventListener("focus", onFocus);
+      });
+      window.removeEventListener("resize", render);
+      section.removeEventListener("pointerdown", onPointerDown);
+      window.removeEventListener("pointermove", onWindowPointerMove);
+      window.removeEventListener("pointerup", onPointerEnd);
+      window.removeEventListener("pointercancel", onPointerEnd);
+      section.removeEventListener("dragstart", onDragStart);
+      section.removeEventListener("click", onClickCapture, true);
+      ctx.revert();
+      section.classList.remove("ring");
+      cards.forEach((c) => {
+        c.style.transform = "";
+        c.style.opacity = "";
+        c.style.zIndex = "";
+      });
+    };
+  }, []);
+
+  return (
+    <section
+      id="credentials"
+      ref={sectionRef}
+      className="creds"
+      aria-label="Verified credentials"
+    >
+      <h2>Verified credentials</h2>
+      <div ref={giantRef} className="creds-giant" aria-hidden="true">
+        CERTIFIED &bull; CERTIFIED &bull; CERTIFIED
+      </div>
+      <div className="creds-grid">
+        {CREDENTIALS.map((cred, index) => (
+          <a
+            key={cred.mark}
+            ref={(el) => {
+              cardRefs.current[index] = el;
+            }}
+            href={cred.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={`creds-card${cred.variant ? ` ${cred.variant}` : ""}`}
+            style={{ "--c": cred.color } as React.CSSProperties}
+          >
+            <div className="creds-top">
+              <span className="creds-mark">{cred.mark}</span>
+              <span className="creds-arrow" aria-hidden="true">
+                &#8599;
+              </span>
+            </div>
+            <div>
+              {cred.count ? (
+                <div className="creds-count">{cred.count}</div>
+              ) : null}
+              <h3>{cred.title}</h3>
+              <p>{cred.subtitle}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  );
+}

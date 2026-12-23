@@ -26,15 +26,6 @@ const GrokIcon = ({ size = 18 }: { size?: number }) => (
   </svg>
 );
 
-const MicrosoftIcon = ({ size = 24 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ display: "block" }} aria-hidden="true">
-    <rect x="2" y="2" width="9.5" height="9.5" fill="#F25022" />
-    <rect x="12.5" y="2" width="9.5" height="9.5" fill="#7FBA00" />
-    <rect x="2" y="12.5" width="9.5" height="9.5" fill="#00A4EF" />
-    <rect x="12.5" y="12.5" width="9.5" height="9.5" fill="#FFB900" />
-  </svg>
-);
-
 export default function ExperienceSection() {
   const aiTools: Array<{
     name: string;
@@ -69,45 +60,6 @@ export default function ExperienceSection() {
     },
   ];
 
-  const credentials: Array<{
-    title: string;
-    subtitle: string;
-    link: string;
-    logo?: string;
-    icon?: React.ReactNode;
-  }> = [
-      {
-        title: "Agentic AI Business Solutions Architect Expert",
-        subtitle: "AB 100 • Microsoft Certified • Expert",
-        link: "https://learn.microsoft.com/en-us/users/chaithanyapedhagali-6544/credentials/e71bec39af4b81eb?ref=https%3A%2F%2Fwww.linkedin.com%2F",
-        icon: <MicrosoftIcon size={24} />,
-      },
-      {
-        title: "Azure AI Apps and Agents Developer Associate",
-        subtitle: "AI 103 • Microsoft Certified • Associate",
-        link: "https://learn.microsoft.com/en-us/users/ChaithanyaPedhagali-6544/credentials/5DC9A0BDE6777F27?ref=https%3a%2f%2fwww.linkedin.com%2f",
-        icon: <MicrosoftIcon size={24} />,
-      },
-      {
-        title: "Verified Digital Badge Wallet",
-        subtitle: "Skillsoft • 200+ Verified Certifications",
-        link: "https://skillsoft.digitalbadges.skillsoft.com/profile/chaithanyapedhagali653656/wallet",
-        logo: "https://api.companyenrich.com/logo/skillsoft.com",
-      },
-      {
-        title: "Introduction to Artificial Intelligence",
-        subtitle: "IBM (Coursera) • Aug 2020",
-        link: "https://coursera.org/verify/6KWARKMGZ8BT",
-        logo: "https://api.companyenrich.com/logo/ibm.com",
-      },
-      {
-        title: "Introduction to Python",
-        subtitle: "DataCamp • Verified",
-        link: "https://www.datacamp.com/completed/statement-of-accomplishment/course/6004d9aef8eeac2762313d46d643901664b33c06",
-        logo: "https://api.companyenrich.com/logo/datacamp.com",
-      },
-    ];
-
   return (
     <motion.section
       id="experience"
@@ -120,7 +72,7 @@ export default function ExperienceSection() {
     >
       <div style={{ marginBottom: "2.5rem" }}>
         <span style={{ color: "var(--accent-primary)", fontWeight: 600, fontSize: "0.9rem", textTransform: "uppercase", letterSpacing: "1px" }}>
-          Career &amp; Credentials
+          Career &amp; Stack
         </span>
         <h2 className="section-title" style={{ marginBottom: 0, marginTop: "0.5rem" }}>
           Experience
@@ -175,7 +127,7 @@ export default function ExperienceSection() {
           </div>
         </div>
 
-        {/* Right Column: Open Editorial Credentials & Ecosystem */}
+        {/* Right Column: AI & Design Ecosystem */}
         <motion.div
           className="experience-sidebar"
           initial={{ opacity: 0, y: 24 }}
@@ -184,65 +136,6 @@ export default function ExperienceSection() {
           transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1], delay: 0.1 }}
           style={{ transform: "translateZ(0)" }}
         >
-          <div>
-            <span className="stat-label" style={{ display: "block", marginBottom: "1rem" }}>
-              Verified Credentials
-            </span>
-            <div style={{ display: "flex", flexDirection: "column" }}>
-              {credentials.map((cert) => (
-                <a
-                  key={cert.title}
-                  href={cert.link}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="credential-row"
-                >
-                  {cert.icon ? (
-                    <span
-                      style={{
-                        width: "28px",
-                        height: "28px",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        flexShrink: 0,
-                      }}
-                    >
-                      {cert.icon}
-                    </span>
-                  ) : (
-                    <img
-                      src={cert.logo}
-                      alt={cert.title}
-                      loading="lazy"
-                      style={{
-                        width: "28px",
-                        height: "28px",
-                        borderRadius: "6px",
-                        objectFit: "contain",
-                        flexShrink: 0,
-                      }}
-                    />
-                  )}
-                  <div style={{ flex: 1, minWidth: 0 }}>
-                    <div style={{ color: "var(--text-white)", fontSize: "0.92rem", fontWeight: 600, lineHeight: 1.3 }}>
-                      {cert.title}
-                    </div>
-                    <div style={{ color: "var(--text-muted)", fontSize: "0.78rem", marginTop: "0.15rem" }}>
-                      {cert.subtitle}
-                    </div>
-                  </div>
-                  <span className="credential-arrow" aria-hidden="true">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                      <line x1="7" y1="17" x2="17" y2="7" />
-                      <polyline points="7 7 17 7 17 17" />
-                    </svg>
-                  </span>
-                </a>
-              ))}
-            </div>
-          </div>
-
           <div style={{ paddingTop: "0.5rem" }}>
             <span className="stat-label" style={{ marginBottom: "1rem", display: "block" }}>
               AI &amp; Design Ecosystem

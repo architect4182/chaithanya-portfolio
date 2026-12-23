@@ -5,6 +5,7 @@ import HeroSection from "../components/HeroSection";
 import TechnologiesSection from "../components/TechnologiesSection";
 import AboutSection from "../components/AboutSection";
 import ExperienceSection from "../components/ExperienceSection";
+import CredentialsSection from "../components/CredentialsSection";
 import MobileAppsSection from "../components/MobileAppsSection";
 import ProjectsSection from "../components/ProjectsSection";
 import ServicesSection from "../components/ServicesSection";
@@ -19,6 +20,7 @@ export default function Home() {
       <TechnologiesSection />
       <AboutSection />
       <ExperienceSection />
+      <CredentialsSection />
       <MobileAppsSection />
       <ProjectsSection />
       <ServicesSection />
