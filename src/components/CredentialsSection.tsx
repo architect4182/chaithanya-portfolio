@@ -353,7 +353,19 @@ export default function CredentialsSection() {
                   <img src={cred.logo} alt={cred.mark} loading="lazy" />
                 </span>
                 <span className="creds-arrow" aria-hidden="true">
-                  &#8599;
+                  <svg
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2.2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <line x1="7" y1="17" x2="17" y2="7" />
+                    <polyline points="7 7 17 7 17 17" />
+                  </svg>
                 </span>
               </div>
               <div>

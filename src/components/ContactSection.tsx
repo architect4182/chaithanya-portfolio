@@ -9,6 +9,25 @@ const PROFILE_LINKS = [
   { label: "Resume", href: "/resume.pdf" },
 ] as const;
 
+function ArrowUpRightSvg({ size = 20 }: { size?: number }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <line x1="7" y1="17" x2="17" y2="7" />
+      <polyline points="7 7 17 7 17 17" />
+    </svg>
+  );
+}
+
 export default function ContactSection() {
   const cardRef = useRef<HTMLDivElement>(null);
   const email = "chaithanya.pr41@gmail.com";
@@ -37,7 +56,11 @@ export default function ContactSection() {
             href={`mailto:${email}`}
             aria-label="Email Chaithanya"
           >
-            <svg viewBox="0 0 200 200" aria-hidden="true">
+            <svg
+              className="badge-ring-svg"
+              viewBox="0 0 200 200"
+              aria-hidden="true"
+            >
               <path
                 id="contact-badge-ring"
                 fill="none"
@@ -49,7 +72,9 @@ export default function ContactSection() {
                 </textPath>
               </text>
             </svg>
-            <b aria-hidden="true">&#8599;</b>
+            <b aria-hidden="true">
+              <ArrowUpRightSvg size={32} />
+            </b>
           </a>
         </div>
 
@@ -61,7 +86,10 @@ export default function ContactSection() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {item.label} <span aria-hidden="true">&#8599;</span>
+              {item.label}{" "}
+              <span aria-hidden="true">
+                <ArrowUpRightSvg size={20} />
+              </span>
             </a>
           ))}
         </nav>

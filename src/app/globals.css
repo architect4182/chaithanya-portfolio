@@ -2643,15 +2643,23 @@ body {
 
 .footer {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
-    padding: 2.5rem 5%;
+    text-align: center;
+    width: 100%;
+    padding: 2rem 5% 34px;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
     background: rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     position: relative;
     z-index: 2;
+}
+
+.footer p {
+    color: rgba(255, 255, 255, 0.52);
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
 }
 
 /* =========================================================
@@ -2863,7 +2871,7 @@ body {
         flex-direction: column;
         gap: 1.5rem;
         text-align: center;
-        padding: 2rem 4.5% 96px 4.5%;
+        padding: 2rem 4.5% 112px 4.5%;
     }
 
     .glass-dock {
@@ -5512,9 +5520,12 @@ body {
     text-decoration: none;
 }
 
-.contact .badge svg {
+.contact .badge .badge-ring-svg {
     position: absolute;
     inset: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
     animation: contact-badge-spin 14s linear infinite;
     fill: currentColor;
     font-size: 15px;
@@ -5522,15 +5533,23 @@ body {
 }
 
 .contact .badge b {
+    position: relative;
+    z-index: 1;
     width: 104px;
     height: 104px;
     border-radius: 50%;
     background: #fff;
     color: #000;
-    display: grid;
-    place-items: center;
-    font-size: 2.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     transition: transform 0.3s;
+}
+
+.contact .badge b svg {
+    width: 32px;
+    height: 32px;
+    display: block;
 }
 
 .contact .badge:hover b {
@@ -5557,9 +5576,16 @@ body {
     font-weight: 500;
     display: flex;
     justify-content: space-between;
+    align-items: center;
     transition:
         background 0.3s,
         color 0.3s;
+}
+
+.contact nav a span {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
 }
 
 .contact nav a + a {
@@ -5608,12 +5634,16 @@ body {
     .contact .badge b {
         width: 82px;
         height: 82px;
-        font-size: 1.9rem;
+    }
+
+    .contact .badge b svg {
+        width: 26px;
+        height: 26px;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .contact .badge svg {
+    .contact .badge .badge-ring-svg {
         animation: none;
     }
 }
@@ -5622,8 +5652,8 @@ body {
    Floating 3D Venom Goo "Let's Collab" Button
    ========================================================= */
 :root {
-    --venom-right: 124px;
-    --venom-bottom: 62px;
+    --venom-right: 108px;
+    --venom-bottom: 44px;
     --venom-w: 680px;
     --venom-h: 560px;
 }
@@ -5708,18 +5738,28 @@ html.venom-engaged * {
     }
 
     .venom-hit {
-        right: 16px !important;
+        right: clamp(1rem, 2.5vw, 1.75rem) !important;
         left: auto !important;
         top: auto !important;
-        bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px)) !important;
+        bottom: calc(1rem + env(safe-area-inset-bottom, 0px)) !important;
         width: auto !important;
         transform: none !important;
-        height: 46px !important;
-        padding: 0 22px !important;
-        font-size: 15px !important;
+        height: 52px !important;
+        padding: 0 24px !important;
+        font-size: 16px !important;
     }
 
     .venom-hit:hover {
         transform: translateY(-2px) scale(1.02) !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .venom-hit {
+        right: 16px !important;
+        bottom: calc(4.8rem + env(safe-area-inset-bottom, 0px)) !important;
+        height: 46px !important;
+        padding: 0 20px !important;
+        font-size: 15px !important;
     }
 }
