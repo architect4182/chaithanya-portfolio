@@ -4,7 +4,9 @@ export default function AboutSection() {
   return (
     <section className="about-split" id="about">
       <header>
-        <h2>The person behind the code</h2>
+        <h2>
+          The person behind <span>the code</span>
+        </h2>
         <p>Chaithanya Pedhagali, Technology Engineer at NTT DATA</p>
       </header>
       <div>

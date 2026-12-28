@@ -8,7 +8,9 @@ export default function ProjectsSection() {
   return (
     <section className="web" id="projects">
       <header>
-        <h2>From pixels to platforms</h2>
+        <h2>
+          From pixels to <span>platforms</span>
+        </h2>
         <Link href="/projects">View all projects</Link>
       </header>
 

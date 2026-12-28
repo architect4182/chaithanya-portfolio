@@ -39,7 +39,9 @@ export default function MobileAppsSection() {
   return (
     <section className="work" id="mobile-apps" aria-label="Featured mobile work">
       <header>
-        <h2>From pocket to platform</h2>
+        <h2>
+          From pocket to <span>platform</span>
+        </h2>
         <Link href="/mobile-apps">View all projects</Link>
       </header>
 

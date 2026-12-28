@@ -607,6 +607,11 @@ body {
         -webkit-text-stroke-width: 1.2px;
     }
 
+    .work h2 span,
+    .web h2 span {
+        -webkit-text-stroke-width: 1.2px;
+    }
+
     .hero-b-lead {
         margin: 20px auto 24px;
         font-size: 1.05rem;
@@ -700,6 +705,11 @@ body {
     font-weight: 700;
 }
 
+.about-split h2 span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #fff;
+}
+
 .about-split header p {
     margin-top: 24px;
     color: #aaa;
@@ -750,6 +760,10 @@ body {
 
     .about-split article {
         padding: 24px 0 36px;
+    }
+
+    .about-split h2 span {
+        -webkit-text-stroke-width: 1.2px;
     }
 }
 
@@ -5074,6 +5088,11 @@ body {
     font-weight: 700;
 }
 
+.work h2 span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #fff;
+}
+
 .work h3 {
     font-size: clamp(48px, 6vw, 80px);
     letter-spacing: -0.04em;
@@ -5293,6 +5312,11 @@ body {
     font-weight: 700;
 }
 
+.web h2 span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #fff;
+}
+
 .web article {
     position: sticky;
     top: 32px;
@@ -5400,7 +5424,7 @@ body {
     z-index: 2;
     font-family: var(--primary-font), sans-serif;
     color: #fff;
-    max-width: 1440px;
+    max-width: none;
     margin: auto;
     padding: 64px clamp(20px, 5vw, 72px) 140px;
 }
@@ -5412,12 +5436,20 @@ body {
 }
 
 .apps h1 {
-    font-size: clamp(3.5rem, 11vw, 10rem);
-    line-height: 1;
+    text-transform: uppercase;
+    font-size: clamp(3rem, 13vw, 13rem);
+    line-height: 0.9;
     letter-spacing: -0.05em;
     font-weight: 700;
-    border-bottom: 1px solid #fff;
-    padding-bottom: 32px;
+    max-width: 8.2ch;
+}
+
+.apps h1 i {
+    display: block;
+    font-style: normal;
+    color: transparent;
+    -webkit-text-stroke: 2px #fff;
+    text-align: right;
 }
 
 .apps article {
@@ -5425,7 +5457,8 @@ body {
     grid-template-columns: 1fr 1fr;
     gap: clamp(32px, 6vw, 96px);
     align-items: center;
-    margin-top: 64px;
+    max-width: 1440px;
+    margin: 64px auto 0;
 }
 
 .apps .stage {
@@ -5522,8 +5555,8 @@ body {
         padding: 40px 20px 100px;
     }
 
-    .apps h1 {
-        padding-bottom: 20px;
+    .apps h1 i {
+        -webkit-text-stroke-width: 1.5px;
     }
 
     .apps article {
@@ -6814,6 +6847,11 @@ html.theme-light .about-split {
     color: #000000;
 }
 
+html.theme-light .about-split h2 span {
+    color: transparent;
+    -webkit-text-stroke-color: #000000;
+}
+
 html.theme-light .about-split header p,
 html.theme-light .about-split article p {
     color: #555555;
@@ -6853,6 +6891,12 @@ html.theme-light .work {
 
 html.theme-light .web {
     color: #000000;
+}
+
+html.theme-light .work h2 span,
+html.theme-light .web h2 span {
+    color: transparent;
+    -webkit-text-stroke-color: #000000;
 }
 
 html.theme-light .web article {
@@ -7090,8 +7134,9 @@ html.theme-light .apps {
     color: #000000;
 }
 
-html.theme-light .apps h1 {
-    border-bottom-color: #000000;
+html.theme-light .apps h1 i {
+    color: transparent;
+    -webkit-text-stroke-color: #000000;
 }
 
 html.theme-light .apps .info .tech {

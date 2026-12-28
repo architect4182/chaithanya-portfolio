@@ -42,7 +42,9 @@ export default function MobileAppsPage() {
       </div>
 
       <main className="apps">
-        <h1>Mobile apps</h1>
+        <h1>
+          Mobile <i>apps</i>
+        </h1>
 
         {mobileApps.map((app) => {
           const meta = APP_PAGE_META[app.slug];
