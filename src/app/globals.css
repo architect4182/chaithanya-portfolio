@@ -4049,11 +4049,17 @@ body {
     flex-wrap: wrap;
     gap: 40px;
     align-items: center;
+    overflow: hidden;
 }
 
-.cs-main .scr > div:first-child {
+.cs-main .scr > .cs-scr-copy {
     flex: 1 1 380px;
     min-width: 0;
+}
+
+.cs-main .scr > .cs-scr-media {
+    margin: auto;
+    flex-shrink: 0;
 }
 
 .cs-main .scr ul {

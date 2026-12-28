@@ -98,6 +98,7 @@ export default function CravePromoReel() {
   const scrollBucketRef = useRef(0);
 
   const showScene = useCallback((index: number) => {
+    const prevIdx = curRef.current;
     const next = ((index % REEL_SCENES.length) + REEL_SCENES.length) % REEL_SCENES.length;
     curRef.current = next;
     scrollBucketRef.current = next;
@@ -108,9 +109,27 @@ export default function CravePromoReel() {
     const scenes = sceneRefs.current.filter(Boolean) as HTMLElement[];
     const bars = barFillRefs.current.filter(Boolean) as HTMLElement[];
     const activeScene = sceneRefs.current[next];
+    const prevScene = prevIdx !== next ? sceneRefs.current[prevIdx] : null;
     if (!activeScene) return;
 
-    gsap.set(scenes, { autoAlpha: 0 });
+    gsap.killTweensOf(scenes);
+    scenes.forEach((s) => {
+      if (s !== activeScene && s !== prevScene) {
+        gsap.set(s, { autoAlpha: 0, zIndex: 0, clearProps: "scale,y" });
+      }
+    });
+
+    if (prevScene) {
+      gsap.set(prevScene, { zIndex: 1 });
+      gsap.to(prevScene, {
+        autoAlpha: 0,
+        scale: 0.96,
+        duration: 0.34,
+        ease: "power2.out",
+        overwrite: true,
+      });
+    }
+
     gsap.set(bars, { scaleX: (i) => (i < next ? 1 : 0) });
 
     const q = gsap.utils.selector(activeScene);
@@ -124,7 +143,23 @@ export default function CravePromoReel() {
     });
 
     tlRef.current = tl;
-    tl.set(activeScene, { autoAlpha: 1 }).to(
+    tl.fromTo(
+      activeScene,
+      {
+        autoAlpha: prevScene ? 0 : 1,
+        scale: prevScene ? 1.03 : 1,
+        y: prevScene ? 10 : 0,
+        zIndex: 2,
+      },
+      {
+        autoAlpha: 1,
+        scale: 1,
+        y: 0,
+        duration: prevScene ? 0.42 : 0.01,
+        ease: "power3.out",
+      },
+      0
+    ).to(
       bars[next],
       { scaleX: 1, duration: SCENE_DURATIONS[next], ease: "none" },
       0

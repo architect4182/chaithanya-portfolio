@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Navbar from "./Navbar";
 import FloatingDock from "./FloatingDock";
 import Footer from "./Footer";
@@ -78,7 +79,9 @@ export default function MobileAppDetailView({
 }: MobileAppDetailViewProps) {
   const [activeSection, setActiveSection] = useState<string>("All");
   const [activeScreenId, setActiveScreenId] = useState(app.screens[0].id);
+  const [screenDirection, setScreenDirection] = useState<1 | -1>(1);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const sections = Array.from(
     new Set(app.screens.map((s) => s.section).filter((s): s is string => Boolean(s)))
@@ -100,6 +103,14 @@ export default function MobileAppDetailView({
 
   const capturedScreens = app.screens.filter((s) => Boolean(s.screenshotSrc));
 
+  const handleSelectScreen = (nextId: string) => {
+    if (nextId === activeScreenId) return;
+    const prevIdx = app.screens.findIndex((s) => s.id === activeScreenId);
+    const nextIdx = app.screens.findIndex((s) => s.id === nextId);
+    setScreenDirection(nextIdx >= prevIdx ? 1 : -1);
+    setActiveScreenId(nextId);
+  };
+
   const handleSelectSection = (section: string) => {
     setActiveSection(section);
     const matches =
@@ -107,6 +118,9 @@ export default function MobileAppDetailView({
         ? app.screens
         : app.screens.filter((s) => s.section === section);
     if (matches.length > 0 && !matches.some((s) => s.id === activeScreenId)) {
+      const prevIdx = app.screens.findIndex((s) => s.id === activeScreenId);
+      const nextIdx = app.screens.findIndex((s) => s.id === matches[0].id);
+      setScreenDirection(nextIdx >= prevIdx ? 1 : -1);
       setActiveScreenId(matches[0].id);
     }
   };
@@ -256,7 +270,7 @@ export default function MobileAppDetailView({
                 role="tab"
                 aria-pressed={isActive}
                 aria-selected={isActive}
-                onClick={() => setActiveScreenId(screen.id)}
+                onClick={() => handleSelectScreen(screen.id)}
               >
                 {screen.number} · {screen.name}
               </button>
@@ -265,33 +279,76 @@ export default function MobileAppDetailView({
         </div>
 
         <div className="card scr">
-          <div>
-            <p className="mono">{activeScreen.routeFile}</p>
-            <h3>{activeScreen.headline}</h3>
-            <p>{activeScreen.description}</p>
-            <ul>
-              {activeScreen.interactions.map((item) => (
-                <li key={item}>{item}</li>
-              ))}
-            </ul>
-            <p className="mono">{activeScreen.components.join(", ")}</p>
-          </div>
-          {activeScreenshotSrc ? (
-            <img
-              className="ph"
-              src={activeScreenshotSrc}
-              alt={`${activeScreen.name} screen`}
-            />
-          ) : (
-            <div className="cs-frame-wrap">
-              <MobileDeviceFrame
-                app={app}
-                screenNumber={activeScreen.number}
-                caption={activeScreen.placeholderCaption}
-                compact
-              />
-            </div>
-          )}
+          <AnimatePresence mode="wait" custom={screenDirection}>
+            <motion.div
+              key={`${activeScreen.id}-copy`}
+              className="cs-scr-copy"
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { opacity: 0, x: screenDirection * 22 }
+              }
+              animate={{ opacity: 1, x: 0 }}
+              exit={
+                prefersReducedMotion
+                  ? undefined
+                  : { opacity: 0, x: -screenDirection * 18 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.28,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              <p className="mono">{activeScreen.routeFile}</p>
+              <h3>{activeScreen.headline}</h3>
+              <p>{activeScreen.description}</p>
+              <ul>
+                {activeScreen.interactions.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+              <p className="mono">{activeScreen.components.join(", ")}</p>
+            </motion.div>
+          </AnimatePresence>
+
+          <AnimatePresence mode="wait" custom={screenDirection}>
+            <motion.div
+              key={`${activeScreen.id}-media`}
+              className="cs-scr-media"
+              initial={
+                prefersReducedMotion
+                  ? false
+                  : { opacity: 0, x: screenDirection * 36, scale: 0.96 }
+              }
+              animate={{ opacity: 1, x: 0, scale: 1 }}
+              exit={
+                prefersReducedMotion
+                  ? undefined
+                  : { opacity: 0, x: -screenDirection * 28, scale: 0.97 }
+              }
+              transition={{
+                duration: prefersReducedMotion ? 0 : 0.32,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+            >
+              {activeScreenshotSrc ? (
+                <img
+                  className="ph"
+                  src={activeScreenshotSrc}
+                  alt={`${activeScreen.name} screen`}
+                />
+              ) : (
+                <div className="cs-frame-wrap">
+                  <MobileDeviceFrame
+                    app={app}
+                    screenNumber={activeScreen.number}
+                    caption={activeScreen.placeholderCaption}
+                    compact
+                  />
+                </div>
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
         {app.slug === "crave" ? <CravePromoReel /> : null}
