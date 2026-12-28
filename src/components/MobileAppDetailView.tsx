@@ -76,12 +76,40 @@ export default function MobileAppDetailView({
   app,
   nextApp,
 }: MobileAppDetailViewProps) {
+  const [activeSection, setActiveSection] = useState<string>("All");
   const [activeScreenId, setActiveScreenId] = useState(app.screens[0].id);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
 
+  const sections = Array.from(
+    new Set(app.screens.map((s) => s.section).filter((s): s is string => Boolean(s)))
+  );
+  const hasSectionFilters = sections.length > 1;
+
+  const filteredScreens =
+    activeSection === "All"
+      ? app.screens
+      : app.screens.filter((s) => s.section === activeSection);
+
   const activeScreen =
-    app.screens.find((s) => s.id === activeScreenId) ?? app.screens[0];
+    filteredScreens.find((s) => s.id === activeScreenId) ??
+    filteredScreens[0] ??
+    app.screens[0];
   const isHomeTab = activeScreen.id === app.screens[0].id;
+  const activeScreenshotSrc =
+    activeScreen.screenshotSrc ?? (isHomeTab ? app.homeScreenshotSrc : undefined);
+
+  const capturedScreens = app.screens.filter((s) => Boolean(s.screenshotSrc));
+
+  const handleSelectSection = (section: string) => {
+    setActiveSection(section);
+    const matches =
+      section === "All"
+        ? app.screens
+        : app.screens.filter((s) => s.section === section);
+    if (matches.length > 0 && !matches.some((s) => s.id === activeScreenId)) {
+      setActiveScreenId(matches[0].id);
+    }
+  };
 
   const platformsLine =
     app.platforms.length > 1
@@ -192,9 +220,34 @@ export default function MobileAppDetailView({
           ))}
         </div>
 
-        <h2>Screen by screen</h2>
+        <h2 id="screen-by-screen">Screen by screen</h2>
+        {hasSectionFilters && (
+          <div className="tabs cs-section-filters" role="group" aria-label="Filter screens by flow section">
+            <button
+              type="button"
+              aria-pressed={activeSection === "All"}
+              onClick={() => handleSelectSection("All")}
+            >
+              All ({app.screens.length})
+            </button>
+            {sections.map((section) => {
+              const count = app.screens.filter((s) => s.section === section).length;
+              return (
+                <button
+                  key={section}
+                  type="button"
+                  aria-pressed={activeSection === section}
+                  onClick={() => handleSelectSection(section)}
+                >
+                  {section} ({count})
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         <div className="tabs" role="tablist" aria-label={`${app.name} screens`}>
-          {app.screens.map((screen) => {
+          {filteredScreens.map((screen) => {
             const isActive = screen.id === activeScreen.id;
             return (
               <button
@@ -205,7 +258,7 @@ export default function MobileAppDetailView({
                 aria-selected={isActive}
                 onClick={() => setActiveScreenId(screen.id)}
               >
-                {screen.name}
+                {screen.number} · {screen.name}
               </button>
             );
           })}
@@ -223,10 +276,10 @@ export default function MobileAppDetailView({
             </ul>
             <p className="mono">{activeScreen.components.join(", ")}</p>
           </div>
-          {isHomeTab && app.homeScreenshotSrc ? (
+          {activeScreenshotSrc ? (
             <img
               className="ph"
-              src={app.homeScreenshotSrc}
+              src={activeScreenshotSrc}
               alt={`${activeScreen.name} screen`}
             />
           ) : (
@@ -322,6 +375,27 @@ export default function MobileAppDetailView({
             </figure>
           ))}
         </div>
+
+        {capturedScreens.length > 1 && (
+          <section className="cs-all-screens" aria-labelledby="all-screens-heading">
+            <h2 id="all-screens-heading">All screens</h2>
+            <div className="card cs-all-screens-box">
+              <div className="cs-screens-grid">
+                {capturedScreens.map((screen) => (
+                  <figure key={screen.id} className="cs-screen-item">
+                    <img
+                      src={screen.screenshotSrc}
+                      alt={`${app.name} — ${screen.name}`}
+                      className="cs-screen-shot"
+                      loading="lazy"
+                    />
+                    <figcaption>{screen.name}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
 
         <Link href={`/mobile-apps/${nextApp.slug}`} className="next">
           <span>

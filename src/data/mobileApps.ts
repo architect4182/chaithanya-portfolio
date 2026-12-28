@@ -15,12 +15,14 @@ export interface AppScreenSpec {
   id: string;
   number: string;
   name: string;
+  section?: string;
   routeFile: string;
   headline: string;
   description: string;
   interactions: string[];
   components: string[];
   placeholderCaption: string;
+  screenshotSrc?: string;
 }
 
 export interface UserFlowStep {
@@ -168,6 +170,7 @@ export const mobileApps: MobileAppProject[] = [
         id: "home",
         number: "01",
         name: "Home Dashboard",
+        section: "Wallet",
         routeFile: "src/screens/HomeScreen.tsx",
         headline: "Unified Balance, Card Deck & Live Spending Pulse",
         description:
@@ -179,69 +182,84 @@ export const mobileApps: MobileAppProject[] = [
         ],
         components: ["BalanceCard", "QuickActions", "VirtualCardDeck", "SpendingOverview", "TransactionList"],
         placeholderCaption: "KYRO Home Screen — Balance, Virtual Card Deck & Quick Actions",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1797752588/kyro-shot-1_j1bzdy.png",
       },
       {
         id: "cards",
         number: "02",
         name: "Cards Vault",
+        section: "Cards",
         routeFile: "src/screens/CardsScreen.tsx",
-        headline: "Multi-Network Virtual & Physical Card Deck",
+        headline: "Multi-Network Reserve, World Elite & Infinite Card Portfolio",
         description:
-          "Displays all issued Amex, Mastercard, and Visa cards with live freeze indicators, monthly utilization progress, and one-tap virtual card provisioning.",
+          "Showcases brushed-titanium American Express Reserve, textured Mastercard World Elite (•• 7821), and Visa Infinite cards beneath a lavender + New Card provisioning trigger.",
         interactions: [
-          "Instant 'New Card' modal with network & limit selection",
-          "Live Snowflake frozen state badges surfaced in header",
-          "Native ios_from_right stack transition into card inspector",
+          "Instant + New Card provisioning flow from vault header",
+          "Inspect masked digits, expiry metadata, and contactless status",
+          "Native ios_from_right stack transition into per-card controls",
         ],
-        components: ["VirtualCardFace", "NewCardModal", "ScreenShell"],
-        placeholderCaption: "Cards Vault — Amex, Mastercard & Visa Portfolio",
+        components: ["VirtualCardFace", "NewCardModal", "ScreenShell", "FloatingTabBar"],
+        placeholderCaption: "Cards Vault — Amex Reserve, Mastercard World Elite & Visa Infinite",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798452095/kyro-shot-1_1_sdyrmi.png",
       },
       {
         id: "card-details",
         number: "03",
         name: "Card Details & Controls",
+        section: "Cards",
         routeFile: "src/screens/CardDetailsScreen.tsx",
-        headline: "Granular Channel Permissions & Credential Security",
+        headline: "Monthly Limit Telemetry, 2.4% Back Rewards & Channel Toggles",
         description:
-          "Dedicated control room for copying masked credentials, toggling CVV reveal, updating card PINs, and managing International, NFC, Online, and ATM permissions.",
+          "Dedicated control room with 4 quick actions (Details, Freeze, Copy No., Card PIN), Monthly Limit utilization bar (₹38,400 / ₹1.5L), cycle rewards (₹1,840), and per-channel switches.",
         interactions: [
-          "One-tap clipboard copy with transient check feedback",
-          "Pin-gated security flow via CardPinModal",
-          "Real-time channel switches synced to Zustand wallet store",
+          "One-tap Details reveal, Snowflake Freeze, Copy No., and Card PIN",
+          "Track live ₹38,400 / ₹1.5L cycle spend and 2.4% Back rewards",
+          "Toggle International payments, Tap to Pay, Online & ATM channels",
         ],
         components: ["VirtualCardFace", "ToggleSwitch", "CardPinModal", "BlurView"],
-        placeholderCaption: "Card Inspector — Freeze, PIN & Channel Toggles",
+        placeholderCaption: "Card Inspector — Actions, Limit Bar & Channel Controls",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798452094/kyro-shot-2_ja6ch8.png",
       },
       {
         id: "activity",
         number: "04",
         name: "Activity Ledger",
+        section: "Ledger",
         routeFile: "src/screens/ActivityScreen.tsx",
-        headline: "Chronological Transaction Stream & Digital Receipts",
+        headline: "Cashflow Summary, Merchant Search & Chronological Stream",
         description:
-          "Filterable activity feed segmented by date groups with instant category pills (All, Expense, Income, Card) and itemized receipt inspection.",
+          "Pairs Money In (₹45,000, +12.8% vs Nov) and Money Out (₹28,450) telemetry cards with instant merchant search, category pills (All, Expenses, Income, Cards), and grouped transactions.",
         interactions: [
-          "Zero-latency segmented filter chips",
-          "Grouped merchant rows with method & pending status badges",
-          "Tap any transaction to open TransactionReceiptModal",
+          "Filter seamlessly across All, Expenses, Income, and Cards",
+          "Search merchants or categories above TODAY / YESTERDAY groups",
+          "Inspect card suffix & payment rails per ledger entry",
         ],
-        components: ["TransactionRow", "TransactionReceiptModal"],
-        placeholderCaption: "Activity Feed — Segmented Filters & Digital Receipts",
+        components: ["CashflowCards", "SearchInput", "TransactionRow", "TransactionReceiptModal"],
+        placeholderCaption: "Activity Ledger — Money In/Out & Grouped Transactions",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798452093/kyro-shot-3_vtwmxg.png",
       },
       {
         id: "profile",
         number: "05",
         name: "Profile & Preferences",
+        section: "Account",
         routeFile: "src/screens/ProfileScreen.tsx",
-        headline: "Identity, Linked Bank & Theme Controls",
+        headline: "Verified Identity, HDFC Bank & UPI, Budget & Security Toggles",
         description:
-          "Manages user handle, UPI ID, linked primary bank account, biometric lock toggles, travel currency alerts, and global Dark/Light theme switching.",
+          "Surfaces verified KYRO Reserve member identity with copyable chay@kyro handle and ID: KY-8492, linked HDFC Bank primary account, ₹45,000 budget rule, and Dark Mode / Biometric switches.",
         interactions: [
-          "Live Light/Dark palette switcher across all navigators",
-          "Toggle Biometrics, Spend Alerts, and Travel Currency flags",
+          "One-tap copy chay@kyro UPI handle & view KYRO Reserve ID",
+          "Manage Linked Bank (HDFC ••4412) and ₹45,000 monthly alert limit",
+          "Toggle Dark Mode, Biometric Sign-In, Spend Alerts & Travel Currency",
         ],
-        components: ["ScreenShell", "ToggleSwitch", "KyroLogo"],
-        placeholderCaption: "Profile Settings — Biometrics & Dual Theme Switcher",
+        components: ["VerifiedAvatar", "SettingsRow", "ToggleSwitch", "KyroLogo"],
+        placeholderCaption: "Profile Settings — UPI Handle, Linked Bank & Preferences",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798452094/kyro-shot-4_eow6or.png",
       },
     ],
     userFlow: [
@@ -385,83 +403,173 @@ export const mobileApps: MobileAppProject[] = [
     ],
     screens: [
       {
-        id: "discover",
+        id: "home",
         number: "01",
-        name: "Home & Explore",
-        routeFile: "src/app/(tabs)/index.tsx & explore.tsx",
-        headline: "Curated Restaurants, Cuisine Chips & Multi-Facet Sorting",
+        name: "Home",
+        section: "Discovery",
+        routeFile: "src/app/(tabs)/index.tsx",
+        headline: "Editorial Craft Feed, Live Order Ticker & Cuisine Filters",
         description:
-          "Features custom SearchBar, Cuisine CategoryChips (Pizza, Burgers, Indian, Healthy, Desserts), DiscoveryFilters (Pure Veg, Fast Delivery, Offers), and animated restaurant cards.",
+          "Opens cleanly to Brooklyn's curated kitchens with quick cuisine chips, featured photography, and an unobtrusive live delivery banner anchored above the floating tab bar.",
         interactions: [
-          "Instant search + category & dietary filter composition",
-          "Pull-to-refresh HomeRefreshLoader & RestaurantSkeletonList",
-          "Sort by popularity, rating, ETA, or cost for two",
+          "One-tap cuisine chips and top search entry",
+          "Glanceable live ETA widget for active courier orders",
+          "Pull-to-refresh HomeRefreshLoader and shimmer skeletons",
         ],
-        components: ["SearchBar", "CategoryChips", "RestaurantCard", "CartButton"],
-        placeholderCaption: "Crave Home — Cuisine Chips, Search & Curated Restaurants",
+        components: ["SearchBar", "CategoryChips", "RestaurantCard", "FloatingTabBar"],
+        placeholderCaption: "Crave Home — Curated Brooklyn Kitchens & Live ETA",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1797752509/crave-iphone16pro-home_xldpo4.png",
       },
       {
-        id: "restaurant-food",
+        id: "explore",
         number: "02",
-        name: "Menu & Dish Customizer",
-        routeFile: "src/app/restaurant/[id].tsx & food/[id].tsx",
-        headline: "Rich Restaurant Storefront & Configurable Food Items",
+        name: "Explore",
+        section: "Discovery",
+        routeFile: "src/app/(tabs)/explore.tsx",
+        headline: "Multi-Facet Discovery, Live Sort & Featured Kitchen Cards",
         description:
-          "Displays cuisine metadata, menu categories, veg/non-veg markers, ingredient lists, mandatory CustomizationGroups, and optional AddonOptions with dynamic unit price.",
+          "Combines search with All, Top Rated, Fast, Pure Veg, and Offers filter pills, Popularity sorting across 10 local kitchens, and dark editorial restaurant cards with promo badges.",
         interactions: [
-          "One-tap dish & restaurant favorite bookmarking",
-          "Dynamic price updates across portion & add-on selections",
-          "Direct quantity steppers synchronized with global cart",
+          "Combine dietary pills (Pure Veg, Offers) with Popularity/ETA sort",
+          "Bookmark kitchens directly from card heart overlays",
+          "Persistent cart badge counter in top-right header",
         ],
-        components: ["FoodCard", "ScreenHeader", "PrimaryButton"],
-        placeholderCaption: "Menu & Dish View — Customizations, Add-ons & Quantity",
+        components: ["DiscoveryFilters", "SortSelector", "RestaurantCard", "CartButton"],
+        placeholderCaption: "Explore — Multi-Facet Filters & Featured Kitchens",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798451154/crave-iphone16pro-explore_nmhens.png",
       },
       {
-        id: "cart-checkout",
+        id: "restaurant",
         number: "03",
-        name: "Cart & Smart Checkout",
-        routeFile: "src/app/cart.tsx & checkout.tsx",
-        headline: "Coupon Engine, Saved Addresses & Itemized Bill Summary",
+        name: "Restaurant Menu",
+        section: "Discovery",
+        routeFile: "src/app/restaurant/[id].tsx",
+        headline: "Kitchen Storefront, Popular Dishes & Veg-Only Toggle",
         description:
-          "Validates percent, flat, and free-delivery promo codes against minimum subtotal rules while letting users pick saved addresses and 4 payment methods.",
+          "Pairs full-bleed wood-fired dish photography with an elevated kitchen info sheet, rating & distance telemetry, promo tags, 2-column Popular dishes, and menu category pills.",
         interactions: [
-          "Apply/remove promo codes with instant discount recalculation",
-          "Switch saved delivery addresses & courier instructions",
-          "Select Apple Pay, Saved Card, Instant UPI, or Cash on Delivery",
+          "Instant Veg-only switch and category pills (All, Popular, Mains, Sides)",
+          "Direct + ADD action and wishlist toggle on Popular dish cards",
+          "Tap any dish to open size, crust, and add-on customization",
         ],
-        components: ["PriceSummary", "PrimaryButton", "EmptyState"],
-        placeholderCaption: "Cart & Checkout — Promo Codes, Address & Payment Picker",
+        components: ["StorefrontHero", "DishCard", "VegSwitch", "ScreenHeader"],
+        placeholderCaption: "Marlow & Sons — Storefront, Popular Dishes & Menu",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798451153/crave-iphone16pro-restaurant-marlow-pizza_jeebru.png",
+      },
+      {
+        id: "cart",
+        number: "04",
+        name: "Your Cart",
+        section: "Ordering",
+        routeFile: "src/app/cart.tsx",
+        headline: "Multi-Kitchen Cart, Tappable Coupon Chips & Bill Summary",
+        description:
+          "Displays the active delivery address banner, itemized dish rows with thumbnail & inline quantity steppers, selectable coupon tiles (CRAVE30, GREEN5, FREEDEL), and sticky checkout bar.",
+        interactions: [
+          "Increment, decrement, remove items, or clear entire cart",
+          "Tap pre-configured coupon cards or enter manual promo codes",
+          "Live total calculation directly inside Proceed to Checkout CTA",
+        ],
+        components: ["CartItemRow", "CouponWallet", "PriceSummary", "PrimaryButton"],
+        placeholderCaption: "Your Cart — Quantity Steppers & Coupon Discounts",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798451153/crave-iphone16pro-cart_u2gfoy.png",
+      },
+      {
+        id: "checkout",
+        number: "05",
+        name: "Checkout",
+        section: "Ordering",
+        routeFile: "src/app/checkout.tsx",
+        headline: "Saved Addresses, Courier Instructions & Payment Selection",
+        description:
+          "Clean single-scroll confirmation flow featuring radio-selectable Home/Work/Partner addresses, doorstep concierge instructions, editable contact row, and Crave Express Wallet checkout.",
+        interactions: [
+          "Switch saved addresses or open modal via + Add new",
+          "Edit delivery instructions and recipient phone inline",
+          "Switch payment method and confirm Place Order with ETA badge",
+        ],
+        components: ["AddressRadioCard", "PaymentSelector", "OrderSummary", "PrimaryButton"],
+        placeholderCaption: "Checkout — Saved Addresses & Payment Selection",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798451153/crave-iphone16pro-checkout_zctuft.png",
+      },
+      {
+        id: "confirmation",
+        number: "06",
+        name: "Order Confirmed",
+        section: "Fulfillment",
+        routeFile: "src/app/order-confirmation/[id].tsx",
+        headline: "Receipt Verification #CRV-9576 & Live Prep Window",
+        description:
+          "Celebrates completed checkout with emerald confirmation iconography, order reference (#CRV-9576), 20–26 min prep window, delivery metadata, item list, and transparent fee breakdown.",
+        interactions: [
+          "Immediate transition into live order tracking from confirmation",
+          "Clear Free Delivery highlight and itemized tax summary",
+        ],
+        components: ["ConfirmationBadge", "DeliveryDetailsCard", "BillBreakdown"],
+        placeholderCaption: "Order Confirmation — Receipt & Estimated Delivery",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798451152/crave-iphone16pro-order-confirmation-CRV-9576_swiurg.png",
       },
       {
         id: "tracking",
-        number: "04",
-        name: "Live Order Tracking",
-        routeFile: "src/app/order-tracking/[id].tsx & orders.tsx",
-        headline: "4-Stage Fulfillment Progress & Courier Telemetry",
+        number: "07",
+        name: "Live Tracking",
+        section: "Fulfillment",
+        routeFile: "src/app/order-tracking/[id].tsx",
+        headline: "4-Stage Vertical Milestone Timeline & Eco-Courier Card",
         description:
-          "Guides users seamlessly from confirmation to doorstep delivery across Confirmed, Preparing, Picked Up, and Delivered states with active courier details.",
+          "Anchored by a high-contrast dark fulfillment panel tracking Confirmed, Preparing, Picked up, and Delivered milestones alongside direct restaurant link and courier ping action.",
         interactions: [
-          "Visual 4-step milestone progress bar with live ETA minutes",
-          "Past & active order cards with instant reorder navigation",
-          "Dark inverse surface summary card for active courier updates",
+          "Real-time 4-step milestone status progression",
+          "One-tap Ping action for contactless Crave Eco Courier",
+          "Quick Help support button and saved payment confirmation",
         ],
-        components: ["TabScreenTransition", "CartButton"],
-        placeholderCaption: "Order Tracking — 4-Stage Live Milestone Timeline",
+        components: ["MilestoneTimeline", "CourierContactRow", "ScreenHeader"],
+        placeholderCaption: "Live Tracking — 4-Stage Timeline & Eco Courier",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798451153/crave-iphone16pro-order-tracking-CRV-4769_lveyzl.png",
+      },
+      {
+        id: "orders",
+        number: "08",
+        name: "My Orders",
+        section: "Fulfillment",
+        routeFile: "src/app/(tabs)/orders.tsx",
+        headline: "Segmented All / Active / Past Hub & One-Tap Reorder",
+        description:
+          "Separates active courier deliveries (#CRV-4821 Herb & Hearth with 3-segment live prep bar and Track Order CTA) from historical orders with instant Details and Reorder controls.",
+        interactions: [
+          "Switch seamlessly between All (3), Active (1), and Past (2)",
+          "Jump straight to live tracking or duplicate any past basket via Reorder",
+        ],
+        components: ["SegmentedFilter", "ActiveOrderCard", "PastOrderRow", "FloatingTabBar"],
+        placeholderCaption: "My Orders — Active Prep Card & Past Order Reorder",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798451155/crave-iphone16pro-orders_vssly6.png",
       },
       {
         id: "profile",
-        number: "05",
-        name: "Bento Profile & Favorites",
-        routeFile: "src/app/(tabs)/profile.tsx & favourites.tsx",
-        headline: "Saved Spots, Coupon Wallet & Notification Toggles",
+        number: "09",
+        name: "Profile & Green Club",
+        section: "Account",
+        routeFile: "src/app/(tabs)/profile.tsx",
+        headline: "Gold Tier Card, Live Order Pin, Loyalty Ring & CO₂ Impact",
         description:
-          "Organizes user account details, available voucher wallet, saved delivery addresses, favorite restaurants/dishes, and granular notification switches.",
+          "Bento account dashboard uniting an emerald Gold member card with taste tags, pinned #CRV-4821 live tracker, 75% Green Club progress ring (600/800 pts), 3 Vouchers, 4 Saved spots, and bike courier CO₂ savings.",
         interactions: [
-          "Manage saved delivery addresses in modal sheet",
-          "Toggle Order Updates, Promos, and New Restaurant alerts",
+          "Inspect live order progress or tap Track directly from Profile",
+          "Redeem 3 ready vouchers or jump to Saved restaurants & past orders",
+          "Track sustainability metrics (4.2 kg CO₂ saved across 12 kitchens)",
         ],
-        components: ["CraveLogo", "PrimaryButton"],
-        placeholderCaption: "Profile Bento — Saved Addresses, Coupons & Preferences",
+        components: ["MemberHeroCard", "LiveOrderWidget", "GreenClubRing", "FloatingTabBar"],
+        placeholderCaption: "Profile — Gold Tier, Green Club Ring & CO₂ Impact",
+        screenshotSrc:
+          "https://res.cloudinary.com/difofj393/image/upload/v1798451154/crave-iphone16pro-profile_kfuz57.png",
       },
     ],
     userFlow: [
