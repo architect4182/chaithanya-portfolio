@@ -4159,6 +4159,454 @@ body {
     display: block;
 }
 
+/* =========================================================
+   Crave 9:16 Promo Reel (Case Study Motion Showcase)
+   ========================================================= */
+.crave-reel-showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(290px, 0.95fr);
+    gap: 40px;
+    align-items: center;
+}
+
+.crave-reel-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.crave-reel-meta p {
+    margin: 0;
+}
+
+.crave-reel-scene-list {
+    display: grid;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.crave-reel-scene-btn {
+    width: 100%;
+    text-align: left;
+    padding: 12px 16px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    color: inherit;
+    transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.crave-reel-scene-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.crave-reel-scene-btn.is-active {
+    background: rgba(126, 217, 162, 0.14);
+    border-color: rgba(126, 217, 162, 0.55);
+}
+
+.crave-reel-scene-btn strong {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fff;
+}
+
+.crave-reel-scene-btn.is-active strong {
+    color: var(--cs-accent);
+}
+
+.crave-reel-scene-btn span {
+    font-size: 13px;
+    color: #a7adba;
+    line-height: 1.4;
+}
+
+.crave-reel-stage {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    perspective: 1200px;
+}
+
+.crave-reel-viewport {
+    position: relative;
+    width: min(100%, 360px);
+    aspect-ratio: 390 / 693;
+    border-radius: 28px;
+    overflow: hidden;
+    transform-style: preserve-3d;
+    will-change: transform, opacity;
+    box-shadow:
+        0 28px 64px -16px rgba(0, 0, 0, 0.72),
+        0 0 0 1px rgba(255, 255, 255, 0.14);
+}
+
+.crave-reel-artboard {
+    --red: #e8341c;
+    --butter: #ffd447;
+    --plum: #2a0f24;
+    --white: #fff9f2;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 390px;
+    height: 693px;
+    transform-origin: top left;
+    transform: scale(var(--fit, 1));
+    overflow: hidden;
+    background: #218c5a;
+    color: var(--white);
+    font-family: var(--font-bricolage), system-ui, sans-serif;
+    user-select: none;
+}
+
+.crave-reel-artboard canvas,
+.crave-r-s {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.crave-r-s {
+    overflow: hidden;
+    visibility: hidden;
+}
+
+.crave-reel-artboard h4,
+.crave-r-big {
+    font-weight: 800;
+    font-stretch: 75%;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    margin: 0;
+}
+
+.crave-reel-artboard .l {
+    display: inline-block;
+}
+
+.crave-r-logo {
+    position: absolute;
+    left: 135px;
+    top: 90px;
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.crave-r-s > h4:not(.crave-r-ask) {
+    position: absolute;
+    top: 225px;
+    width: 100%;
+    text-align: center;
+    font-size: 172px;
+}
+
+.crave-r-sub {
+    position: absolute;
+    top: 400px;
+    left: 40px;
+    right: 40px;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 600;
+    line-height: 1.1;
+    margin: 0;
+}
+
+.crave-r-tape {
+    position: absolute;
+    left: -40px;
+    width: 470px;
+    padding: 12px 0;
+    background: var(--butter);
+    color: var(--plum);
+    font-size: 24px;
+    font-weight: 800;
+    white-space: nowrap;
+    overflow: hidden;
+    transform: rotate(-5deg);
+    bottom: 92px;
+}
+
+.crave-r-tape div {
+    display: inline-block;
+}
+
+.crave-r-fast {
+    position: absolute;
+    bottom: 30px;
+    width: 100%;
+    text-align: center;
+    font-weight: 700;
+    font-size: 18px;
+    margin: 0;
+}
+
+.crave-r-dish {
+    position: absolute;
+    inset: 0;
+    background: var(--plum);
+    margin: 0;
+}
+
+.crave-r-dish img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.crave-r-dish figcaption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 22px 24px 30px;
+    background: var(--butter);
+    color: var(--plum);
+}
+
+.crave-r-dish b {
+    display: block;
+    font-size: 48px;
+    font-stretch: 75%;
+    line-height: 0.95;
+}
+
+.crave-r-dish span {
+    font-size: 20px;
+    font-weight: 600;
+}
+
+.crave-r-s > h4.crave-r-ask {
+    position: absolute;
+    z-index: 5;
+    top: 66px;
+    left: 20px;
+    right: 60px;
+    width: auto;
+    text-align: left;
+    font-size: 44px;
+    text-shadow: 0 2px 18px #0009;
+    color: var(--white);
+}
+
+.crave-r-kit {
+    position: absolute;
+    z-index: 5;
+    right: 16px;
+    bottom: 140px;
+    padding: 8px 14px;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    transform: rotate(-4deg);
+}
+
+.crave-r-s2 {
+    color: var(--plum);
+    text-align: center;
+}
+
+.crave-r-s2 p {
+    position: absolute;
+    width: 100%;
+    top: 82px;
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.crave-r-big {
+    position: absolute;
+    width: 100%;
+    top: 118px;
+    font-size: 300px;
+    color: var(--red);
+}
+
+.crave-r-big small {
+    font-size: 90px;
+}
+
+.crave-r-s2 > h4 {
+    position: absolute;
+    top: 392px;
+    width: 100%;
+    font-size: 46px;
+    color: var(--plum);
+}
+
+.crave-r-coupon {
+    position: absolute;
+    left: 36px;
+    right: 36px;
+    top: 462px;
+    padding: 14px;
+    border: 4px dashed var(--plum);
+    background: var(--white);
+    color: var(--plum);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.crave-r-coupon b {
+    display: block;
+    font-size: 46px;
+    letter-spacing: 0.06em;
+}
+
+.crave-r-cta {
+    position: absolute;
+    left: 24px;
+    right: 24px;
+    bottom: 28px;
+    padding: 18px;
+    border-radius: 40px;
+    background: var(--plum);
+    color: var(--white);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.crave-r-s3 > h4 {
+    position: absolute;
+    top: 70px;
+    left: 24px;
+    right: 24px;
+    width: auto;
+    text-align: left;
+    font-size: 58px;
+    color: var(--white);
+}
+
+.crave-r-tk {
+    position: absolute;
+    left: 34px;
+    right: 34px;
+    top: 212px;
+    padding: 22px 22px 30px;
+    background: var(--white);
+    color: var(--plum);
+    clip-path: polygon(
+        0 0, 100% 0, 100% 97%, 95% 100%, 90% 97%, 85% 100%,
+        80% 97%, 75% 100%, 70% 97%, 65% 100%, 60% 97%, 55% 100%,
+        50% 97%, 45% 100%, 40% 97%, 35% 100%, 30% 97%, 25% 100%,
+        20% 97%, 15% 100%, 10% 97%, 5% 100%, 0 97%
+    );
+}
+
+.crave-r-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.crave-r-tk h3 {
+    font-size: 34px;
+    font-stretch: 75%;
+    margin: 0;
+    color: var(--plum);
+}
+
+.crave-r-tk svg {
+    width: 100%;
+    margin: 10px 0;
+}
+
+.crave-r-end {
+    position: absolute;
+    bottom: 34px;
+    width: 100%;
+    text-align: center;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 0;
+    color: var(--white);
+}
+
+.crave-r-ui {
+    position: absolute;
+    z-index: 20;
+    top: 14px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.cs-main button.crave-r-bar {
+    flex: 1;
+    height: 5px;
+    background: #0005;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+}
+
+.crave-r-bar i {
+    display: block;
+    height: 100%;
+    background: var(--white);
+    transform-origin: left;
+    transform: scaleX(0);
+}
+
+.cs-main button.crave-r-pause {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: #0007;
+    color: #fff;
+    padding: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.cs-main button.crave-r-tap {
+    position: absolute;
+    z-index: 10;
+    top: 60px;
+    bottom: 0;
+    background: none;
+    border: 0;
+    padding: 0;
+}
+
+.cs-main button.crave-r-tap-prev {
+    left: 0;
+    width: 33%;
+}
+
+.cs-main button.crave-r-tap-next {
+    right: 0;
+    width: 67%;
+}
+
+@media (max-width: 850px) {
+    .crave-reel-showcase {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .crave-reel-stage {
+        order: -1;
+    }
+}
+
 .cs-main .next {
     display: flex;
     flex-wrap: wrap;
@@ -6439,4 +6887,30 @@ html.theme-light .cs-main .st {
 
 html.theme-light .cs.cs-crave .cs-main .st {
     color: #0b5d3b;
+}
+
+html.theme-light .crave-reel-scene-btn {
+    background: rgba(0, 0, 0, 0.04);
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+html.theme-light .crave-reel-scene-btn:hover {
+    background: rgba(0, 0, 0, 0.07);
+}
+
+html.theme-light .crave-reel-scene-btn.is-active {
+    background: rgba(11, 93, 59, 0.1);
+    border-color: rgba(11, 93, 59, 0.45);
+}
+
+html.theme-light .crave-reel-scene-btn strong {
+    color: #000000;
+}
+
+html.theme-light .crave-reel-scene-btn.is-active strong {
+    color: #0b5d3b;
+}
+
+html.theme-light .crave-reel-scene-btn span {
+    color: #555555;
 }

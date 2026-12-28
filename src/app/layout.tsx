@@ -58,6 +58,13 @@ const sourceCodePro = localFont({
   display: "swap",
 });
 
+const bricolage = localFont({
+  src: "../fonts/bricolage-grotesque-latin.woff2",
+  variable: "--font-bricolage",
+  weight: "400 800",
+  display: "swap",
+});
+
 import SmoothScroll from "../components/SmoothScroll";
 import GlassEnvironment from "../components/GlassEnvironment";
 import LetsCollabButton from "../components/LetsCollabButton";
@@ -77,7 +84,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${sora.variable} ${spaceGrotesk.variable} ${mulish.variable} ${instrumentSans.variable} ${sourceCodePro.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${sora.variable} ${spaceGrotesk.variable} ${mulish.variable} ${instrumentSans.variable} ${sourceCodePro.variable} ${bricolage.variable}`}
     >
       <head>
         <script

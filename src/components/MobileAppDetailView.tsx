@@ -6,6 +6,7 @@ import Navbar from "./Navbar";
 import FloatingDock from "./FloatingDock";
 import Footer from "./Footer";
 import MobileDeviceFrame from "./MobileDeviceFrame";
+import CravePromoReel from "./CravePromoReel";
 import type { MobileAppProject } from "@/data/mobileApps";
 
 interface MobileAppDetailViewProps {
@@ -239,6 +240,8 @@ export default function MobileAppDetailView({
             </div>
           )}
         </div>
+
+        {app.slug === "crave" ? <CravePromoReel /> : null}
 
         <h2>Colour</h2>
         <p className="m" aria-live="polite">
