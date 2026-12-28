@@ -8,6 +8,7 @@ import FloatingDock from "./FloatingDock";
 import Footer from "./Footer";
 import MobileDeviceFrame from "./MobileDeviceFrame";
 import CravePromoReel from "./CravePromoReel";
+import CaseStudyAllScreens from "./CaseStudyAllScreens";
 import type { MobileAppProject } from "@/data/mobileApps";
 
 interface MobileAppDetailViewProps {
@@ -434,24 +435,7 @@ export default function MobileAppDetailView({
         </div>
 
         {capturedScreens.length > 1 && (
-          <section className="cs-all-screens" aria-labelledby="all-screens-heading">
-            <h2 id="all-screens-heading">All screens</h2>
-            <div className="card cs-all-screens-box">
-              <div className="cs-screens-grid">
-                {capturedScreens.map((screen) => (
-                  <figure key={screen.id} className="cs-screen-item">
-                    <img
-                      src={screen.screenshotSrc}
-                      alt={`${app.name} — ${screen.name}`}
-                      className="cs-screen-shot"
-                      loading="lazy"
-                    />
-                    <figcaption>{screen.name}</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </div>
-          </section>
+          <CaseStudyAllScreens appName={app.name} screens={capturedScreens} />
         )}
 
         <Link href={`/mobile-apps/${nextApp.slug}`} className="next">
