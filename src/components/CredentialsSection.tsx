@@ -50,7 +50,7 @@ const CREDENTIALS: CredentialItem[] = [
     seal: "AI",
     logo: "https://api.companyenrich.com/logo/ibm.com",
     title: "Introduction to Artificial Intelligence",
-    subtitle: "Coursera, Aug 2020",
+    subtitle: "Coursera",
     href: "https://coursera.org/verify/6KWARKMGZ8BT",
     color: "84 139 237",
   },

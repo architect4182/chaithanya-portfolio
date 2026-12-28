@@ -141,7 +141,7 @@ export default function Navbar({ variant = "dark" }: NavbarProps) {
   };
 
   useEffect(() => {
-    const handleOutside = (e: MouseEvent) => {
+    const handleOutside = (e: PointerEvent) => {
       if (menuWrapRef.current && !menuWrapRef.current.contains(e.target as Node)) {
         setProjectsOpen(false);
       }
@@ -149,10 +149,10 @@ export default function Navbar({ variant = "dark" }: NavbarProps) {
     const handleKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setProjectsOpen(false);
     };
-    document.addEventListener("mousedown", handleOutside);
+    document.addEventListener("pointerdown", handleOutside);
     document.addEventListener("keydown", handleKey);
     return () => {
-      document.removeEventListener("mousedown", handleOutside);
+      document.removeEventListener("pointerdown", handleOutside);
       document.removeEventListener("keydown", handleKey);
     };
   }, []);
@@ -176,7 +176,21 @@ export default function Navbar({ variant = "dark" }: NavbarProps) {
             aria-haspopup="menu"
             onClick={() => setProjectsOpen((prev) => !prev)}
           >
-            Projects
+            <span>Projects</span>
+            <svg
+              className={`site-nav-chevron${projectsOpen ? " is-open" : ""}`}
+              width="12"
+              height="12"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="6 9 12 15 18 9" />
+            </svg>
           </button>
 
           {projectsOpen && (
