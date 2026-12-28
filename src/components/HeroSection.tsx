@@ -28,7 +28,10 @@ export default function HeroSection() {
         <Navbar variant="light" />
 
         <div className="hero-b-center">
-          <h1>Turning business requirements into technology solutions.</h1>
+          <h1>
+            Turning business requirements into{" "}
+            <span>technology solutions.</span>
+          </h1>
           <p className="hero-b-lead">
             Technology Engineer at NTT DATA, working on a policy and claims
             portal with Java, Spring Boot and Angular.

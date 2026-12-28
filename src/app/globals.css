@@ -1,5 +1,5 @@
 :root {
-    --primary-font: 'Outfit', sans-serif;
+    --primary-font: var(--font-outfit), 'Outfit', sans-serif;
     --text-white: #f8f8fa;
     --text-muted: rgba(240, 240, 244, 0.72);
     --text-subtle: rgba(224, 224, 230, 0.56);
@@ -412,13 +412,19 @@ body {
 }
 
 .hero-b-card h1 {
-    font-size: clamp(2.6rem, 6vw, 5.5rem);
-    font-weight: 500;
+    font-family: var(--primary-font), sans-serif;
+    font-size: clamp(2.4rem, 5.5vw, 5.2rem);
+    font-weight: 700;
     line-height: 1.05;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.04em;
     max-width: 18ch;
     margin: auto;
     color: #000000;
+}
+
+.hero-b-card h1 span {
+    color: transparent;
+    -webkit-text-stroke: 1.5px #000000;
 }
 
 .hero-b-lead {
@@ -594,7 +600,11 @@ body {
     }
 
     .hero-b-card h1 {
-        font-size: clamp(2rem, 8.5vw, 3rem);
+        font-size: clamp(2rem, 8.2vw, 3rem);
+    }
+
+    .hero-b-card h1 span {
+        -webkit-text-stroke-width: 1.2px;
     }
 
     .hero-b-lead {
@@ -6679,6 +6689,11 @@ html.theme-light .hero-b-card {
 html.theme-light .hero-b-card h1,
 html.theme-light .hero-b-list li {
     color: #ffffff;
+}
+
+html.theme-light .hero-b-card h1 span {
+    color: transparent;
+    -webkit-text-stroke-color: #ffffff;
 }
 
 html.theme-light .hero-b-lead {
