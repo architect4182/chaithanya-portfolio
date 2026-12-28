@@ -63,6 +63,7 @@ const bricolage = localFont({
   variable: "--font-bricolage",
   weight: "400 800",
   display: "swap",
+  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
 });
 
 import SmoothScroll from "../components/SmoothScroll";

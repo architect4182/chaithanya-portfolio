@@ -383,12 +383,10 @@ export default function CravePromoReel() {
         if (desktop) {
           gsap.fromTo(
             vp,
-            { y: 48, scale: 0.9, rotateY: -10, rotateX: 4, opacity: 0.6 },
+            { y: 44, scale: 0.92, opacity: 0.65 },
             {
               y: 0,
               scale: 1,
-              rotateY: 0,
-              rotateX: 0,
               opacity: 1,
               ease: "power2.out",
               scrollTrigger: {
@@ -400,26 +398,20 @@ export default function CravePromoReel() {
             }
           );
 
-          gsap.to(vp, {
-            rotateY: 6,
-            y: -10,
-            ease: "none",
-            scrollTrigger: {
-              trigger: showcase,
-              start: "center center",
-              end: "+=1400",
-              pin: true,
-              scrub: 0.55,
-              anticipatePin: 1,
-              onUpdate: (self) => {
-                const bucket = Math.min(
-                  REEL_SCENES.length - 1,
-                  Math.floor(self.progress * REEL_SCENES.length)
-                );
-                if (bucket !== scrollBucketRef.current) {
-                  showScene(bucket);
-                }
-              },
+          ScrollTrigger.create({
+            trigger: showcase,
+            start: "center center",
+            end: "+=1400",
+            pin: true,
+            anticipatePin: 1,
+            onUpdate: (self) => {
+              const bucket = Math.min(
+                REEL_SCENES.length - 1,
+                Math.floor(self.progress * REEL_SCENES.length)
+              );
+              if (bucket !== scrollBucketRef.current) {
+                showScene(bucket);
+              }
             },
           });
         } else {
@@ -506,7 +498,7 @@ export default function CravePromoReel() {
                   src="/mobile/crave/crave-logo.png"
                   alt="Crave logo"
                 />
-                <h4>
+                <h4 className="crave-r-hero-word">
                   {["C", "r", "a", "v", "e"].map((ch, idx) => (
                     <span key={idx} className="l">
                       {ch}
@@ -555,7 +547,7 @@ export default function CravePromoReel() {
                   <span ref={numRef}>30</span>
                   <small>%</small>
                 </div>
-                <h4>off your first order</h4>
+                <h4 className="crave-r-s2-title">off your first order</h4>
                 <div className="crave-r-coupon">
                   Use code<b>CRAVE30</b>
                 </div>
@@ -569,7 +561,7 @@ export default function CravePromoReel() {
                 }}
                 className="crave-r-s crave-r-s3"
               >
-                <h4>From kitchen to doorstep, live.</h4>
+                <h4 className="crave-r-s3-title">From kitchen to doorstep, live.</h4>
                 <div className="crave-r-tk">
                   <div className="crave-r-row">
                     <span>#CRV-8298</span>

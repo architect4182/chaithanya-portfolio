@@ -4261,6 +4261,7 @@ body {
     background: #218c5a;
     color: var(--white);
     font-family: var(--font-bricolage), system-ui, sans-serif;
+    line-height: 1.25;
     user-select: none;
 }
 
@@ -4277,10 +4278,14 @@ body {
     visibility: hidden;
 }
 
-.crave-reel-artboard h4,
-.crave-r-big {
+.crave-reel-artboard .crave-r-hero-word,
+.crave-reel-artboard .crave-r-ask,
+.crave-reel-artboard .crave-r-s2-title,
+.crave-reel-artboard .crave-r-s3-title,
+.crave-reel-artboard .crave-r-big {
     font-weight: 800;
     font-stretch: 75%;
+    font-variation-settings: "wdth" 75, "wght" 800;
     line-height: 0.86;
     letter-spacing: -0.02em;
     margin: 0;
@@ -4299,12 +4304,13 @@ body {
     object-fit: contain;
 }
 
-.crave-r-s > h4:not(.crave-r-ask) {
+.crave-reel-artboard .crave-r-hero-word {
     position: absolute;
     top: 225px;
     width: 100%;
     text-align: center;
     font-size: 172px;
+    color: var(--white);
 }
 
 .crave-r-sub {
@@ -4376,6 +4382,7 @@ body {
     display: block;
     font-size: 48px;
     font-stretch: 75%;
+    font-variation-settings: "wdth" 75, "wght" 800;
     line-height: 0.95;
 }
 
@@ -4384,7 +4391,7 @@ body {
     font-weight: 600;
 }
 
-.crave-r-s > h4.crave-r-ask {
+.crave-reel-artboard .crave-r-ask {
     position: absolute;
     z-index: 5;
     top: 66px;
@@ -4435,9 +4442,10 @@ body {
     font-size: 90px;
 }
 
-.crave-r-s2 > h4 {
+.crave-reel-artboard .crave-r-s2-title {
     position: absolute;
     top: 392px;
+    left: 0;
     width: 100%;
     font-size: 46px;
     color: var(--plum);
@@ -4475,7 +4483,7 @@ body {
     font-weight: 700;
 }
 
-.crave-r-s3 > h4 {
+.crave-reel-artboard .crave-r-s3-title {
     position: absolute;
     top: 70px;
     left: 24px;
@@ -4510,9 +4518,11 @@ body {
     margin-bottom: 8px;
 }
 
-.crave-r-tk h3 {
+.crave-reel-artboard .crave-r-tk h3 {
     font-size: 34px;
     font-stretch: 75%;
+    font-variation-settings: "wdth" 75, "wght" 700;
+    line-height: 1.05;
     margin: 0;
     color: var(--plum);
 }
