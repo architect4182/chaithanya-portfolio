@@ -4807,502 +4807,330 @@ body {
 }
 
 /* =========================================================
-   KYRO 9:16 Promo Reel Overrides & Scene Styling
-   KYRO 9:16 Promo Reel (Container-Query Stage)
+   KYRO 9:16 Promo Reel
    ========================================================= */
 .kyro-reel-showcase .crave-reel-scene-btn.is-active {
     background: rgba(196, 181, 253, 0.14);
     border-color: rgba(196, 181, 253, 0.55);
 }
 
-.kyro-reel-artboard {
-    background: radial-gradient(circle at 50% 18%, #1d1638 0%, #0b1120 48%, #000000 100%);
-    color: #f4f4f5;
-    font-family: var(--font-instrument-sans), var(--primary-font), sans-serif;
+.kyro-reel {
+    --v: #c4b5fd;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000000;
+    color: #ffffff;
+    font-family: var(--primary-font), sans-serif;
+    container-type: inline-size;
+    cursor: pointer;
+    user-select: none;
 }
 
-.kyro-reel-artboard .crave-r-bar {
-    background: rgba(255, 255, 255, 0.16);
-    border-radius: 9999px;
+.kyro-reel * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
 
-    .kyro-reel {
-        --v: #c4b5fd;
-        position: relative;
-        width: 100%;
-        height: 100%;
-        overflow: hidden;
-        background: #000000;
-        color: #ffffff;
-        font-family: var(--primary-font), sans-serif;
-        container-type: inline-size;
-        cursor: pointer;
-        user-select: none;
+.kyro-r-s {
+    position: absolute;
+    inset: 0;
+    display: none;
+    text-align: center;
+    padding-top: 14cqw;
+}
+
+.kyro-r-s.is-on {
+    display: block;
+    animation: kyro-in 0.5s both;
+}
+
+.kyro-reel .kyro-r-h {
+    font-size: 11cqw;
+    line-height: 1.05;
+    letter-spacing: -0.035em;
+    font-weight: 700;
+    padding: 0 6cqw;
+    color: #ffffff;
+    animation: kyro-up 0.8s 0.15s both;
+}
+
+.kyro-reel .kyro-r-p {
+    font-size: 4.6cqw;
+    font-weight: 300;
+    color: #aaaaaa;
+    margin-top: 3cqw;
+    animation: kyro-up 0.8s 0.35s both;
+}
+
+.kyro-r-logo {
+    font-size: 19cqw;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1.05;
+    color: #ffffff;
+    animation: kyro-track 1.2s both;
+}
+
+.kyro-r-art {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 6cqw;
+    mix-blend-mode: screen;
+    -webkit-mask: radial-gradient(closest-side, #000000 82%, transparent);
+    mask: radial-gradient(closest-side, #000000 82%, transparent);
+    animation: kyro-rise 1.2s 0.3s both, kyro-float 4s 1.5s ease-in-out infinite;
+}
+
+.kyro-r-glow {
+    position: absolute;
+    left: -20%;
+    right: -20%;
+    top: 38%;
+    height: 70cqw;
+    background: radial-gradient(closest-side, #8b5cf655, transparent);
+    animation: kyro-breathe 3s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.kyro-r-ui {
+    margin: 12cqw 7cqw;
+    display: grid;
+    gap: 5cqw;
+    text-align: left;
+}
+
+.kyro-r-t {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6cqw;
+    border-radius: 7cqw;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    background: linear-gradient(140deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.02));
+    font-size: 5.4cqw;
+    font-weight: 500;
+    color: #ffffff;
+    animation: kyro-slide 0.8s both;
+}
+
+.kyro-r-t.is-block {
+    display: block;
+}
+
+.kyro-r-t small {
+    display: block;
+    font-size: 3.6cqw;
+    color: #999999;
+    font-weight: 300;
+}
+
+.kyro-r-sw {
+    width: 17cqw;
+    height: 9cqw;
+    border-radius: 9cqw;
+    background: #333333;
+    position: relative;
+    flex: none;
+    animation: kyro-swbg 0.4s 1.4s forwards;
+}
+
+.kyro-r-sw::after {
+    content: "";
+    position: absolute;
+    width: 7cqw;
+    height: 7cqw;
+    left: 1cqw;
+    top: 1cqw;
+    border-radius: 50%;
+    background: #ffffff;
+    animation: kyro-knob 0.4s 1.4s forwards;
+}
+
+.kyro-r-bar {
+    height: 2cqw;
+    border-radius: 2cqw;
+    background: rgba(255, 255, 255, 0.12);
+    margin-top: 3cqw;
+    overflow: hidden;
+}
+
+.kyro-r-bar b {
+    display: block;
+    height: 100%;
+    width: 26%;
+    background: var(--v);
+    transform-origin: left;
+    animation: kyro-fill 1.6s 0.9s both;
+}
+
+.cs-main .kyro-reel a.kyro-r-cta {
+    position: absolute;
+    left: 10cqw;
+    right: 10cqw;
+    bottom: 10cqw;
+    background: var(--v);
+    color: #000000;
+    border-radius: 20cqw;
+    padding: 4.5cqw;
+    font-size: 4.8cqw;
+    font-weight: 700;
+    text-decoration: none;
+    animation: kyro-up 0.8s 0.9s both;
+}
+
+.kyro-r-coin {
+    width: 76%;
+    margin: 4cqw auto 0;
+    animation: kyro-flip 1.4s both;
+}
+
+.kyro-r-prog {
+    position: absolute;
+    top: 3cqw;
+    left: 3cqw;
+    right: 3cqw;
+    display: flex;
+    gap: 1.2cqw;
+    z-index: 2;
+}
+
+.kyro-r-prog i {
+    flex: 1;
+    height: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.kyro-r-prog i::after {
+    content: "";
+    display: block;
+    height: 100%;
+    background: #ffffff;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.kyro-r-prog i.done::after {
+    transform: none;
+}
+
+.kyro-r-prog i.now::after {
+    animation: kyro-fill 4.5s linear forwards;
+}
+
+.cs-main .kyro-reel button.kyro-r-pause {
+    position: absolute;
+    right: 3cqw;
+    top: 6cqw;
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.12);
+    color: #ffffff;
+    border: 0;
+    border-radius: 99px;
+    font: inherit;
+    font-size: 3.4cqw;
+    padding: 1.5cqw 3.5cqw;
+    cursor: pointer;
+}
+
+.kyro-reel.is-paused *,
+.kyro-reel.is-paused *::before,
+.kyro-reel.is-paused *::after {
+    animation-play-state: paused !important;
+}
+
+@keyframes kyro-in {
+    from {
+        opacity: 0;
+        transform: scale(1.06);
+    }
+}
+
+@keyframes kyro-up {
+    from {
+        opacity: 0;
+        transform: translateY(8cqw);
+        filter: blur(8px);
+    }
+}
+
+@keyframes kyro-track {
+    from {
+        opacity: 0;
+        letter-spacing: 0.5em;
+        filter: blur(10px);
+    }
+}
+
+@keyframes kyro-rise {
+    from {
+        opacity: 0;
+        transform: translateY(30cqw) scale(0.8) rotate(-6deg);
+    }
+}
+
+@keyframes kyro-float {
+    50% {
+        transform: translateY(-3cqw);
+    }
+}
+
+@keyframes kyro-breathe {
+    from {
+        opacity: 0.4;
+        transform: scale(0.8);
+    }
+}
+
+@keyframes kyro-slide {
+    from {
+        opacity: 0;
+        transform: translateX(40cqw);
+    }
+}
+
+@keyframes kyro-swbg {
+    to {
+        background: #8b5cf6;
+    }
+}
+
+@keyframes kyro-knob {
+    to {
+        transform: translateX(8cqw);
+    }
+}
+
+@keyframes kyro-fill {
+    from {
+        transform: scaleX(0);
     }
 
-    .kyro-reel-artboard .crave-r-bar i {
-        background: #c4b5fd;
-        border-radius: 9999px;
+    to {
+        transform: scaleX(1);
+    }
+}
 
-        .kyro-reel * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
+@keyframes kyro-flip {
+    from {
+        opacity: 0;
+        transform: perspective(900px) rotateY(-140deg) scale(0.5);
+    }
+}
 
-        .kyro-r-s {
-            padding: 58px 22px 24px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            position: absolute;
-            inset: 0;
-            display: none;
-            text-align: center;
-            background: radial-gradient(circle at 50% 18%, rgba(196, 181, 253, 0.16), transparent 60%), #000000;
-            padding-top: 14cqw;
-        }
-
-        .kyro-r-s1 {
-            background: radial-gradient(circle at 50% 22%, rgba(98, 85, 149, 0.36), transparent 62%), #09090b;
-
-            .kyro-r-s.is-on {
-                display: block;
-                animation: kyro-in 0.5s both;
-            }
-
-            .kyro-r-s2 {
-                background: linear-gradient(165deg, #0b1120 0%, #151b2b 52%, #000000 100%);
-
-                .kyro-reel .kyro-r-h {
-                    font-size: 11cqw;
-                    line-height: 1.05;
-                    letter-spacing: -0.035em;
-                    font-weight: 700;
-                    padding: 0 6cqw;
-                    color: #ffffff;
-                    animation: kyro-up 0.8s 0.15s both;
-                }
-
-                .kyro-r-s3 {
-                    background: radial-gradient(circle at 50% 16%, rgba(196, 181, 253, 0.18), transparent 58%), #000000;
-
-                    .kyro-reel .kyro-r-p {
-                        font-size: 4.6cqw;
-                        font-weight: 300;
-                        color: #aaaaaa;
-                        margin-top: 3cqw;
-                        animation: kyro-up 0.8s 0.35s both;
-                    }
-
-                    .kyro-r-brand-row {
-                        display: inline-flex;
-                        align-items: center;
-                        gap: 10px;
-
-                        .kyro-r-logo {
-                            font-size: 19cqw;
-                            font-weight: 800;
-                            letter-spacing: 0.06em;
-                            line-height: 1.05;
-                            color: #ffffff;
-                            animation: kyro-track 1.2s both;
-                        }
-
-                        .kyro-r-logo {
-                            width: 30px;
-                            height: 30px;
-                            border-radius: 8px;
-
-                            .kyro-r-art {
-                                display: block;
-                                width: 100%;
-                                margin-top: 6cqw;
-                                mix-blend-mode: screen;
-                                -webkit-mask: radial-gradient(closest-side, #000000 82%, transparent);
-                                mask: radial-gradient(closest-side, #000000 82%, transparent);
-                                animation: kyro-rise 1.2s 0.3s both, kyro-float 4s 1.5s ease-in-out infinite;
-                            }
-
-                            .kyro-r-tag,
-                            .kyro-r-eyebrow {
-                                font-size: 11px;
-                                font-weight: 600;
-                                letter-spacing: 0.14em;
-                                text-transform: uppercase;
-                                color: #c4b5fd;
-
-                                .kyro-r-glow {
-                                    position: absolute;
-                                    left: -20%;
-                                    right: -20%;
-                                    top: 38%;
-                                    height: 70cqw;
-                                    background: radial-gradient(closest-side, #8b5cf655, transparent);
-                                    animation: kyro-breathe 3s ease-in-out infinite alternate;
-                                    pointer-events: none;
-                                }
-
-                                .kyro-reel-artboard .kyro-r-title,
-                                .kyro-reel-artboard .kyro-r-title-sm {
-                                    margin: 4px 0 0;
-                                    font-family: var(--font-mulish), var(--primary-font), sans-serif;
-                                    font-weight: 700;
-                                    line-height: 1.04;
-                                    letter-spacing: -0.03em;
-                                    color: #f8fafc;
-
-                                    .kyro-r-ui {
-                                        margin: 12cqw 7cqw;
-                                        display: grid;
-                                        gap: 5cqw;
-                                        text-align: left;
-                                    }
-
-                                    .kyro-reel-artboard .kyro-r-title {
-                                        font-size: 36px;
-
-                                        .kyro-r-t {
-                                            display: flex;
-                                            justify-content: space-between;
-                                            align-items: center;
-                                            padding: 6cqw;
-                                            border-radius: 7cqw;
-                                            border: 1px solid rgba(255, 255, 255, 0.15);
-                                            background: linear-gradient(140deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.02));
-                                            font-size: 5.4cqw;
-                                            font-weight: 500;
-                                            color: #ffffff;
-                                            animation: kyro-slide 0.8s both;
-                                        }
-
-                                        .kyro-reel-artboard .kyro-r-title-sm {
-                                            font-size: 32px;
-
-                                            .kyro-r-t.is-block {
-                                                display: block;
-                                            }
-
-                                            .kyro-reel-artboard .kyro-r-title span,
-                                            .kyro-reel-artboard .kyro-r-title-sm span {
-                                                color: #c4b5fd;
-
-                                                .kyro-r-t small {
-                                                    display: block;
-                                                    font-size: 3.6cqw;
-                                                    color: #999999;
-                                                    font-weight: 300;
-                                                }
-
-                                                .kyro-r-shot-wrap {
-                                                    width: 218px;
-                                                    border-radius: 26px;
-                                                    overflow: hidden;
-                                                    border: 1px solid rgba(196, 181, 253, 0.25);
-                                                    box-shadow: 0 26px 50px -12px rgba(0, 0, 0, 0.85), 0 0 28px rgba(196, 181, 253, 0.14);
-
-                                                    .kyro-r-sw {
-                                                        width: 17cqw;
-                                                        height: 9cqw;
-                                                        border-radius: 9cqw;
-                                                        background: #333333;
-                                                        position: relative;
-                                                        flex: none;
-                                                        animation: kyro-swbg 0.4s 1.4s forwards;
-                                                    }
-
-                                                    .kyro-r-shot-compact {
-                                                        width: 186px;
-
-                                                        .kyro-r-sw::after {
-                                                            content: "";
-                                                            position: absolute;
-                                                            width: 7cqw;
-                                                            height: 7cqw;
-                                                            left: 1cqw;
-                                                            top: 1cqw;
-                                                            border-radius: 50%;
-                                                            background: #ffffff;
-                                                            animation: kyro-knob 0.4s 1.4s forwards;
-                                                        }
-
-                                                        .kyro-r-shot-wrap img {
-                                                            .kyro-r-bar {
-                                                                height: 2cqw;
-                                                                border-radius: 2cqw;
-                                                                background: rgba(255, 255, 255, 0.12);
-                                                                margin-top: 3cqw;
-                                                                overflow: hidden;
-                                                            }
-
-                                                            .kyro-r-bar b {
-                                                                display: block;
-                                                                width: 100%;
-                                                                height: auto;
-                                                                height: 100%;
-                                                                width: 26%;
-                                                                background: var(--v);
-                                                                transform-origin: left;
-                                                                animation: kyro-fill 1.6s 0.9s both;
-                                                            }
-
-                                                            .kyro-r-pill {
-                                                                padding: 8px 16px;
-                                                                border-radius: 9999px;
-                                                                background: rgba(196, 181, 253, 0.14);
-                                                                border: 1px solid rgba(196, 181, 253, 0.4);
-                                                                color: #ede9fe;
-                                                                font-size: 12px;
-                                                                font-weight: 600;
-
-                                                                .cs-main .kyro-reel a.kyro-r-cta {
-                                                                    position: absolute;
-                                                                    left: 10cqw;
-                                                                    right: 10cqw;
-                                                                    bottom: 10cqw;
-                                                                    background: var(--v);
-                                                                    color: #000000;
-                                                                    border-radius: 20cqw;
-                                                                    padding: 4.5cqw;
-                                                                    font-size: 4.8cqw;
-                                                                    font-weight: 700;
-                                                                    text-decoration: none;
-                                                                    animation: kyro-up 0.8s 0.9s both;
-                                                                }
-
-                                                                .kyro-r-chips {
-                                                                    .kyro-r-coin {
-                                                                        width: 76%;
-                                                                        margin: 4cqw auto 0;
-                                                                        animation: kyro-flip 1.4s both;
-                                                                    }
-
-                                                                    .kyro-r-prog {
-                                                                        position: absolute;
-                                                                        top: 3cqw;
-                                                                        left: 3cqw;
-                                                                        right: 3cqw;
-                                                                        display: flex;
-                                                                        flex-wrap: wrap;
-                                                                        justify-content: center;
-                                                                        gap: 6px;
-                                                                        gap: 1.2cqw;
-                                                                        z-index: 2;
-                                                                    }
-
-                                                                    .kyro-r-chips span {
-                                                                        padding: 5px 10px;
-                                                                        border-radius: 9999px;
-                                                                        background: #151b2b;
-                                                                        border: 1px solid rgba(196, 181, 253, 0.26);
-                                                                        color: #e2e8f0;
-                                                                        font-family: var(--font-source-code-pro), monospace;
-                                                                        font-size: 10.5px;
-                                                                        font-weight: 500;
-                                                                        letter-spacing: 0.04em;
-
-                                                                        .kyro-r-prog i {
-                                                                            flex: 1;
-                                                                            height: 3px;
-                                                                            background: rgba(255, 255, 255, 0.2);
-                                                                            border-radius: 3px;
-                                                                            overflow: hidden;
-                                                                        }
-
-                                                                        .kyro-r-stat-card {
-                                                                            width: 100%;
-                                                                            padding: 12px 14px;
-                                                                            border-radius: 16px;
-                                                                            background: rgba(15, 15, 18, 0.9);
-                                                                            border: 1px solid rgba(196, 181, 253, 0.28);
-                                                                            text-align: left;
-
-                                                                            .kyro-r-prog i::after {
-                                                                                content: "";
-                                                                                display: block;
-                                                                                height: 100%;
-                                                                                background: #ffffff;
-                                                                                transform: scaleX(0);
-                                                                                transform-origin: left;
-                                                                            }
-
-                                                                            .kyro-r-stat-top {
-                                                                                display: flex;
-                                                                                justify-content: space-between;
-                                                                                align-items: flex-end;
-                                                                                gap: 8px;
-
-                                                                                .kyro-r-prog i.done::after {
-                                                                                    transform: none;
-                                                                                }
-
-                                                                                .kyro-r-stat-card small {
-                                                                                    display: block;
-                                                                                    font-size: 10.5px;
-                                                                                    color: #94a3b8;
-                                                                                    margin-bottom: 2px;
-
-                                                                                    .kyro-r-prog i.now::after {
-                                                                                        animation: kyro-fill 4.5s linear forwards;
-                                                                                    }
-
-                                                                                    .kyro-r-stat-card b {
-                                                                                        font-family: var(--font-mulish), sans-serif;
-                                                                                        font-size: 20px;
-                                                                                        color: #c4b5fd;
-                                                                                        line-height: 1.1;
-
-                                                                                        .cs-main .kyro-reel button.kyro-r-pause {
-                                                                                            position: absolute;
-                                                                                            right: 3cqw;
-                                                                                            top: 6cqw;
-                                                                                            z-index: 2;
-                                                                                            background: rgba(255, 255, 255, 0.12);
-                                                                                            color: #ffffff;
-                                                                                            border: 0;
-                                                                                            border-radius: 99px;
-                                                                                            font: inherit;
-                                                                                            font-size: 3.4cqw;
-                                                                                            padding: 1.5cqw 3.5cqw;
-                                                                                            cursor: pointer;
-                                                                                        }
-
-                                                                                        .kyro-r-stat-right {
-                                                                                            text-align: right;
-
-                                                                                            .kyro-reel.is-paused *,
-                                                                                            .kyro-reel.is-paused *::before,
-                                                                                            .kyro-reel.is-paused *::after {
-                                                                                                animation-play-state: paused !important;
-                                                                                            }
-
-                                                                                            .kyro-r-mono {
-                                                                                                font-family: var(--font-source-code-pro), monospace;
-                                                                                                font-size: 12px;
-                                                                                                font-weight: 500;
-                                                                                                color: #c4b5fd;
-
-                                                                                                @keyframes kyro-in {
-                                                                                                    from {
-                                                                                                        opacity: 0;
-                                                                                                        transform: scale(1.06);
-                                                                                                    }
-                                                                                                }
-
-                                                                                                .kyro-r-meter {
-                                                                                                    margin-top: 10px;
-                                                                                                    height: 6px;
-                                                                                                    border-radius: 9999px;
-                                                                                                    background: rgba(255, 255, 255, 0.12);
-                                                                                                    overflow: hidden;
-
-                                                                                                    @keyframes kyro-up {
-                                                                                                        from {
-                                                                                                            opacity: 0;
-                                                                                                            transform: translateY(8cqw);
-                                                                                                            filter: blur(8px);
-                                                                                                        }
-                                                                                                    }
-
-                                                                                                    .kyro-r-meter span {
-                                                                                                        display: block;
-                                                                                                        width: 34%;
-                                                                                                        height: 100%;
-                                                                                                        border-radius: 9999px;
-                                                                                                        background: linear-gradient(90deg, #625595, #c4b5fd);
-                                                                                                        transform-origin: left;
-
-                                                                                                        @keyframes kyro-track {
-                                                                                                            from {
-                                                                                                                opacity: 0;
-                                                                                                                letter-spacing: 0.5em;
-                                                                                                                filter: blur(10px);
-                                                                                                            }
-                                                                                                        }
-
-                                                                                                        .kyro-r-foot {
-                                                                                                            font-size: 12px;
-                                                                                                            font-weight: 600;
-                                                                                                            color: #94a3b8;
-
-                                                                                                            @keyframes kyro-rise {
-                                                                                                                from {
-                                                                                                                    opacity: 0;
-                                                                                                                    transform: translateY(30cqw) scale(0.8) rotate(-6deg);
-                                                                                                                }
-                                                                                                            }
-
-                                                                                                            .kyro-r-foot-card {
-                                                                                                                width: 100%;
-                                                                                                                display: flex;
-                                                                                                                justify-content: space-between;
-                                                                                                                align-items: center;
-                                                                                                                padding: 10px 14px;
-                                                                                                                border-radius: 14px;
-                                                                                                                background: #151b2b;
-                                                                                                                border: 1px solid rgba(196, 181, 253, 0.28);
-                                                                                                                font-size: 12.5px;
-                                                                                                                font-weight: 600;
-                                                                                                                color: #34d399;
-
-                                                                                                                @keyframes kyro-float {
-                                                                                                                    50% {
-                                                                                                                        transform: translateY(-3cqw);
-                                                                                                                    }
-                                                                                                                }
-
-                                                                                                                @keyframes kyro-breathe {
-                                                                                                                    from {
-                                                                                                                        opacity: 0.4;
-                                                                                                                        transform: scale(0.8);
-                                                                                                                    }
-                                                                                                                }
-
-                                                                                                                @keyframes kyro-slide {
-                                                                                                                    from {
-                                                                                                                        opacity: 0;
-                                                                                                                        transform: translateX(40cqw);
-                                                                                                                    }
-                                                                                                                }
-
-                                                                                                                @keyframes kyro-swbg {
-                                                                                                                    to {
-                                                                                                                        background: #8b5cf6;
-                                                                                                                    }
-                                                                                                                }
-
-                                                                                                                @keyframes kyro-knob {
-                                                                                                                    to {
-                                                                                                                        transform: translateX(8cqw);
-                                                                                                                    }
-                                                                                                                }
-
-                                                                                                                @keyframes kyro-fill {
-                                                                                                                    from {
-                                                                                                                        transform: scaleX(0);
-                                                                                                                    }
-
-                                                                                                                    to {
-                                                                                                                        transform: scaleX(1);
-                                                                                                                    }
-                                                                                                                }
-
-                                                                                                                @keyframes kyro-flip {
-                                                                                                                    from {
-                                                                                                                        opacity: 0;
-                                                                                                                        transform: perspective(900px) rotateY(-140deg) scale(0.5);
-                                                                                                                    }
-                                                                                                                }
-
-                                                                                                                @media (prefers-reduced-motion: reduce) {
-
-                                                                                                                    .kyro-r-s,
-                                                                                                                    .kyro-r-s * {
-                                                                                                                        animation-duration: 0.01s !important;
-                                                                                                                        animation-delay: 0s !important;
-                                                                                                                        animation-iteration-count: 1 !important;
-                                                                                                                    }
-                                                                                                                }
+@media (prefers-reduced-motion: reduce) {
+    .kyro-r-s,
+    .kyro-r-s * {
+        animation-duration: 0.01s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+    }
+}
 
                                                                                                                 /* =========================================================
    Case Study All Screens Gallery & Section Filters
