@@ -1,238 +1,170 @@
 "use client";
 
-import React, { useLayoutEffect, useRef } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import type { AppScreenSpec } from "@/data/mobileApps";
+import type { AppScreenSpec, MobileAppProject } from "@/data/mobileApps";
 
 gsap.registerPlugin(ScrollTrigger);
 
+interface StageTab {
+  label: string;
+  index: number;
+}
+
 interface CaseStudyAllScreensProps {
   appName: string;
+  slug: MobileAppProject["slug"];
   screens: AppScreenSpec[];
 }
 
-interface CardTarget {
-  x: number;
-  y: number;
-  width: number;
-}
-
-function computeTargets(
-  count: number,
-  stageW: number,
-  stageH: number
-): CardTarget[] {
-  const safeW = Math.max(stageW, 320);
-  const safeH = Math.max(stageH, 520);
-
-  // Up to 5 screens fit cleanly on a single staggered showcase row
-  if (count <= 5) {
-    const horizontalPad = 120;
-    const gap = Math.min(28, Math.max(16, safeW * 0.02));
-    const maxCardW = 220;
-    const minCardW = 124;
-    const rawW = (safeW - horizontalPad - gap * (count - 1)) / count;
-    const availH = Math.max(300, safeH - 160);
-    const maxWFromHeight = (availH - 56) / 2.17;
-    const cardW = Math.max(minCardW, Math.min(maxCardW, rawW, maxWFromHeight));
-    const stepX = cardW + gap;
-    const mid = (count - 1) / 2;
-    const staggerY = 24;
-    const centerBiasY = Math.round(safeH * 0.055);
-
-    return Array.from({ length: count }, (_, i) => ({
-      x: (i - mid) * stepX,
-      y: centerBiasY + (i % 2 === 1 ? staggerY : -staggerY * 0.55),
-      width: cardW,
-    }));
-  }
-
-  // More than 5 screens: display max 5 screens per row cleanly centered
-  const perRow = Math.min(5, Math.ceil(count / 2));
-  const rowCount = Math.ceil(count / perRow);
-  const gapX = Math.min(28, Math.max(14, safeW * 0.02));
-  const maxWFromWidth = (safeW - 112 - gapX * (perRow - 1)) / perRow;
-  const availH = Math.max(380, safeH - 155);
-  const maxHPerRow = (availH - 36) / rowCount;
-  const maxWFromHeight = (maxHPerRow - 34) / 2.17;
-  const cardW = Math.max(84, Math.min(168, maxWFromWidth, maxWFromHeight));
-  const cardH = cardW * 2.17 + 34;
-  const stepX = cardW + gapX;
-  const rowOffsetY = cardH / 2 + 16;
-  const centerBiasY = 50;
-
-  return Array.from({ length: count }, (_, i) => {
-    const rowIdx = Math.floor(i / perRow);
-    const indexInRow = i % perRow;
-    const isLastRow = rowIdx === rowCount - 1;
-    const itemsInRow = isLastRow ? count - rowIdx * perRow : perRow;
-    const mid = (itemsInRow - 1) / 2;
-    const isTop = rowIdx === 0;
-
-    return {
-      x: (indexInRow - mid) * stepX,
-      y:
-        centerBiasY +
-        (isTop ? -rowOffsetY : rowOffsetY) +
-        (indexInRow % 2 === 1 ? 8 : -6),
-      width: cardW,
-    };
-  });
-}
+const STAGE_TABS: Record<MobileAppProject["slug"], StageTab[]> = {
+  crave: [
+    { label: "Discover", index: 0 },
+    { label: "Order", index: 3 },
+    { label: "Follow", index: 6 },
+  ],
+  kyro: [
+    { label: "Wallet", index: 0 },
+    { label: "Cards", index: 1 },
+    { label: "Ledger", index: 3 },
+  ],
+};
 
 export default function CaseStudyAllScreens({
   appName,
+  slug,
   screens,
 }: CaseStudyAllScreensProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
   const figureRefs = useRef<(HTMLElement | null)[]>([]);
-  const refreshTimerRef = useRef<number | null>(null);
+  const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
+  const boundsRef = useRef<{ startX: number; endX: number }>({
+    startX: 0,
+    endX: 0,
+  });
 
-  const scheduleRefresh = () => {
-    if (refreshTimerRef.current !== null) {
-      window.clearTimeout(refreshTimerRef.current);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isAnimated, setIsAnimated] = useState(true);
+
+  const stages = useMemo(() => {
+    const configured = STAGE_TABS[slug] ?? [{ label: "All", index: 0 }];
+    return configured.filter((tab) => tab.index < screens.length);
+  }, [slug, screens.length]);
+
+  const activeStageIndex = useMemo(() => {
+    let matched = 0;
+    for (const tab of stages) {
+      if (tab.index <= activeIndex) {
+        matched = tab.index;
+      }
     }
-    refreshTimerRef.current = window.setTimeout(() => {
-      refreshTimerRef.current = null;
-      ScrollTrigger.sort();
-      ScrollTrigger.refresh();
-    }, 60);
-  };
+    return matched;
+  }, [stages, activeIndex]);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     const section = sectionRef.current;
-    const pin = pinRef.current;
-    const figures = figureRefs.current.filter((el): el is HTMLElement =>
-      Boolean(el)
-    );
-    if (!section || !pin || figures.length < 2) return;
+    const pinEl = pinRef.current;
+    const track = trackRef.current;
+    const figures = figureRefs.current.slice(0, screens.length).filter(Boolean) as HTMLElement[];
+
+    if (!section || !pinEl || !track || figures.length === 0) return;
+
+    const computeBounds = () => {
+      const pinW = pinEl.clientWidth;
+      const first = figures[0];
+      const last = figures[figures.length - 1];
+      const startX = pinW / 2 - (first.offsetLeft + first.offsetWidth / 2);
+      const endX = pinW / 2 - (last.offsetLeft + last.offsetWidth / 2);
+      boundsRef.current = { startX, endX };
+      return { pinW, startX, endX };
+    };
+
+    const applyProgress = (progress: number) => {
+      const clamped = Math.min(1, Math.max(0, progress));
+      const { pinW, startX, endX } = boundsRef.current;
+      const x = startX + (endX - startX) * clamped;
+      gsap.set(track, { x });
+
+      const viewportMid = pinW / 2;
+      let nearest = 0;
+      let minDist = Infinity;
+
+      figures.forEach((fig, idx) => {
+        const figCenter = fig.offsetLeft + fig.offsetWidth / 2 + x;
+        const dist = Math.abs(figCenter - viewportMid);
+        if (dist < minDist) {
+          minDist = dist;
+          nearest = idx;
+        }
+      });
+
+      setActiveIndex((prev) => (prev === nearest ? prev : nearest));
+    };
 
     const mm = gsap.matchMedia();
 
     mm.add(
-      "(min-width: 701px) and (min-height: 620px) and (prefers-reduced-motion: no-preference)",
-      () => {
-        section.classList.add("is-anim");
+      {
+        motion: "(prefers-reduced-motion: no-preference)",
+        reduced: "(prefers-reduced-motion: reduce)",
+      },
+      (context) => {
+        const { reduced } = context.conditions ?? {};
 
-        const count = figures.length;
-        const mid = (count - 1) / 2;
-        const maxHalf = Math.max(mid, 1);
-        const captions = figures
-          .map((fig) => fig.querySelector<HTMLElement>(".cs-all-caption"))
-          .filter((el): el is HTMLElement => Boolean(el));
+        if (reduced) {
+          setIsAnimated(false);
+          scrollTriggerRef.current = null;
+          gsap.set(track, { clearProps: "transform" });
+          return;
+        }
 
-        const getViewportW = () =>
-          Math.min(pin.clientWidth, document.documentElement.clientWidth);
+        setIsAnimated(true);
+        computeBounds();
+        applyProgress(0);
 
-        let targets = computeTargets(count, getViewportW(), pin.clientHeight);
-        const applyWidths = () => {
-          targets = computeTargets(count, getViewportW(), pin.clientHeight);
-          figures.forEach((fig, i) => {
-            fig.style.width = `${targets[i].width}px`;
+        const st = ScrollTrigger.create({
+          trigger: pinEl,
+          start: "top top",
+          end: () => `+=${Math.max(window.innerHeight * 1.8, (screens.length - 1) * window.innerHeight * 0.36)}`,
+          pin: true,
+          scrub: true,
+          anticipatePin: 1,
+          refreshPriority: -1,
+          invalidateOnRefresh: true,
+          onRefreshInit: () => {
+            computeBounds();
+          },
+          onRefresh: (self) => {
+            computeBounds();
+            applyProgress(self.progress);
+          },
+          onUpdate: (self) => {
+            applyProgress(self.progress);
+          },
+        });
+
+        scrollTriggerRef.current = st;
+
+        let refreshFrame = 0;
+        const onResize = () => {
+          cancelAnimationFrame(refreshFrame);
+          refreshFrame = requestAnimationFrame(() => {
+            computeBounds();
+            ScrollTrigger.refresh();
           });
         };
-        applyWidths();
 
-        const onRefreshInit = () => {
-          applyWidths();
-        };
-        ScrollTrigger.addEventListener("refreshInit", onRefreshInit);
-
-        // Initial centered fanned deck pose
-        gsap.set(figures, {
-          xPercent: -50,
-          yPercent: -50,
-          x: (i: number) => (i - mid) * (count > 5 ? 11 : 16),
-          y: (i: number) =>
-            (pin.clientHeight * 0.05) + Math.abs(i - mid) * 5,
-          rotation: (i: number) => (i - mid) * (count > 5 ? 3.2 : 4.5),
-          scale: (i: number) => 0.94 - Math.abs(i - mid) * 0.025,
-          zIndex: (i: number) => count - Math.abs(Math.round(i - mid)),
-          opacity: (i: number) => (Math.abs(i - mid) < 0.6 ? 1 : 0.9),
-          transformOrigin: "50% 50%",
-        });
-
-        gsap.set(captions, {
-          opacity: 0,
-          y: 10,
-        });
-
-        const tl = gsap.timeline({
-          scrollTrigger: {
-            trigger: section,
-            start: "top top",
-            end: () => `+=${Math.round(window.innerHeight * 2.1)}`,
-            pin,
-            pinSpacing: true,
-            refreshPriority: -1,
-            scrub: 0.75,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        });
-
-        // 1. Burst outward into a lifted curved arc
-        tl.to(
-          figures,
-          {
-            x: (i: number) => targets[i].x * 0.72,
-            y: (i: number) => {
-              const norm = (i - mid) / maxHalf;
-              return targets[i].y - Math.cos(norm * 1.15) * 48;
-            },
-            rotation: (i: number) => (i - mid) * -2.2,
-            scale: 1.03,
-            opacity: 1,
-            duration: 0.45,
-            ease: "power2.out",
-          },
-          0
-        )
-          // 2. Settle evenly into the staggered showcase row
-          .to(
-            figures,
-            {
-              x: (i: number) => targets[i].x,
-              y: (i: number) => targets[i].y,
-              rotation: 0,
-              scale: 1,
-              duration: 0.45,
-              ease: "power3.inOut",
-            },
-            0.42
-          )
-          // 3. Reveal captions as cards land
-          .to(
-            captions,
-            {
-              opacity: 1,
-              y: 0,
-              duration: 0.25,
-              stagger: 0.018,
-              ease: "power2.out",
-            },
-            0.62
-          )
-          // Subtle quiet hold so settled screens remain readable before unpinning
-          .to({}, { duration: 0.14 });
-
-        // Ensure higher-up ScrollTrigger pins (e.g. CravePromoReel) are evaluated first
+        window.addEventListener("resize", onResize, { passive: true });
         ScrollTrigger.sort();
         ScrollTrigger.refresh();
 
         return () => {
-          ScrollTrigger.removeEventListener("refreshInit", onRefreshInit);
-          if (refreshTimerRef.current !== null) {
-            window.clearTimeout(refreshTimerRef.current);
-            refreshTimerRef.current = null;
-          }
-          section.classList.remove("is-anim");
-          figures.forEach((fig) => {
-            fig.style.width = "";
-          });
-          gsap.set([...figures, ...captions], { clearProps: "all" });
+          cancelAnimationFrame(refreshFrame);
+          window.removeEventListener("resize", onResize);
+          scrollTriggerRef.current = null;
         };
       }
     );
@@ -242,35 +174,92 @@ export default function CaseStudyAllScreens({
     };
   }, [screens.length]);
 
-  if (screens.length < 2) return null;
+  const scheduleRefresh = () => {
+    const pinEl = pinRef.current;
+    const figures = figureRefs.current.slice(0, screens.length).filter(Boolean) as HTMLElement[];
+    if (pinEl && figures.length > 0) {
+      const pinW = pinEl.clientWidth;
+      const first = figures[0];
+      const last = figures[figures.length - 1];
+      boundsRef.current = {
+        startX: pinW / 2 - (first.offsetLeft + first.offsetWidth / 2),
+        endX: pinW / 2 - (last.offsetLeft + last.offsetWidth / 2),
+      };
+    }
+    requestAnimationFrame(() => {
+      ScrollTrigger.refresh();
+    });
+  };
+
+  const jumpToScreen = (targetIndex: number) => {
+    const clampedIndex = Math.max(0, Math.min(screens.length - 1, targetIndex));
+    const st = scrollTriggerRef.current;
+    const pinEl = pinRef.current;
+    const targetFig = figureRefs.current[clampedIndex];
+
+    if (st && pinEl && targetFig) {
+      const pinW = pinEl.clientWidth;
+      const { startX, endX } = boundsRef.current;
+      const targetX = pinW / 2 - (targetFig.offsetLeft + targetFig.offsetWidth / 2);
+      const span = endX - startX;
+      const targetProgress = Math.abs(span) > 1 ? Math.min(1, Math.max(0, (targetX - startX) / span)) : 0;
+      const targetScrollY = st.start + targetProgress * (st.end - st.start);
+      window.scrollTo({ top: targetScrollY, behavior: "smooth" });
+      return;
+    }
+
+    setActiveIndex(clampedIndex);
+    targetFig?.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
+  };
 
   return (
     <section
       ref={sectionRef}
-      className={`cs-all-screens${screens.length > 5 ? " is-dense" : ""}`}
+      className={`cs-all-screens is-${slug}${isAnimated ? " is-anim" : ""}`}
       aria-labelledby="all-screens-heading"
     >
       <div ref={pinRef} className="cs-all-pin">
-        <h2 id="all-screens-heading">All screens</h2>
-        <div className="cs-all-row">
-          {screens.map((screen, index) => (
-            <figure
-              key={screen.id}
-              ref={(el) => {
-                figureRefs.current[index] = el;
-              }}
-              className="cs-all-figure"
-            >
-              <img
-                src={screen.screenshotSrc}
-                alt={`${appName} — ${screen.name}`}
-                className="cs-all-img"
-                loading="eager"
-                onLoad={scheduleRefresh}
-              />
-              <figcaption className="cs-all-caption">{screen.name}</figcaption>
-            </figure>
-          ))}
+        <header className="cs-all-header">
+          <h2 id="all-screens-heading">All screens</h2>
+          {stages.length > 1 && (
+            <nav className="cs-all-nav" aria-label="Journey stages">
+              {stages.map((tab) => (
+                <button
+                  key={tab.label}
+                  type="button"
+                  aria-current={activeStageIndex === tab.index ? "true" : undefined}
+                  onClick={() => jumpToScreen(tab.index)}
+                >
+                  {tab.label}
+                </button>
+              ))}
+            </nav>
+          )}
+        </header>
+
+        <div ref={trackRef} className="cs-all-track">
+          {screens.map((screen, index) => {
+            const isActive = index === activeIndex;
+            return (
+              <figure
+                key={screen.id}
+                ref={(el) => {
+                  figureRefs.current[index] = el;
+                }}
+                className={`cs-all-figure${isActive ? " is-on" : ""}`}
+                onClick={() => jumpToScreen(index)}
+              >
+                <img
+                  src={screen.screenshotSrc}
+                  alt={`${appName} — ${screen.name}`}
+                  className="cs-all-img"
+                  loading="eager"
+                  onLoad={scheduleRefresh}
+                />
+                <figcaption className="cs-all-caption">{screen.name}</figcaption>
+              </figure>
+            );
+          })}
         </div>
       </div>
     </section>

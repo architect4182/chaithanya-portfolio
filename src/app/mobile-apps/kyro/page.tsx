@@ -4,7 +4,6 @@ import MobileAppDetailView from "@/components/MobileAppDetailView";
 import { getMobileAppBySlug } from "@/data/mobileApps";
 
 export const metadata: Metadata = {
-  title: "KYRO — Cards & Payments UI/UX Case Study | Chaithanya",
   description:
     "Full mobile UI/UX case study for KYRO: virtual card issuance, biometric & channel security controls, ISO card geometry, and dark/light design tokens.",
 };

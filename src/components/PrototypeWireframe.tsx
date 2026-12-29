@@ -297,7 +297,7 @@ function CraveWireframeBody({ screenId }: { screenId: string }) {
         <div className="wf-body">
           <div className="wf-topbar">
             <span className="wf-title-bar">Explore</span>
-            <span className="wf-pill">Cart (2)</span>
+            <span className="wf-pill">Cart</span>
           </div>
           <div className="wf-input">Search cuisines...</div>
           <div className="wf-pill-row">

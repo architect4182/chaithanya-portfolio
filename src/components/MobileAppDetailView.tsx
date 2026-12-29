@@ -517,7 +517,11 @@ export default function MobileAppDetailView({
         })}
 
         {capturedScreens.length > 1 && (
-          <CaseStudyAllScreens appName={app.name} screens={capturedScreens} />
+          <CaseStudyAllScreens
+            appName={app.name}
+            slug={app.slug}
+            screens={capturedScreens}
+          />
         )}
 
         <Link href={`/mobile-apps/${nextApp.slug}`} className="next">
