@@ -266,6 +266,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
       // Footer
       revealEach(".site-footer", { y: 18, opacity: 0 }, "top 95%");
+
+      ScrollTrigger.sort();
     });
 
     return () => {

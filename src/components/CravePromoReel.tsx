@@ -438,6 +438,8 @@ export default function CravePromoReel() {
             start: "center center",
             end: "+=1400",
             pin: true,
+            pinSpacing: true,
+            refreshPriority: 1,
             anticipatePin: 1,
             onUpdate: (self) => {
               const bucket = Math.min(
@@ -449,6 +451,9 @@ export default function CravePromoReel() {
               }
             },
           });
+
+          ScrollTrigger.sort();
+          ScrollTrigger.refresh();
         } else {
           gsap.fromTo(
             vp,

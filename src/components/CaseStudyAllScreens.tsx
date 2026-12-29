@@ -79,6 +79,18 @@ export default function CaseStudyAllScreens({
   const sectionRef = useRef<HTMLElement>(null);
   const pinRef = useRef<HTMLDivElement>(null);
   const figureRefs = useRef<(HTMLElement | null)[]>([]);
+  const refreshTimerRef = useRef<number | null>(null);
+
+  const scheduleRefresh = () => {
+    if (refreshTimerRef.current !== null) {
+      window.clearTimeout(refreshTimerRef.current);
+    }
+    refreshTimerRef.current = window.setTimeout(() => {
+      refreshTimerRef.current = null;
+      ScrollTrigger.sort();
+      ScrollTrigger.refresh();
+    }, 60);
+  };
 
   useLayoutEffect(() => {
     const section = sectionRef.current;
@@ -144,6 +156,8 @@ export default function CaseStudyAllScreens({
             start: "top top",
             end: () => `+=${Math.round(window.innerHeight * 2.1)}`,
             pin,
+            pinSpacing: true,
+            refreshPriority: -1,
             scrub: 0.75,
             anticipatePin: 1,
             invalidateOnRefresh: true,
@@ -195,8 +209,16 @@ export default function CaseStudyAllScreens({
           // Subtle quiet hold so settled screens remain readable before unpinning
           .to({}, { duration: 0.14 });
 
+        // Ensure higher-up ScrollTrigger pins (e.g. CravePromoReel) are evaluated first
+        ScrollTrigger.sort();
+        ScrollTrigger.refresh();
+
         return () => {
           ScrollTrigger.removeEventListener("refreshInit", onRefreshInit);
+          if (refreshTimerRef.current !== null) {
+            window.clearTimeout(refreshTimerRef.current);
+            refreshTimerRef.current = null;
+          }
           section.classList.remove("is-anim");
           figures.forEach((fig) => {
             fig.style.width = "";
@@ -234,7 +256,8 @@ export default function CaseStudyAllScreens({
                 src={screen.screenshotSrc}
                 alt={`${appName} — ${screen.name}`}
                 className="cs-all-img"
-                loading="lazy"
+                loading="eager"
+                onLoad={scheduleRefresh}
               />
               <figcaption className="cs-all-caption">{screen.name}</figcaption>
             </figure>

@@ -4752,6 +4752,7 @@ body {
 
 .cs-main .cs-all-screens {
     width: 100vw;
+    margin-top: 96px;
     margin-left: calc(50% - 50vw);
     margin-right: calc(50% - 50vw);
     text-align: center;
@@ -4817,12 +4818,18 @@ body {
 
 .cs-main .cs-all-screens.is-anim {
     padding: 0;
+    position: relative;
+    z-index: 10;
+    background: #000;
 }
 
 .cs-main .cs-all-screens.is-anim .cs-all-pin {
     height: 100vh;
     height: 100svh;
     overflow: hidden;
+    background: #000;
+    position: relative;
+    z-index: 10;
 }
 
 .cs-main .cs-all-screens.is-anim h2 {
@@ -7251,6 +7258,11 @@ html.theme-light .crave-reel-scene-btn.is-active strong {
 
 html.theme-light .crave-reel-scene-btn span {
     color: #555555;
+}
+
+html.theme-light .cs-main .cs-all-screens.is-anim,
+html.theme-light .cs-main .cs-all-screens.is-anim .cs-all-pin {
+    background: #ffffff;
 }
 
 html.theme-light .cs-main .cs-all-img {
