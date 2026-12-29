@@ -9,6 +9,7 @@ import Footer from "./Footer";
 import MobileDeviceFrame from "./MobileDeviceFrame";
 import CravePromoReel from "./CravePromoReel";
 import CaseStudyAllScreens from "./CaseStudyAllScreens";
+import CaseStudyColorSection from "./CaseStudyColorSection";
 import CraveHero3DStage from "./CraveHero3DStage";
 import MobileFlowDiagram from "./MobileFlowDiagram";
 import type { MobileAppProject } from "@/data/mobileApps";
@@ -77,16 +78,6 @@ function CompetitorBadgeIcon({
       />
     </svg>
   );
-}
-
-function getContrastInk(hex: string): "#111111" | "#ffffff" {
-  const clean = hex.replace("#", "");
-  if (clean.length !== 6) return "#ffffff";
-  const r = parseInt(clean.slice(0, 2), 16);
-  const g = parseInt(clean.slice(2, 4), 16);
-  const b = parseInt(clean.slice(4, 6), 16);
-  const lum = 0.299 * r + 0.587 * g + 0.114 * b;
-  return lum > 155 ? "#111111" : "#ffffff";
 }
 
 function getTypeStyleAndSpecimen(
@@ -203,7 +194,11 @@ export default function MobileAppDetailView({
           <span>Case study</span>
         </nav>
 
-        <header className={`cs-hero v${app.slug === "crave" ? " cs-hero-3d" : ""}`}>
+        <header
+          className={`cs-hero v${capturedScreens.length > 0 ? " cs-hero-3d" : ""}${
+            app.slug === "kyro" && capturedScreens.length > 0 ? " cs-hero-3d-kyro" : ""
+          }`}
+        >
           <div className="cs-hero-copy">
             <h1>{app.name}</h1>
             <h3>{app.tagline}</h3>
@@ -223,8 +218,12 @@ export default function MobileAppDetailView({
               </a>
             </p>
           </div>
-          {app.slug === "crave" && capturedScreens.length > 0 ? (
-            <CraveHero3DStage appName={app.name} screens={capturedScreens} />
+          {capturedScreens.length > 0 ? (
+            <CraveHero3DStage
+              appName={app.name}
+              slug={app.slug}
+              screens={capturedScreens}
+            />
           ) : app.homeScreenshotSrc ? (
             <img
               className="ph"
@@ -469,31 +468,11 @@ export default function MobileAppDetailView({
           ))}
         </p>
 
-        <h2>Colour</h2>
-        <p className="m" aria-live="polite">
-          {copiedHex ? `Copied ${copiedHex}` : "Click a colour to copy its hex."}
-        </p>
-        <div className="g g3">
-          {app.colors.map((color) => (
-            <button
-              key={color.hex}
-              type="button"
-              className="sw"
-              onClick={() => handleCopyHex(color.hex)}
-              style={{
-                background: color.hex,
-                color: getContrastInk(color.hex),
-              }}
-            >
-              <strong>{color.name}</strong>
-              <span>
-                {color.hex}
-                <br />
-                {color.usage}
-              </span>
-            </button>
-          ))}
-        </div>
+        <CaseStudyColorSection
+          colors={app.colors}
+          copiedHex={copiedHex}
+          onCopyHex={handleCopyHex}
+        />
 
         <h2>Type</h2>
         {app.typography.map((spec, idx) => {

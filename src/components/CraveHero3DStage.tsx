@@ -2,15 +2,15 @@
 
 import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
-import type { AppScreenSpec } from "@/data/mobileApps";
+import type { AppScreenSpec, MobileAppProject } from "@/data/mobileApps";
 
 interface CraveHero3DStageProps {
   appName: string;
+  slug: MobileAppProject["slug"];
   screens: AppScreenSpec[];
 }
 
 interface FloatingLayerStyle {
-  screenIdx: number;
   x: string;
   y: string;
   z: string;
@@ -24,7 +24,6 @@ interface FloatingLayerStyle {
 
 const FLOATING_LAYERS: FloatingLayerStyle[] = [
   {
-    screenIdx: 0,
     x: "0px",
     y: "12px",
     z: "70px",
@@ -36,7 +35,6 @@ const FLOATING_LAYERS: FloatingLayerStyle[] = [
     d: "0s",
   },
   {
-    screenIdx: 6,
     x: "136px",
     y: "-68px",
     z: "-35px",
@@ -48,7 +46,6 @@ const FLOATING_LAYERS: FloatingLayerStyle[] = [
     d: "-2.3s",
   },
   {
-    screenIdx: 2,
     x: "-134px",
     y: "86px",
     z: "-55px",
@@ -60,7 +57,6 @@ const FLOATING_LAYERS: FloatingLayerStyle[] = [
     d: "-4.6s",
   },
   {
-    screenIdx: 1,
     x: "-122px",
     y: "-148px",
     z: "-165px",
@@ -72,7 +68,6 @@ const FLOATING_LAYERS: FloatingLayerStyle[] = [
     d: "0s",
   },
   {
-    screenIdx: 3,
     x: "132px",
     y: "146px",
     z: "-185px",
@@ -84,7 +79,6 @@ const FLOATING_LAYERS: FloatingLayerStyle[] = [
     d: "0s",
   },
   {
-    screenIdx: 5,
     x: "26px",
     y: "-185px",
     z: "-260px",
@@ -97,8 +91,14 @@ const FLOATING_LAYERS: FloatingLayerStyle[] = [
   },
 ];
 
+const STAGE_SCREEN_ORDER: Record<MobileAppProject["slug"], number[]> = {
+  crave: [0, 6, 2, 1, 3, 5],
+  kyro: [0, 1, 2, 3, 4],
+};
+
 export default function CraveHero3DStage({
   appName,
+  slug,
   screens,
 }: CraveHero3DStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
@@ -136,12 +136,17 @@ export default function CraveHero3DStage({
     };
   }, []);
 
-  const visibleLayers = FLOATING_LAYERS.map((layer) => {
-    const screen = screens[layer.screenIdx] ?? screens[0];
-    return screen ? { ...layer, screen } : null;
-  }).filter((item): item is FloatingLayerStyle & { screen: AppScreenSpec } =>
-    Boolean(item?.screen?.screenshotSrc)
-  );
+  const order = STAGE_SCREEN_ORDER[slug] ?? screens.map((_, idx) => idx);
+  const visibleLayers = order
+    .slice(0, FLOATING_LAYERS.length)
+    .map((screenIdx, layerIdx) => {
+      const screen = screens[screenIdx];
+      const layer = FLOATING_LAYERS[layerIdx];
+      return screen && layer ? { ...layer, screen } : null;
+    })
+    .filter((item): item is FloatingLayerStyle & { screen: AppScreenSpec } =>
+      Boolean(item?.screen?.screenshotSrc)
+    );
 
   return (
     <div ref={stageRef} className="cs-hero-stage" aria-hidden="true">

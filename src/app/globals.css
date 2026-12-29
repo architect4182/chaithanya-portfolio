@@ -4091,6 +4091,10 @@ body {
     color: #fff;
 }
 
+.cs-main .cs-hero.cs-hero-3d.cs-hero-3d-kyro {
+    background: radial-gradient(ellipse at 76% 50%, #4b388c, #1d1638 46%, #0b0717);
+}
+
 .cs-main .cs-hero.cs-hero-3d .cs-hero-copy {
     flex: 1 1 440px;
     min-width: 0;
@@ -4120,6 +4124,10 @@ body {
     font-size: 15px;
 }
 
+.cs-main .cs-hero.cs-hero-3d.cs-hero-3d-kyro .cs-hero-copy p.m {
+    color: #c9c0ea;
+}
+
 .cs-main .cs-hero.cs-hero-3d .cs-cta-row {
     margin: 20px 0 0;
     gap: 20px;
@@ -4131,6 +4139,11 @@ body {
     border-radius: 99px;
     padding: 16px 24px;
     font-weight: 600;
+}
+
+.cs-main .cs-hero.cs-hero-3d.cs-hero-3d-kyro .btn {
+    background: #c4b5fd;
+    color: #111;
 }
 
 .cs-main .cs-hero.cs-hero-3d .cs-hero-stage {
@@ -4395,20 +4408,138 @@ body {
     overflow-wrap: anywhere;
 }
 
-.cs-main .sw {
-    border: 1px solid #333;
+.cs-main .cs-color-section {
+    width: calc(100% + 2 * clamp(16px, 2.4vw, 36px));
+    margin-left: calc(-1 * clamp(16px, 2.4vw, 36px));
+    margin-right: calc(-1 * clamp(16px, 2.4vw, 36px));
+}
+
+.cs-main .cs-color-head {
+    padding: 0 clamp(16px, 2.4vw, 36px);
+}
+
+.cs-main .cs-color-viewport {
+    width: 100%;
+    overflow: hidden;
+    padding: 12px 0 8px;
+}
+
+.cs-main .cs-color-track {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: clamp(14px, 1.6vw, 22px);
+    width: max-content;
+    padding: 0 clamp(16px, 2.4vw, 36px);
+    will-change: transform;
+}
+
+.cs-main .sw.cs-color-card {
+    flex: 0 0 clamp(250px, 23vw, 360px);
+    min-height: clamp(180px, 16vw, 230px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
     border-radius: 24px;
-    padding: 24px;
-    min-height: 190px;
+    padding: clamp(20px, 2.2vw, 28px);
     text-align: left;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    gap: 24px;
+    transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.cs-main .sw.cs-color-card:hover,
+.cs-main .sw.cs-color-card:focus-visible {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 34px -14px rgba(0, 0, 0, 0.55);
+}
+
+.cs-main .cs-color-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.cs-main .sw.cs-color-card strong {
+    font-size: clamp(21px, 1.8vw, 26px);
+    line-height: 1.15;
+    font-weight: 700;
+}
+
+.cs-main .cs-color-badge {
+    flex: none;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 99px;
+    border: 1px solid currentColor;
+    opacity: 0.72;
+}
+
+.cs-main .sw.cs-color-card.is-copied .cs-color-badge {
+    opacity: 1;
+}
+
+.cs-main .cs-color-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cs-main .cs-color-hex {
+    font-family: var(--font-source-code-pro), monospace;
+    font-size: 14px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+}
+
+.cs-main .cs-color-usage {
+    font-size: clamp(13px, 1.05vw, 15px);
+    line-height: 1.4;
+    opacity: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cs-main .cs-color-viewport {
+        overflow-x: auto;
+        scroll-snap-type: x proximity;
+    }
+
+    .cs-main .sw.cs-color-card {
+        scroll-snap-align: start;
+        transition: none;
+    }
+}
+
+.cs-main .sw {
+    border: 1px solid #333;
+    border-radius: 24px;
+    padding: clamp(18px, 2.2vw, 26px);
+    min-height: clamp(148px, 16vw, 210px);
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.cs-main .sw:hover {
+    transform: translateY(-3px);
 }
 
 .cs-main .sw strong {
-    font-size: 26px;
+    font-size: clamp(20px, 1.8vw, 26px);
+    line-height: 1.15;
     font-weight: 700;
+}
+
+.cs-main .sw span {
+    font-size: clamp(13px, 1.05vw, 15px);
+    line-height: 1.45;
 }
 
 .cs-main .type {
@@ -7451,6 +7582,10 @@ html.theme-light .cs-main .chips span,
 html.theme-light .cs-main .sw,
 html.theme-light .cs-main .type {
     border-color: #d4d4d8;
+}
+
+html.theme-light .cs-main .sw.cs-color-card {
+    border-color: rgba(0, 0, 0, 0.12);
 }
 
 html.theme-light .cs-main .tabs button {
