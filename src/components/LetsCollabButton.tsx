@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
 
 interface VenomGeo {
   cx: number;
@@ -20,8 +21,11 @@ export default function LetsCollabButton({
   href = "/#contact",
   speedTest = false,
 }: LetsCollabButtonProps) {
+  const pathname = usePathname();
   const frameRef = useRef<HTMLIFrameElement>(null);
   const hitRef = useRef<HTMLAnchorElement>(null);
+  const hiddenRef = useRef(false);
+  const onHideRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
     const frame = frameRef.current;
@@ -139,6 +143,7 @@ export default function LetsCollabButton({
     };
 
     const onPointerMove = (e: PointerEvent) => {
+      if (hiddenRef.current) return;
       lastClientX = e.clientX;
       lastClientY = e.clientY;
       lastPointerType = e.pointerType;
@@ -146,7 +151,7 @@ export default function LetsCollabButton({
       if (moveRaf !== null) return;
       moveRaf = window.requestAnimationFrame(() => {
         moveRaf = null;
-        if (!ready || !rect) return;
+        if (hiddenRef.current || !ready || !rect) return;
         const near = isNearFrame(lastClientX, lastClientY);
         if (near) {
           wasNearFrame = true;
@@ -159,13 +164,19 @@ export default function LetsCollabButton({
     };
 
     const onPointerDown = (e: PointerEvent) => {
-      if (!isNearFrame(e.clientX, e.clientY)) return;
+      if (hiddenRef.current || !isNearFrame(e.clientX, e.clientY)) return;
       sendRaw("down", e.clientX, e.clientY, e.pointerType);
     };
 
     const onPointerUp = (e: PointerEvent) => {
-      if (!wasNearFrame && !isNearFrame(e.clientX, e.clientY)) return;
+      if (hiddenRef.current || (!wasNearFrame && !isNearFrame(e.clientX, e.clientY))) return;
       sendRaw("up", e.clientX, e.clientY, e.pointerType);
+    };
+
+    onHideRef.current = () => {
+      wasNearFrame = false;
+      root.classList.remove("venom-engaged");
+      sendRaw("leave");
     };
 
     const onPointerLeave = () => {
@@ -262,10 +273,75 @@ export default function LetsCollabButton({
       window.removeEventListener("blur", onBlur);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("message", onMessage);
+      onHideRef.current = null;
       root.classList.remove("goo-ready", "venom-engaged");
       clearPlacement();
     };
   }, [label, speedTest]);
+
+  // Hide Let's Collab button once Contact or Footer enters view
+  useEffect(() => {
+    const root = document.documentElement;
+    const hit = hitRef.current;
+    const visibleTargets = new Set<Element>();
+    let observer: IntersectionObserver | null = null;
+
+    const applyHidden = (nextHidden: boolean) => {
+      hiddenRef.current = nextHidden;
+      root.classList.toggle("collab-hidden", nextHidden);
+      if (hit) {
+        hit.tabIndex = nextHidden ? -1 : 0;
+        if (nextHidden) {
+          hit.setAttribute("aria-hidden", "true");
+        } else {
+          hit.removeAttribute("aria-hidden");
+        }
+      }
+      if (nextHidden) {
+        onHideRef.current?.();
+      }
+    };
+
+    const rafId = window.requestAnimationFrame(() => {
+      applyHidden(false);
+      const targets = [
+        document.getElementById("contact"),
+        document.querySelector(".site-footer"),
+      ].filter((el): el is HTMLElement => Boolean(el));
+
+      if (targets.length === 0) return;
+
+      observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              visibleTargets.add(entry.target);
+            } else {
+              visibleTargets.delete(entry.target);
+            }
+          });
+          applyHidden(visibleTargets.size > 0);
+        },
+        {
+          threshold: 0,
+          rootMargin: "0px 0px -4% 0px",
+        }
+      );
+
+      targets.forEach((el) => observer?.observe(el));
+    });
+
+    return () => {
+      window.cancelAnimationFrame(rafId);
+      if (observer) observer.disconnect();
+      hiddenRef.current = false;
+      root.classList.remove("collab-hidden");
+      if (hit) {
+        hit.tabIndex = 0;
+        hit.removeAttribute("aria-hidden");
+      }
+    };
+  }, [pathname]);
 
   const handleClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
     if (href.startsWith("/#")) {
