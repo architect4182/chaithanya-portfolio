@@ -18,10 +18,11 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
   useEffect(() => {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const perfLite = document.documentElement.classList.contains("perf-lite");
     let lenis: Lenis | null = null;
     let tick: ((time: number) => void) | null = null;
 
-    if (!reduced) {
+    if (!reduced && !perfLite) {
       lenis = new Lenis({
         duration: 1.12,
         easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -103,6 +104,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
   }, [pathname]);
 
   useLayoutEffect(() => {
+    const perfLite = document.documentElement.classList.contains("perf-lite");
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
@@ -186,7 +188,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
           });
         }
 
-        if (stickyWeb && idx < all.length - 1) {
+        if (stickyWeb && !perfLite && idx < all.length - 1) {
           gsap.to(card, {
             scale: 0.96,
             opacity: 0.88,
@@ -236,7 +238,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
           });
         }
         const img = article.querySelector<HTMLElement>(".stage img");
-        if (img && window.innerWidth > 700) {
+        if (img && !perfLite && window.innerWidth > 700) {
           gsap.fromTo(
             img,
             { yPercent: -5 },

@@ -90,7 +90,7 @@ export default function RootLayout({
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("portfolio-theme")==="dark"){document.documentElement.classList.remove("theme-light")}}catch(e){}`,
+            __html: `try{if(localStorage.getItem("portfolio-theme")==="dark"){document.documentElement.classList.remove("theme-light")}var h=location.hostname;if(h==="localhost"||h==="127.0.0.1"||h==="::1"){document.documentElement.classList.add("perf-lite")}}catch(e){}`,
           }}
         />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />

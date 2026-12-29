@@ -7,6 +7,7 @@ export default function GlassEnvironment() {
 
   useEffect(() => {
     if (typeof window === "undefined") return;
+    if (document.documentElement.classList.contains("perf-lite")) return;
     if (!window.matchMedia("(hover: hover)").matches) return;
 
     let frameId: number | null = null;

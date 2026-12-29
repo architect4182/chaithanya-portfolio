@@ -132,6 +132,12 @@ export default function CravePromoReel() {
 
     gsap.set(bars, { scaleX: (i) => (i < next ? 1 : 0) });
 
+    const art = artboardRef.current;
+    if (art && document.documentElement.classList.contains("perf-lite")) {
+      const rgb = PALETTE[next];
+      art.style.background = `radial-gradient(circle at 50% 45%, rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, 1), rgb(${Math.max(0, rgb[0] - 18)}, ${Math.max(0, rgb[1] - 18)}, ${Math.max(0, rgb[2] - 18)}))`;
+    }
+
     const q = gsap.utils.selector(activeScene);
     const animTargets = q(
       ".l, .crave-r-logo, .crave-r-sub, .crave-r-fast, .crave-r-tape, .crave-r-tape div, .crave-r-ask, .crave-r-kit, .crave-r-dish, .crave-r-dish img, .crave-r-dish figcaption, .crave-r-big, .crave-r-s2 p, .crave-r-s2 h4, .crave-r-coupon, .crave-r-cta, .crave-r-s3 h4, .crave-r-tk, .crave-r-end"
@@ -322,11 +328,17 @@ export default function CravePromoReel() {
     return () => ro.disconnect();
   }, []);
 
-  // WebGL sunburst shader synced to active palette
+  // WebGL sunburst shader synced to active palette (uses lightweight CSS backdrop on localhost)
   useEffect(() => {
     const canvas = glCanvasRef.current;
     const art = artboardRef.current;
     if (!canvas || !art) return;
+
+    if (document.documentElement.classList.contains("perf-lite")) {
+      const rgb = PALETTE[curRef.current];
+      art.style.background = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
+      return;
+    }
 
     const gl = canvas.getContext("webgl");
     let prog: WebGLProgram | null = null;

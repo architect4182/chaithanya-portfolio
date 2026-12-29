@@ -83,8 +83,12 @@ export default function CredentialsSection() {
     const still = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
+    const perfLite = document.documentElement.classList.contains("perf-lite");
 
-    const glowHandlers = cards.map((card) => {
+    const glowHandlers =
+      perfLite || still
+        ? []
+        : cards.map((card) => {
       let glowRaf: number | null = null;
       let gx = 0;
       let gy = 0;
