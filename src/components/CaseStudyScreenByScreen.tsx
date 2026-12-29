@@ -6,6 +6,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import MobileDeviceFrame from "./MobileDeviceFrame";
+import IPhone18ProMaxFrame from "./IPhone18ProMaxFrame";
 import type { MobileAppProject } from "@/data/mobileApps";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -250,10 +251,11 @@ export default function CaseStudyScreenByScreen({
               }}
             >
               {activeScreenshotSrc ? (
-                <img
-                  className="ph"
+                <IPhone18ProMaxFrame
                   src={activeScreenshotSrc}
                   alt={`${activeScreen.name} screen`}
+                  className="iphone-18-pm-scr"
+                  imgClassName="ph"
                 />
               ) : (
                 <div className="cs-frame-wrap">

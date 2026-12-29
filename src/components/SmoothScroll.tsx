@@ -237,7 +237,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
             },
           });
         }
-        const img = article.querySelector<HTMLElement>(".stage img");
+        const img = article.querySelector<HTMLElement>(".stage .iphone-18-pm, .stage img");
         if (img && !perfLite && window.innerWidth > 700) {
           gsap.fromTo(
             img,

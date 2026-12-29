@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import IPhone18ProMaxFrame from "./IPhone18ProMaxFrame";
 import type { AppScreenSpec, MobileAppProject } from "@/data/mobileApps";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -278,10 +279,11 @@ export default function CaseStudyAllScreens({
                 className={`cs-all-figure${isActive ? " is-on" : ""}`}
                 onClick={() => jumpToScreen(index)}
               >
-                <img
-                  src={screen.screenshotSrc}
+                <IPhone18ProMaxFrame
+                  src={screen.screenshotSrc!}
                   alt={`${appName} — ${screen.name}`}
-                  className="cs-all-img"
+                  className="iphone-18-pm-all"
+                  imgClassName="cs-all-img"
                   loading="eager"
                   onLoad={handleImageLoad}
                 />

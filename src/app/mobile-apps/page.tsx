@@ -4,6 +4,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Navbar from "@/components/Navbar";
 import FloatingDock from "@/components/FloatingDock";
+import IPhone18ProMaxFrame from "@/components/IPhone18ProMaxFrame";
 import { mobileApps } from "@/data/mobileApps";
 
 interface AppPageMeta {
@@ -52,9 +53,10 @@ export default function MobileAppsPage() {
             <article key={app.slug} className={app.slug}>
               <div className="stage">
                 {app.homeScreenshotSrc && (
-                  <img
+                  <IPhone18ProMaxFrame
                     src={app.homeScreenshotSrc}
                     alt={`${app.name} home screen`}
+                    className="iphone-18-pm-apps"
                   />
                 )}
               </div>

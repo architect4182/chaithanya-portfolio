@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import IPhone18ProMaxFrame from "./IPhone18ProMaxFrame";
 import { mobileApps } from "@/data/mobileApps";
 
 interface WorkMetric {
@@ -85,9 +86,10 @@ export default function MobileAppsSection() {
                 </p>
               </div>
               {app.homeScreenshotSrc && (
-                <img
+                <IPhone18ProMaxFrame
                   src={app.homeScreenshotSrc}
                   alt={`${app.name} home screen`}
+                  className="iphone-18-pm-work"
                 />
               )}
             </article>

@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties } from "react";
+import IPhone18ProMaxFrame from "./IPhone18ProMaxFrame";
 import type { AppScreenSpec, MobileAppProject } from "@/data/mobileApps";
 
 interface CraveHero3DStageProps {
@@ -130,9 +131,10 @@ export default function CraveHero3DStage({
 
           return (
             <div key={layer.screen.id} className="cs-hero-f" style={style}>
-              <img
-                src={layer.screen.screenshotSrc}
+              <IPhone18ProMaxFrame
+                src={layer.screen.screenshotSrc!}
                 alt={`${appName} — ${layer.screen.name}`}
+                className="iphone-18-pm-hero"
                 loading="eager"
               />
             </div>
