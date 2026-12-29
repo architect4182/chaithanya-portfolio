@@ -260,7 +260,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       revealBatch(".cs-main .g2", ".card", 0.12, 30);
       revealEach(".cs-main .chips", { y: 20, opacity: 0 }, "top 90%");
       revealBatch(".cs-main .ex", "article", 0.09, 28);
-      revealEach(".cs-main .scr", { y: 28, opacity: 0 }, "top 88%");
+      revealEach(".cs-main .scr:not(.cs-scr-managed)", { y: 28, opacity: 0 }, "top 88%");
       revealBatch(".cs-main .g3:not(.swatches-skip)", ".sw", 0.07, 24);
       revealEach(".cs-main .type", { y: 22, opacity: 0 }, "top 90%");
       revealBatch(".cs-main ol.g", "li", 0.09, 26);

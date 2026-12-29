@@ -2,14 +2,13 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Navbar from "./Navbar";
 import FloatingDock from "./FloatingDock";
 import Footer from "./Footer";
 import MobileDeviceFrame from "./MobileDeviceFrame";
 import CravePromoReel from "./CravePromoReel";
 import CaseStudyAllScreens from "./CaseStudyAllScreens";
-import CaseStudyColorSection from "./CaseStudyColorSection";
+import CaseStudyScreenByScreen from "./CaseStudyScreenByScreen";
 import CraveHero3DStage from "./CraveHero3DStage";
 import MobileFlowDiagram from "./MobileFlowDiagram";
 import type { MobileAppProject } from "@/data/mobileApps";
@@ -80,6 +79,16 @@ function CompetitorBadgeIcon({
   );
 }
 
+function getContrastInk(hex: string): "#111111" | "#ffffff" {
+  const clean = hex.replace("#", "");
+  if (clean.length !== 6) return "#ffffff";
+  const r = parseInt(clean.slice(0, 2), 16);
+  const g = parseInt(clean.slice(2, 4), 16);
+  const b = parseInt(clean.slice(4, 6), 16);
+  const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+  return lum > 155 ? "#111111" : "#ffffff";
+}
+
 function getTypeStyleAndSpecimen(
   slug: MobileAppProject["slug"],
   family: string,
@@ -132,26 +141,9 @@ export default function MobileAppDetailView({
   app,
   nextApp,
 }: MobileAppDetailViewProps) {
-  const [activeScreenId, setActiveScreenId] = useState(app.screens[0].id);
-  const [screenDirection, setScreenDirection] = useState<1 | -1>(1);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
-  const prefersReducedMotion = useReducedMotion();
-
-  const activeScreen =
-    app.screens.find((s) => s.id === activeScreenId) ?? app.screens[0];
-  const isHomeTab = activeScreen.id === app.screens[0].id;
-  const activeScreenshotSrc =
-    activeScreen.screenshotSrc ?? (isHomeTab ? app.homeScreenshotSrc : undefined);
 
   const capturedScreens = app.screens.filter((s) => Boolean(s.screenshotSrc));
-
-  const handleSelectScreen = (nextId: string) => {
-    if (nextId === activeScreenId) return;
-    const prevIdx = app.screens.findIndex((s) => s.id === activeScreenId);
-    const nextIdx = app.screens.findIndex((s) => s.id === nextId);
-    setScreenDirection(nextIdx >= prevIdx ? 1 : -1);
-    setActiveScreenId(nextId);
-  };
 
   const platformsLine =
     app.platforms.length > 1
@@ -263,98 +255,7 @@ export default function MobileAppDetailView({
           </div>
         </div>
 
-        <h2 id="screen-by-screen">Screen by screen</h2>
-
-        <div className="tabs" role="tablist" aria-label={`${app.name} screens`}>
-          {app.screens.map((screen) => {
-            const isActive = screen.id === activeScreen.id;
-            return (
-              <button
-                key={screen.id}
-                type="button"
-                role="tab"
-                aria-pressed={isActive}
-                aria-selected={isActive}
-                onClick={() => handleSelectScreen(screen.id)}
-              >
-                {screen.number} · {screen.name}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="card scr">
-          <AnimatePresence mode="wait" custom={screenDirection}>
-            <motion.div
-              key={`${activeScreen.id}-copy`}
-              className="cs-scr-copy"
-              initial={
-                prefersReducedMotion
-                  ? false
-                  : { opacity: 0, x: screenDirection * 22 }
-              }
-              animate={{ opacity: 1, x: 0 }}
-              exit={
-                prefersReducedMotion
-                  ? undefined
-                  : { opacity: 0, x: -screenDirection * 18 }
-              }
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.28,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              <p className="mono">{activeScreen.routeFile}</p>
-              <h3>{activeScreen.headline}</h3>
-              <p>{activeScreen.description}</p>
-              <ul>
-                {activeScreen.interactions.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              <p className="mono">{activeScreen.components.join(", ")}</p>
-            </motion.div>
-          </AnimatePresence>
-
-          <AnimatePresence mode="wait" custom={screenDirection}>
-            <motion.div
-              key={`${activeScreen.id}-media`}
-              className="cs-scr-media"
-              initial={
-                prefersReducedMotion
-                  ? false
-                  : { opacity: 0, x: screenDirection * 36, scale: 0.96 }
-              }
-              animate={{ opacity: 1, x: 0, scale: 1 }}
-              exit={
-                prefersReducedMotion
-                  ? undefined
-                  : { opacity: 0, x: -screenDirection * 28, scale: 0.97 }
-              }
-              transition={{
-                duration: prefersReducedMotion ? 0 : 0.32,
-                ease: [0.22, 1, 0.36, 1],
-              }}
-            >
-              {activeScreenshotSrc ? (
-                <img
-                  className="ph"
-                  src={activeScreenshotSrc}
-                  alt={`${activeScreen.name} screen`}
-                />
-              ) : (
-                <div className="cs-frame-wrap">
-                  <MobileDeviceFrame
-                    app={app}
-                    screenNumber={activeScreen.number}
-                    caption={activeScreen.placeholderCaption}
-                    compact
-                  />
-                </div>
-              )}
-            </motion.div>
-          </AnimatePresence>
-        </div>
+        <CaseStudyScreenByScreen app={app} />
 
         <h2>
           {app.slug === "kyro"
@@ -468,11 +369,31 @@ export default function MobileAppDetailView({
           ))}
         </p>
 
-        <CaseStudyColorSection
-          colors={app.colors}
-          copiedHex={copiedHex}
-          onCopyHex={handleCopyHex}
-        />
+        <h2>Colour</h2>
+        <p className="m" aria-live="polite">
+          {copiedHex ? `Copied ${copiedHex}` : "Click a colour to copy its hex."}
+        </p>
+        <div className="g g3 cs-colors-grid">
+          {app.colors.map((color) => (
+            <button
+              key={color.hex}
+              type="button"
+              className="sw"
+              onClick={() => handleCopyHex(color.hex)}
+              style={{
+                background: color.hex,
+                color: getContrastInk(color.hex),
+              }}
+            >
+              <strong>{color.name}</strong>
+              <span>
+                {color.hex}
+                <br />
+                {color.usage}
+              </span>
+            </button>
+          ))}
+        </div>
 
         <h2>Type</h2>
         {app.typography.map((spec, idx) => {
