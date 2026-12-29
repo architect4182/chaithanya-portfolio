@@ -445,7 +445,7 @@ export default function MobileFlowDiagram({
       const dx = x2 - x1;
       const dir = dx >= 0 ? 1 : -1;
       let d = "";
-      let midX = (x1 + x2) / 2;
+      const midX = (x1 + x2) / 2;
       let midY = (y1 + y2) / 2;
 
       if (edge.arc === "over") {

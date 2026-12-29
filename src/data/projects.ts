@@ -107,16 +107,6 @@ export const allProjects: Project[] = [
     techStack: "Next.js • TypeScript • 3D Experience • Tailwind CSS",
     featured: false
   },
-  /* {
-    title: "MythAtlas",
-    category: "Archival 3D Creature Field Guide",
-    filterCategories: ["Motion Design", "UI/UX"],
-    image: "https://res.cloudinary.com/difofj393/image/upload/v1794976239/MythAtlas-hero_dbgbjy.png",
-    link: "https://myth-atlas-chi.vercel.app/",
-    github: "https://github.com/architect4182/MythAtlas",
-    techStack: "Three.js • HTML5 • WebGL Kinematics",
-    featured: false
-  }, */
   {
     title: "MyWealth",
     category: "Real-Time Wealth & Investment Portfolio Dashboard",
@@ -127,16 +117,6 @@ export const allProjects: Project[] = [
     techStack: "Next.js • TypeScript • Supabase • Analytics",
     featured: false
   },
-  /* {
-    title: "Planets",
-    category: "Interactive Celestial & Solar System Explorer",
-    filterCategories: ["Motion Design", "UI/UX"],
-    image: "https://res.cloudinary.com/difofj393/image/upload/v1794976238/Planets-hero_zt3vtc.png",
-    link: "https://planets-two-dun.vercel.app/",
-    github: "https://github.com/architect4182/Planets",
-    techStack: "JavaScript • HTML5 • Data Visualizations",
-    featured: false
-  }, */
   {
     title: "POP:ZERO",
     category: "Interactive 3D Soda Experience",
