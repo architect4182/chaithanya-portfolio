@@ -8,6 +8,7 @@ import FloatingDock from "./FloatingDock";
 import Footer from "./Footer";
 import MobileDeviceFrame from "./MobileDeviceFrame";
 import CravePromoReel from "./CravePromoReel";
+import KyroPromoReel from "./KyroPromoReel";
 import CaseStudyAllScreens from "./CaseStudyAllScreens";
 import type { MobileAppProject } from "@/data/mobileApps";
 
@@ -352,7 +353,7 @@ export default function MobileAppDetailView({
           </AnimatePresence>
         </div>
 
-        {app.slug === "crave" ? <CravePromoReel /> : null}
+        {app.slug === "crave" ? <CravePromoReel /> : <KyroPromoReel />}
 
         <h2>Colour</h2>
         <p className="m" aria-live="polite">
