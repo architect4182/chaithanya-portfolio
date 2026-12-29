@@ -25,20 +25,21 @@ function computeTargets(
 ): CardTarget[] {
   const safeW = Math.max(stageW, 320);
   const safeH = Math.max(stageH, 520);
-  const centerBiasY = Math.round(safeH * 0.055);
-  const isDense = count > 5;
 
-  // Desktop & wide laptops fit up to 9 screens in one sweeping staggered row
-  if (!isDense || safeW >= 1180) {
-    const horizontalPad = isDense ? 88 : 120;
-    const gap = isDense ? Math.min(20, Math.max(12, safeW * 0.012)) : 24;
-    const maxCardW = isDense ? 136 : 228;
-    const minCardW = isDense ? 96 : 124;
+  // Up to 5 screens fit cleanly on a single staggered showcase row
+  if (count <= 5) {
+    const horizontalPad = 120;
+    const gap = Math.min(28, Math.max(16, safeW * 0.02));
+    const maxCardW = 220;
+    const minCardW = 124;
     const rawW = (safeW - horizontalPad - gap * (count - 1)) / count;
-    const cardW = Math.max(minCardW, Math.min(maxCardW, rawW));
+    const availH = Math.max(300, safeH - 160);
+    const maxWFromHeight = (availH - 56) / 2.17;
+    const cardW = Math.max(minCardW, Math.min(maxCardW, rawW, maxWFromHeight));
     const stepX = cardW + gap;
     const mid = (count - 1) / 2;
-    const staggerY = isDense ? 20 : 26;
+    const staggerY = 24;
+    const centerBiasY = Math.round(safeH * 0.055);
 
     return Array.from({ length: count }, (_, i) => ({
       x: (i - mid) * stepX,
@@ -47,26 +48,34 @@ function computeTargets(
     }));
   }
 
-  // Tablets / mid viewports with >5 screens settle into a crisp 5 + remainder staggered grid
-  const topCount = Math.ceil(count / 2);
-  const bottomCount = count - topCount;
-  const gapX = Math.min(22, Math.max(12, safeW * 0.018));
-  const rawW = (safeW - 96 - gapX * (topCount - 1)) / topCount;
-  const cardW = Math.max(88, Math.min(132, rawW));
+  // More than 5 screens: display max 5 screens per row cleanly centered
+  const perRow = Math.min(5, Math.ceil(count / 2));
+  const rowCount = Math.ceil(count / perRow);
+  const gapX = Math.min(28, Math.max(14, safeW * 0.02));
+  const maxWFromWidth = (safeW - 112 - gapX * (perRow - 1)) / perRow;
+  const availH = Math.max(380, safeH - 155);
+  const maxHPerRow = (availH - 36) / rowCount;
+  const maxWFromHeight = (maxHPerRow - 34) / 2.17;
+  const cardW = Math.max(84, Math.min(168, maxWFromWidth, maxWFromHeight));
+  const cardH = cardW * 2.17 + 34;
   const stepX = cardW + gapX;
-  const rowOffsetY = Math.min(136, Math.max(106, safeH * 0.175));
+  const rowOffsetY = cardH / 2 + 16;
+  const centerBiasY = 50;
 
   return Array.from({ length: count }, (_, i) => {
-    const isTop = i < topCount;
-    const rowLen = isTop ? topCount : bottomCount;
-    const indexInRow = isTop ? i : i - topCount;
-    const mid = (rowLen - 1) / 2;
+    const rowIdx = Math.floor(i / perRow);
+    const indexInRow = i % perRow;
+    const isLastRow = rowIdx === rowCount - 1;
+    const itemsInRow = isLastRow ? count - rowIdx * perRow : perRow;
+    const mid = (itemsInRow - 1) / 2;
+    const isTop = rowIdx === 0;
+
     return {
       x: (indexInRow - mid) * stepX,
       y:
         centerBiasY +
         (isTop ? -rowOffsetY : rowOffsetY) +
-        (indexInRow % 2 === 1 ? 12 : -6),
+        (indexInRow % 2 === 1 ? 8 : -6),
       width: cardW,
     };
   });

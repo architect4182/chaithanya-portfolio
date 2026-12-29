@@ -4835,18 +4835,18 @@ body {
     justify-content: center;
     align-items: flex-start;
     gap: 24px;
-    max-width: 1360px;
+    max-width: 1120px;
     margin: 0 auto;
 }
 
 .cs-main .cs-all-figure {
     margin: 0;
-    width: clamp(138px, 21vw, 224px);
+    width: clamp(138px, 17vw, 196px);
     flex: 0 0 auto;
 }
 
 .cs-main .cs-all-screens.is-dense .cs-all-figure {
-    width: clamp(128px, 18vw, 190px);
+    width: clamp(138px, 16vw, 188px);
 }
 
 .cs-main .cs-all-figure:nth-child(even) {
