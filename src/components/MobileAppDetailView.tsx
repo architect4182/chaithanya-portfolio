@@ -9,6 +9,7 @@ import Footer from "./Footer";
 import MobileDeviceFrame from "./MobileDeviceFrame";
 import CravePromoReel from "./CravePromoReel";
 import CaseStudyAllScreens from "./CaseStudyAllScreens";
+import CraveHero3DStage from "./CraveHero3DStage";
 import MobileFlowDiagram from "./MobileFlowDiagram";
 import type { MobileAppProject } from "@/data/mobileApps";
 
@@ -202,8 +203,8 @@ export default function MobileAppDetailView({
           <span>Case study</span>
         </nav>
 
-        <header className="cs-hero v">
-          <div>
+        <header className={`cs-hero v${app.slug === "crave" ? " cs-hero-3d" : ""}`}>
+          <div className="cs-hero-copy">
             <h1>{app.name}</h1>
             <h3>{app.tagline}</h3>
             <p>{app.summary}</p>
@@ -222,7 +223,9 @@ export default function MobileAppDetailView({
               </a>
             </p>
           </div>
-          {app.homeScreenshotSrc ? (
+          {app.slug === "crave" && capturedScreens.length > 0 ? (
+            <CraveHero3DStage appName={app.name} screens={capturedScreens} />
+          ) : app.homeScreenshotSrc ? (
             <img
               className="ph"
               src={app.homeScreenshotSrc}

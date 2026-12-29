@@ -32,6 +32,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       });
 
       lenisRef.current = lenis;
+      (window as Window & { __portfolioLenis?: Lenis }).__portfolioLenis = lenis;
       lenis.on("scroll", ScrollTrigger.update);
 
       tick = (time: number) => {
@@ -66,6 +67,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
       if (lenis) {
         lenis.destroy();
       }
+      delete (window as Window & { __portfolioLenis?: Lenis }).__portfolioLenis;
       lenisRef.current = null;
     };
   }, []);

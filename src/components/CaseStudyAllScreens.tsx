@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import type { AppScreenSpec, MobileAppProject } from "@/data/mobileApps";
@@ -41,7 +42,8 @@ export default function CaseStudyAllScreens({
   const trackRef = useRef<HTMLDivElement>(null);
   const figureRefs = useRef<(HTMLElement | null)[]>([]);
   const scrollTriggerRef = useRef<ScrollTrigger | null>(null);
-  const boundsRef = useRef<{ startX: number; endX: number }>({
+  const boundsRef = useRef<{ pinW: number; startX: number; endX: number }>({
+    pinW: 0,
     startX: 0,
     endX: 0,
   });
@@ -68,17 +70,19 @@ export default function CaseStudyAllScreens({
     const section = sectionRef.current;
     const pinEl = pinRef.current;
     const track = trackRef.current;
-    const figures = figureRefs.current.slice(0, screens.length).filter(Boolean) as HTMLElement[];
+    const figures = figureRefs.current
+      .slice(0, screens.length)
+      .filter(Boolean) as HTMLElement[];
 
     if (!section || !pinEl || !track || figures.length === 0) return;
 
     const computeBounds = () => {
-      const pinW = pinEl.clientWidth;
+      const pinW = pinEl.clientWidth || document.documentElement.clientWidth;
       const first = figures[0];
       const last = figures[figures.length - 1];
       const startX = pinW / 2 - (first.offsetLeft + first.offsetWidth / 2);
       const endX = pinW / 2 - (last.offsetLeft + last.offsetWidth / 2);
-      boundsRef.current = { startX, endX };
+      boundsRef.current = { pinW, startX, endX };
       return { pinW, startX, endX };
     };
 
@@ -126,12 +130,11 @@ export default function CaseStudyAllScreens({
         applyProgress(0);
 
         const st = ScrollTrigger.create({
-          trigger: pinEl,
+          trigger: section,
           start: "top top",
-          end: () => `+=${Math.max(window.innerHeight * 1.8, (screens.length - 1) * window.innerHeight * 0.36)}`,
-          pin: true,
+          end: "bottom bottom",
+          pin: false,
           scrub: true,
-          anticipatePin: 1,
           refreshPriority: -1,
           invalidateOnRefresh: true,
           onRefreshInit: () => {
@@ -148,13 +151,21 @@ export default function CaseStudyAllScreens({
 
         scrollTriggerRef.current = st;
 
-        let refreshFrame = 0;
-        const onResize = () => {
-          cancelAnimationFrame(refreshFrame);
-          refreshFrame = requestAnimationFrame(() => {
+        let trackFrame = 0;
+        const syncTrack = () => {
+          cancelAnimationFrame(trackFrame);
+          trackFrame = requestAnimationFrame(() => {
             computeBounds();
-            ScrollTrigger.refresh();
+            applyProgress(scrollTriggerRef.current?.progress ?? 0);
           });
+        };
+
+        const ro = new ResizeObserver(syncTrack);
+        ro.observe(track);
+
+        const onResize = () => {
+          syncTrack();
+          ScrollTrigger.refresh();
         };
 
         window.addEventListener("resize", onResize, { passive: true });
@@ -162,7 +173,8 @@ export default function CaseStudyAllScreens({
         ScrollTrigger.refresh();
 
         return () => {
-          cancelAnimationFrame(refreshFrame);
+          cancelAnimationFrame(trackFrame);
+          ro.disconnect();
           window.removeEventListener("resize", onResize);
           scrollTriggerRef.current = null;
         };
@@ -174,21 +186,25 @@ export default function CaseStudyAllScreens({
     };
   }, [screens.length]);
 
-  const scheduleRefresh = () => {
+  const handleImageLoad = () => {
     const pinEl = pinRef.current;
-    const figures = figureRefs.current.slice(0, screens.length).filter(Boolean) as HTMLElement[];
-    if (pinEl && figures.length > 0) {
-      const pinW = pinEl.clientWidth;
-      const first = figures[0];
-      const last = figures[figures.length - 1];
-      boundsRef.current = {
-        startX: pinW / 2 - (first.offsetLeft + first.offsetWidth / 2),
-        endX: pinW / 2 - (last.offsetLeft + last.offsetWidth / 2),
-      };
-    }
-    requestAnimationFrame(() => {
-      ScrollTrigger.refresh();
-    });
+    const track = trackRef.current;
+    const figures = figureRefs.current
+      .slice(0, screens.length)
+      .filter(Boolean) as HTMLElement[];
+
+    if (!pinEl || !track || figures.length === 0) return;
+
+    const pinW = pinEl.clientWidth || document.documentElement.clientWidth;
+    const first = figures[0];
+    const last = figures[figures.length - 1];
+    const startX = pinW / 2 - (first.offsetLeft + first.offsetWidth / 2);
+    const endX = pinW / 2 - (last.offsetLeft + last.offsetWidth / 2);
+    boundsRef.current = { pinW, startX, endX };
+
+    const progress = scrollTriggerRef.current?.progress ?? 0;
+    const x = startX + (endX - startX) * progress;
+    gsap.set(track, { x });
   };
 
   const jumpToScreen = (targetIndex: number) => {
@@ -198,13 +214,23 @@ export default function CaseStudyAllScreens({
     const targetFig = figureRefs.current[clampedIndex];
 
     if (st && pinEl && targetFig) {
-      const pinW = pinEl.clientWidth;
+      const pinW = pinEl.clientWidth || document.documentElement.clientWidth;
       const { startX, endX } = boundsRef.current;
       const targetX = pinW / 2 - (targetFig.offsetLeft + targetFig.offsetWidth / 2);
       const span = endX - startX;
-      const targetProgress = Math.abs(span) > 1 ? Math.min(1, Math.max(0, (targetX - startX) / span)) : 0;
+      const targetProgress =
+        Math.abs(span) > 1 ? Math.min(1, Math.max(0, (targetX - startX) / span)) : 0;
       const targetScrollY = st.start + targetProgress * (st.end - st.start);
-      window.scrollTo({ top: targetScrollY, behavior: "smooth" });
+      const lenis = (
+        window as Window & {
+          __portfolioLenis?: { scrollTo: (target: number, opts?: { duration?: number }) => void };
+        }
+      ).__portfolioLenis;
+      if (lenis) {
+        lenis.scrollTo(targetScrollY, { duration: 0.9 });
+      } else {
+        window.scrollTo({ top: targetScrollY, behavior: "smooth" });
+      }
       return;
     }
 
@@ -212,14 +238,17 @@ export default function CaseStudyAllScreens({
     targetFig?.scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" });
   };
 
+  const scrollSpanSv = Math.max(180, (screens.length - 1) * 40);
+
   return (
     <section
       ref={sectionRef}
       className={`cs-all-screens is-${slug}${isAnimated ? " is-anim" : ""}`}
+      style={{ "--cs-all-scroll": `${scrollSpanSv}svh` } as CSSProperties}
       aria-labelledby="all-screens-heading"
     >
       <div ref={pinRef} className="cs-all-pin">
-        <header className="cs-all-header">
+        <div className="cs-all-header">
           <h2 id="all-screens-heading">All screens</h2>
           {stages.length > 1 && (
             <nav className="cs-all-nav" aria-label="Journey stages">
@@ -235,7 +264,7 @@ export default function CaseStudyAllScreens({
               ))}
             </nav>
           )}
-        </header>
+        </div>
 
         <div ref={trackRef} className="cs-all-track">
           {screens.map((screen, index) => {
@@ -254,7 +283,7 @@ export default function CaseStudyAllScreens({
                   alt={`${appName} — ${screen.name}`}
                   className="cs-all-img"
                   loading="eager"
-                  onLoad={scheduleRefresh}
+                  onLoad={handleImageLoad}
                 />
                 <figcaption className="cs-all-caption">{screen.name}</figcaption>
               </figure>
