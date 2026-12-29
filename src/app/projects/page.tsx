@@ -26,6 +26,15 @@ const SCENE_COLORS = [
   "#70300f",
 ];
 
+const SCENE_COLORS_LIGHT = [
+  "#e4e4e7",
+  "#d7efd0",
+  "#d6e7fc",
+  "#e5ddfc",
+  "#f4e6c3",
+  "#f8dcd0",
+];
+
 export default function ProjectsPage() {
   const [filter, setFilter] = useState<string>("All");
   const pageRef = useRef<HTMLElement>(null);
@@ -46,6 +55,7 @@ export default function ProjectsPage() {
     const updateScenes = () => {
       rafId = 0;
       let bg = "#000";
+      let bgLight = "#ffffff";
       const vh = window.innerHeight;
 
       sceneRefs.current.forEach((sceneEl) => {
@@ -53,6 +63,7 @@ export default function ProjectsPage() {
         const r = sceneEl.getBoundingClientRect();
         if (r.top < vh / 2 && r.bottom > vh / 2) {
           bg = sceneEl.dataset.c || "#000";
+          bgLight = sceneEl.dataset.cl || "#ffffff";
         }
         if (!calm) {
           const giant = sceneEl.firstElementChild as HTMLElement | null;
@@ -63,6 +74,7 @@ export default function ProjectsPage() {
       });
 
       page.style.setProperty("--bg", bg);
+      page.style.setProperty("--bg-light", bgLight);
     };
 
     const onScrollOrResize = () => {
@@ -110,8 +122,10 @@ export default function ProjectsPage() {
         <div id="list">
           {filteredProjects.map((project, idx) => {
             const globalIndex = allProjects.indexOf(project);
-            const sceneColor =
-              SCENE_COLORS[(globalIndex >= 0 ? globalIndex : idx) % SCENE_COLORS.length];
+            const colorIdx =
+              (globalIndex >= 0 ? globalIndex : idx) % SCENE_COLORS.length;
+            const sceneColor = SCENE_COLORS[colorIdx];
+            const lightSceneColor = SCENE_COLORS_LIGHT[colorIdx];
 
             return (
               <article
@@ -121,6 +135,7 @@ export default function ProjectsPage() {
                 }}
                 className="scene"
                 data-c={sceneColor}
+                data-cl={lightSceneColor}
               >
                 <span className="giant" aria-hidden="true">
                   {project.title} {project.title}

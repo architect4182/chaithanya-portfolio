@@ -5679,7 +5679,7 @@ html.theme-light .liquid-dock i.sep {
 
 /* /projects Page (.all) */
 html.theme-light .all {
-    background: #ffffff;
+    background: var(--bg-light, #ffffff);
     color: #000000;
 }
 
