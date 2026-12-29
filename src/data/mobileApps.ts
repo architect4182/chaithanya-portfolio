@@ -38,6 +38,16 @@ export interface AppReview {
   focus: string;
 }
 
+export interface CompetitorSwotSpec {
+  name: string;
+  iconKind: "bank" | "tracker" | "marketplace" | "storefront";
+  strengths: string[];
+  opportunities: string[];
+  weaknesses: string[];
+  threats: string[];
+  summary: string;
+}
+
 export interface MobileAppProject {
   slug: "kyro" | "crave";
   index: string;
@@ -46,8 +56,12 @@ export interface MobileAppProject {
   category: string;
   filterCategories: string[];
   summary: string;
+  backgroundParagraphs: string[];
+  problemContext: string;
+  hmwQuestion: string;
   problemStatement: string;
   uxSolution: string;
+  competitors: CompetitorSwotSpec[];
   repoUrl: string;
   liveUrl: string;
   accentHex: string;
@@ -81,10 +95,65 @@ export const mobileApps: MobileAppProject[] = [
     filterCategories: ["FinTech", "iOS & Android", "Expo"],
     summary:
       "A high-contrast FinTech wallet and virtual card platform engineered with Expo, NativeWind, and Zustand—combining instant virtual card issuance, granular security controls, and segmented spending telemetry.",
+    backgroundParagraphs: [
+      "Most everyday spenders now hold multiple physical cards, virtual single-use cards, and UPI handles across separate banking portals—yet checking a CVV, freezing a misplaced card, or auditing category limits still means tapping through five layers of nested menus.",
+      "KYRO began as a UX architecture exploration into how high-frequency card management could feel as immediate as unlocking a phone. Instead of burying security switches behind account sub-pages, every card action and spending telemetry bar lives directly within thumb reach of the active card deck.",
+      "Engineered end-to-end with Expo, NativeWind, and Zustand, the experience pairs OLED-black financial clarity with ISO ID-1 card proportions, deterministic optimistic updates, and seamless parity across iOS, Android, and Web.",
+    ],
+    problemContext:
+      "Cardholders need a unified, distraction-free wallet to issue virtual cards, reveal sensitive credentials safely, enforce per-channel spend rules, and audit cashflow without navigating bloated banking menus.",
+    hmwQuestion:
+      "How might we design a tactile, zero-clutter card wallet that surfaces real-time security toggles, limit telemetry, and instant card actions right at the point of spend?",
     problemStatement:
       "Traditional banking apps bury essential card controls—freezing cards, checking CVVs, and monitoring category burn—deep inside cluttered settings menus.",
     uxSolution:
       "KYRO surfaces an interactive card deck and quick-action command bar on the home canvas, backed by glassmorphic modals, tactile PIN workflows, and dual Dark Obsidian / Light Slate themes.",
+    competitors: [
+      {
+        name: "Legacy Banking Apps",
+        iconKind: "bank",
+        strengths: [
+          "Regulated custody and direct checking or settlement accounts.",
+          "Deep multi-year statement archives for compliance and tax verification.",
+        ],
+        opportunities: [
+          "Surface instant freeze and virtual card actions on the home deck.",
+          "Replace dense statement PDFs with visual category burn telemetry.",
+        ],
+        weaknesses: [
+          "Card freeze, PIN, and channel controls buried inside nested menus.",
+          "Repeated re-authentication friction just to copy virtual card digits.",
+        ],
+        threats: [
+          "Focused neobank wallets capturing everyday tap-to-pay mindshare.",
+          "Users routing daily spend through agile virtual card wrappers.",
+        ],
+        summary:
+          "Incumbent banking apps prioritize institutional depth over everyday speed. While trusted for core deposits, friction around quick card locks, channel toggles, and visual card differentiation pushes users toward dedicated wallets for daily transactions.",
+      },
+      {
+        name: "Standalone Spend Trackers",
+        iconKind: "tracker",
+        strengths: [
+          "Clear monthly category charts and budget threshold notifications.",
+          "Lightweight onboarding focused strictly on cashflow awareness.",
+        ],
+        opportunities: [
+          "Pair real-time spend analytics with direct card-level enforcement.",
+          "Unify Money In / Money Out metrics alongside card PIN and freeze controls.",
+        ],
+        weaknesses: [
+          "Read-only visibility with no ability to freeze or provision virtual cards.",
+          "Relies on delayed SMS parsing or fragile bank aggregator syncs.",
+        ],
+        threats: [
+          "Native wallet telemetry making passive budget apps redundant.",
+          "Strict open-banking token expiries interrupting transaction updates.",
+        ],
+        summary:
+          "Expense trackers solve passive visibility well, clarifying where money went at month end. Separating insights from execution, however, forces users to switch apps whenever they need to lock a channel, reveal a CVV, or adjust limits.",
+      },
+    ],
     repoUrl: "https://github.com/architect4182/KYRO",
     liveUrl: "https://kyro-liard.vercel.app",
     accentHex: "#C4B5FD",
@@ -317,10 +386,65 @@ export const mobileApps: MobileAppProject[] = [
     filterCategories: ["Consumer", "iOS & Android", "Expo"],
     summary:
       "A crisp botanical-emerald food delivery experience built with Expo Router and React Native Reanimated—featuring visual discovery filters, deep dish customization, coupon checkout, and 4-stage live order tracking.",
+    backgroundParagraphs: [
+      "Ordering dinner after a long day shouldn't feel like navigating a flashing ad board. Across mainstream delivery apps, stacked promo popups, autoplay banners, and late-stage fee reveals turn a five-minute meal choice into decision fatigue.",
+      "Crave was crafted around botanical calm and checkout honesty. High-resolution photography leads the canvas over serene mint-tinted surfaces, while dietary filters, portion sizing, and stacked add-ons compute unit pricing live before the basket opens.",
+      "Built on Expo Router's typed navigation graph and React Native Reanimated, Crave extends that composure through fulfillment—turning anxious waiting into a clear four-stage delivery timeline with live courier ETAs anchored right on the home screen.",
+    ],
+    problemContext:
+      "Hungry diners need a serene, predictable ordering platform to filter kitchens by dietary preference, customize portions without hidden markups, validate coupons inline, and follow live courier milestones.",
+    hmwQuestion:
+      "How might we design an unhurried mobile delivery experience that balances rich culinary discovery with transparent bill calculation and reassuring real-time tracking?",
     problemStatement:
       "Food ordering flows frequently overwhelm diners with dense menus, opaque delivery fees, and clunky customization sheets that stall checkout conversion.",
     uxSolution:
       "Crave structures discovery around calm botanical surfaces, dietary color cues, live unit-price customization, transparent bill breakdowns, and an encouraging 4-stage courier timeline.",
+    competitors: [
+      {
+        name: "Mega Delivery Marketplaces",
+        iconKind: "marketplace",
+        strengths: [
+          "Broad local kitchen inventory and dense courier dispatch fleets.",
+          "Familiar saved checkout rails and live street-map ETA views.",
+        ],
+        opportunities: [
+          "Calm discovery surfaces around pure veg, fast, and top-rated pills.",
+          "Display net coupon savings and taxes transparently inside the basket.",
+        ],
+        weaknesses: [
+          "Heavy promotional clutter and urgency badges fatigue repeat users.",
+          "Unexpected packaging and platform fees revealed only on final pay.",
+        ],
+        threats: [
+          "Checkout drop-offs triggered by late-stage fee surprises.",
+          "Notification fatigue pushing diners toward simpler ordering flows.",
+        ],
+        summary:
+          "Large aggregators lead on logistics scale, yet crowd every screen with competing promos and upsell drawers. Simplifying kitchen cards, dietary pills, and itemized basket clarity noticeably reduces hesitation at checkout.",
+      },
+      {
+        name: "Direct Kitchen Web Portals",
+        iconKind: "storefront",
+        strengths: [
+          "No third-party menu markups and direct neighborhood loyalty.",
+          "Strong single-restaurant branding and curated tasting notes.",
+        ],
+        opportunities: [
+          "Bring native bottom-sheet customization and quick add-to-cart polish.",
+          "Provide a visual 4-step milestone timeline instead of basic SMS links.",
+        ],
+        weaknesses: [
+          "Browser checkout forms feel rigid and repetitive across mobile screens.",
+          "Limited visibility once food leaves the pass for delivery.",
+        ],
+        threats: [
+          "Diners defaulting back to aggregated wallets for saved addresses.",
+          "Lack of unified reorder history reducing repeat order velocity.",
+        ],
+        summary:
+          "Direct kitchen portals preserve authentic storytelling and fair pricing, yet suffer from mobile web friction and sparse post-order feedback. Crave unites that editorial warmth with native gesture speed, saved address switching, and instant basket reorder.",
+      },
+    ],
     repoUrl: "https://github.com/architect4182/Crave",
     liveUrl: "https://crave-chay19.vercel.app",
     accentHex: "#218C5A",

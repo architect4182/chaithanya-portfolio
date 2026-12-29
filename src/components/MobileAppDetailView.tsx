@@ -8,13 +8,74 @@ import FloatingDock from "./FloatingDock";
 import Footer from "./Footer";
 import MobileDeviceFrame from "./MobileDeviceFrame";
 import CravePromoReel from "./CravePromoReel";
-import KyroPromoReel from "./KyroPromoReel";
 import CaseStudyAllScreens from "./CaseStudyAllScreens";
+import MobileFlowDiagram from "./MobileFlowDiagram";
 import type { MobileAppProject } from "@/data/mobileApps";
 
 interface MobileAppDetailViewProps {
   app: MobileAppProject;
   nextApp: MobileAppProject;
+}
+
+function CompetitorBadgeIcon({
+  kind,
+}: {
+  kind: "bank" | "tracker" | "marketplace" | "storefront";
+}) {
+  if (kind === "bank") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M3 10h18M5 10v8M10 10v8M14 10v8M19 10v8M2 20h20M12 3L3 8h18L12 3z"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (kind === "tracker") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M4 18V6M4 18h16M8 14l3-4 4 2 4-5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.9"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  if (kind === "marketplace") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path
+          d="M6 8h12l1.2 11a1.5 1.5 0 0 1-1.5 1.6H6.3A1.5 1.5 0 0 1 4.8 19L6 8zm3-1a3 3 0 0 1 6 0"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
+      </svg>
+    );
+  }
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M4 10l1.4-5h13.2L20 10M5 10v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9M9 20v-5h6v5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
 }
 
 function getContrastInk(hex: string): "#111111" | "#ffffff" {
@@ -79,26 +140,13 @@ export default function MobileAppDetailView({
   app,
   nextApp,
 }: MobileAppDetailViewProps) {
-  const [activeSection, setActiveSection] = useState<string>("All");
   const [activeScreenId, setActiveScreenId] = useState(app.screens[0].id);
   const [screenDirection, setScreenDirection] = useState<1 | -1>(1);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
-  const sections = Array.from(
-    new Set(app.screens.map((s) => s.section).filter((s): s is string => Boolean(s)))
-  );
-  const hasSectionFilters = sections.length > 1;
-
-  const filteredScreens =
-    activeSection === "All"
-      ? app.screens
-      : app.screens.filter((s) => s.section === activeSection);
-
   const activeScreen =
-    filteredScreens.find((s) => s.id === activeScreenId) ??
-    filteredScreens[0] ??
-    app.screens[0];
+    app.screens.find((s) => s.id === activeScreenId) ?? app.screens[0];
   const isHomeTab = activeScreen.id === app.screens[0].id;
   const activeScreenshotSrc =
     activeScreen.screenshotSrc ?? (isHomeTab ? app.homeScreenshotSrc : undefined);
@@ -111,20 +159,6 @@ export default function MobileAppDetailView({
     const nextIdx = app.screens.findIndex((s) => s.id === nextId);
     setScreenDirection(nextIdx >= prevIdx ? 1 : -1);
     setActiveScreenId(nextId);
-  };
-
-  const handleSelectSection = (section: string) => {
-    setActiveSection(section);
-    const matches =
-      section === "All"
-        ? app.screens
-        : app.screens.filter((s) => s.section === section);
-    if (matches.length > 0 && !matches.some((s) => s.id === activeScreenId)) {
-      const prevIdx = app.screens.findIndex((s) => s.id === activeScreenId);
-      const nextIdx = app.screens.findIndex((s) => s.id === matches[0].id);
-      setScreenDirection(nextIdx >= prevIdx ? 1 : -1);
-      setActiveScreenId(matches[0].id);
-    }
   };
 
   const platformsLine =
@@ -165,7 +199,7 @@ export default function MobileAppDetailView({
       <main className="cs-main">
         <nav className="cs-nav" aria-label="Case study breadcrumb">
           <Link href="/mobile-apps">← Back</Link>
-          <span>Case study {app.index}</span>
+          <span>Case study</span>
         </nav>
 
         <header className="cs-hero v">
@@ -209,7 +243,14 @@ export default function MobileAppDetailView({
           ))}
         </div>
 
-        <div className="g g2">
+        <section className="cs-hmw" aria-label="Problem statement and How Might We framing">
+          <p className="cs-hmw-context">{app.problemContext}</p>
+          <blockquote className="cs-hmw-quote">
+            &ldquo;{app.hmwQuestion}&rdquo;
+          </blockquote>
+        </section>
+
+        <div className="g g2 cs-challenge-grid">
           <div className="card big">
             <h2>The challenge</h2>
             <p>{app.problemStatement}</p>
@@ -220,50 +261,10 @@ export default function MobileAppDetailView({
           </div>
         </div>
 
-        <p className="chips">
-          {app.techStack.map((tech) => (
-            <span key={tech}>{tech}</span>
-          ))}
-        </p>
-
-        <h2>Interface and experience</h2>
-        <div className="ex">
-          {app.bentoPillars.map((pillar) => (
-            <article key={pillar.title} tabIndex={0}>
-              <h3>{pillar.title}</h3>
-              <p>{pillar.detail}</p>
-            </article>
-          ))}
-        </div>
-
         <h2 id="screen-by-screen">Screen by screen</h2>
-        {hasSectionFilters && (
-          <div className="tabs cs-section-filters" role="group" aria-label="Filter screens by flow section">
-            <button
-              type="button"
-              aria-pressed={activeSection === "All"}
-              onClick={() => handleSelectSection("All")}
-            >
-              All ({app.screens.length})
-            </button>
-            {sections.map((section) => {
-              const count = app.screens.filter((s) => s.section === section).length;
-              return (
-                <button
-                  key={section}
-                  type="button"
-                  aria-pressed={activeSection === section}
-                  onClick={() => handleSelectSection(section)}
-                >
-                  {section} ({count})
-                </button>
-              );
-            })}
-          </div>
-        )}
 
         <div className="tabs" role="tablist" aria-label={`${app.name} screens`}>
-          {filteredScreens.map((screen) => {
+          {app.screens.map((screen) => {
             const isActive = screen.id === activeScreen.id;
             return (
               <button
@@ -353,7 +354,117 @@ export default function MobileAppDetailView({
           </AnimatePresence>
         </div>
 
-        {app.slug === "crave" ? <CravePromoReel /> : <KyroPromoReel />}
+        <h2>
+          {app.slug === "kyro"
+            ? "From open to audit"
+            : "From craving to doorstep"}
+        </h2>
+        <MobileFlowDiagram app={app} />
+
+        {app.slug === "crave" && <CravePromoReel />}
+
+        <h2>Interface and experience</h2>
+        <div className="ex">
+          {app.bentoPillars.map((pillar) => (
+            <article key={pillar.title} tabIndex={0}>
+              <h3>{pillar.title}</h3>
+              <p>{pillar.detail}</p>
+            </article>
+          ))}
+        </div>
+
+        <section className="cs-swot-section" aria-labelledby="cs-swot-heading">
+          <h2 id="cs-swot-heading">Research: Competitive &amp; SWOT analyses</h2>
+          <div className="cs-swot-grid">
+            {app.competitors.map((comp) => (
+              <article key={comp.name} className="cs-swot-col">
+                <div className="cs-swot-icon">
+                  <CompetitorBadgeIcon kind={comp.iconKind} />
+                </div>
+
+                <div className="cs-swot-matrix">
+                  <div className="cs-swot-cell">
+                    <div className="cs-swot-cell-head">Strengths</div>
+                    <ul>
+                      {comp.strengths.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="cs-swot-cell">
+                    <div className="cs-swot-cell-head">Opportunities</div>
+                    <ul>
+                      {comp.opportunities.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="cs-swot-cell">
+                    <div className="cs-swot-cell-head">Weaknesses</div>
+                    <ul>
+                      {comp.weaknesses.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="cs-swot-cell">
+                    <div className="cs-swot-cell-head">Threats</div>
+                    <ul>
+                      {comp.threats.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                <h3 className="cs-swot-name">{comp.name}</h3>
+                <p className="cs-swot-summary">{comp.summary}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="cs-story" aria-labelledby="cs-story-heading">
+          <h2 id="cs-story-heading">Project background</h2>
+          <div className="cs-story-body">
+            {app.backgroundParagraphs.map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
+        </section>
+
+        <h2>User journey</h2>
+        <ol className="g g4">
+          {app.userFlow.map((node) => (
+            <li key={node.step}>
+              <h3>{node.title}</h3>
+              <p className="m">{node.detail}</p>
+            </li>
+          ))}
+        </ol>
+
+        <h2>What people say about the UI</h2>
+        <div className="g g3">
+          {app.reviews.map((review) => (
+            <figure key={review.author} className="card">
+              <div className="st" aria-label="5 out of 5 stars">
+                ★★★★★
+              </div>
+              <blockquote>&ldquo;{review.quote}&rdquo;</blockquote>
+              <figcaption>
+                <b>{review.author}</b>
+                <span className="m">{review.role}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+
+        <h2>Built with</h2>
+        <p className="chips">
+          {app.techStack.map((tech) => (
+            <span key={tech}>{tech}</span>
+          ))}
+        </p>
 
         <h2>Colour</h2>
         <p className="m" aria-live="polite">
@@ -404,36 +515,6 @@ export default function MobileAppDetailView({
             </div>
           );
         })}
-
-        <h2>
-          {app.slug === "kyro"
-            ? "From open to audit"
-            : "From craving to doorstep"}
-        </h2>
-        <ol className="g g4">
-          {app.userFlow.map((node) => (
-            <li key={node.step}>
-              <h3>{node.title}</h3>
-              <p className="m">{node.detail}</p>
-            </li>
-          ))}
-        </ol>
-
-        <h2>What people say about the UI</h2>
-        <div className="g g3">
-          {app.reviews.map((review) => (
-            <figure key={review.author} className="card">
-              <div className="st" aria-label="5 out of 5 stars">
-                ★★★★★
-              </div>
-              <blockquote>&ldquo;{review.quote}&rdquo;</blockquote>
-              <figcaption>
-                <b>{review.author}</b>
-                <span className="m">{review.role}</span>
-              </figcaption>
-            </figure>
-          ))}
-        </div>
 
         {capturedScreens.length > 1 && (
           <CaseStudyAllScreens appName={app.name} screens={capturedScreens} />
