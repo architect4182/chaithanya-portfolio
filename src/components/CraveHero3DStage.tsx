@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import type { CSSProperties } from "react";
 import type { AppScreenSpec, MobileAppProject } from "@/data/mobileApps";
 
@@ -101,41 +100,6 @@ export default function CraveHero3DStage({
   slug,
   screens,
 }: CraveHero3DStageProps) {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const worldRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const stage = stageRef.current;
-    const world = worldRef.current;
-    const hero = stage?.closest(".cs-hero-3d") as HTMLElement | null;
-    if (!stage || !world || !hero) return;
-
-    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-    if (reducedMotion.matches) return;
-
-    const onPointerMove = (e: PointerEvent) => {
-      if (e.pointerType !== "mouse") return;
-      const rect = hero.getBoundingClientRect();
-      const nx = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
-      const ny = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-      const rotY = nx * 9;
-      const rotX = -ny * 6;
-      world.style.transform = `rotateX(${rotX.toFixed(2)}deg) rotateY(${rotY.toFixed(2)}deg)`;
-    };
-
-    const onPointerLeave = () => {
-      world.style.transform = "";
-    };
-
-    hero.addEventListener("pointermove", onPointerMove);
-    hero.addEventListener("pointerleave", onPointerLeave);
-
-    return () => {
-      hero.removeEventListener("pointermove", onPointerMove);
-      hero.removeEventListener("pointerleave", onPointerLeave);
-    };
-  }, []);
-
   const order = STAGE_SCREEN_ORDER[slug] ?? screens.map((_, idx) => idx);
   const visibleLayers = order
     .slice(0, FLOATING_LAYERS.length)
@@ -149,8 +113,8 @@ export default function CraveHero3DStage({
     );
 
   return (
-    <div ref={stageRef} className="cs-hero-stage" aria-hidden="true">
-      <div ref={worldRef} className="cs-hero-world">
+    <div className="cs-hero-stage" aria-hidden="true">
+      <div className="cs-hero-world">
         {visibleLayers.map((layer) => {
           const style = {
             "--x": layer.x,

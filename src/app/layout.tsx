@@ -85,12 +85,12 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${sora.variable} ${spaceGrotesk.variable} ${mulish.variable} ${instrumentSans.variable} ${sourceCodePro.variable} ${bricolage.variable}`}
+      className={`theme-light ${geistSans.variable} ${geistMono.variable} ${outfit.variable} ${sora.variable} ${spaceGrotesk.variable} ${mulish.variable} ${instrumentSans.variable} ${sourceCodePro.variable} ${bricolage.variable}`}
     >
       <head>
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(localStorage.getItem("portfolio-theme")==="light"){document.documentElement.classList.add("theme-light")}}catch(e){}`,
+            __html: `try{if(localStorage.getItem("portfolio-theme")==="dark"){document.documentElement.classList.remove("theme-light")}}catch(e){}`,
           }}
         />
         <link rel="preconnect" href="https://res.cloudinary.com" crossOrigin="anonymous" />

@@ -10,6 +10,7 @@ import CravePromoReel from "./CravePromoReel";
 import CaseStudyAllScreens from "./CaseStudyAllScreens";
 import CaseStudyScreenByScreen from "./CaseStudyScreenByScreen";
 import CraveHero3DStage from "./CraveHero3DStage";
+import CaseStudyScrollTop from "./CaseStudyScrollTop";
 import MobileFlowDiagram from "./MobileFlowDiagram";
 import type { MobileAppProject } from "@/data/mobileApps";
 
@@ -176,6 +177,7 @@ export default function MobileAppDetailView({
       }
     >
       <FloatingDock />
+      <CaseStudyScrollTop />
       <div className="projects-nav-container">
         <Navbar />
       </div>

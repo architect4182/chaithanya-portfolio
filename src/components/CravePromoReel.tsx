@@ -133,6 +133,12 @@ export default function CravePromoReel() {
     gsap.set(bars, { scaleX: (i) => (i < next ? 1 : 0) });
 
     const q = gsap.utils.selector(activeScene);
+    const animTargets = q(
+      ".l, .crave-r-logo, .crave-r-sub, .crave-r-fast, .crave-r-tape, .crave-r-tape div, .crave-r-ask, .crave-r-kit, .crave-r-dish, .crave-r-dish img, .crave-r-dish figcaption, .crave-r-big, .crave-r-s2 p, .crave-r-s2 h4, .crave-r-coupon, .crave-r-cta, .crave-r-s3 h4, .crave-r-tk, .crave-r-end"
+    );
+    gsap.killTweensOf(animTargets);
+    gsap.set(animTargets, { clearProps: "transform,opacity,clipPath" });
+
     const tl = gsap.timeline({
       onComplete: () => {
         if (!pausedRef.current) {
@@ -169,18 +175,18 @@ export default function CravePromoReel() {
       tl.from(
         q(".l"),
         {
-          yPercent: -160,
-          rotation: () => gsap.utils.random(-30, 30),
-          stagger: 0.08,
+          yPercent: -120,
+          rotation: () => gsap.utils.random(-24, 24),
+          stagger: 0.06,
           ease: "bounce.out",
-          duration: 0.9,
+          duration: 0.85,
         },
         0
       )
-        .from(q(".crave-r-logo"), { scale: 0, rotation: -180 }, 0.6)
-        .from(q(".crave-r-sub, .crave-r-fast"), { y: 40, opacity: 0, stagger: 0.2 }, 0.9)
-        .from(q(".crave-r-tape"), { x: -480, duration: 0.7 }, 0.7)
-        .fromTo(q(".crave-r-tape div"), { x: 0 }, { x: -220, duration: 3, ease: "none" }, 0.5);
+        .from(q(".crave-r-logo"), { scale: 0, rotation: -180, duration: 0.7 }, 0.2)
+        .from(q(".crave-r-sub, .crave-r-fast"), { y: 32, opacity: 0, stagger: 0.14 }, 0.35)
+        .from(q(".crave-r-tape"), { x: -480, duration: 0.65 }, 0.3)
+        .fromTo(q(".crave-r-tape div"), { x: 0 }, { x: -220, duration: 3, ease: "none" }, 0.3);
     } else if (next === 1) {
       tl.from(q(".crave-r-ask"), { y: -30, opacity: 0 }, 0.1).from(
         q(".crave-r-kit"),
@@ -257,23 +263,26 @@ export default function CravePromoReel() {
       };
       move();
 
-      tl.from(q("h4"), { x: -60, opacity: 0 }, 0)
+      tl.from(q("h4"), { x: -48, opacity: 0, duration: 0.6 }, 0)
         .from(
           q(".crave-r-tk"),
           {
-            yPercent: -40,
+            yPercent: -35,
             clipPath: "inset(0 0 100% 0)",
-            duration: 1.1,
+            duration: 0.9,
             ease: "steps(14)",
           },
-          0.3
+          0.15
         )
-        .to(tracker, { v: 0.75, duration: 2.8, ease: "power1.inOut", onUpdate: move }, 1.4)
-        .from(q(".crave-r-end"), { y: 40, opacity: 0 }, 1.6);
+        .to(tracker, { v: 0.75, duration: 2.8, ease: "power1.inOut", onUpdate: move }, 0.9)
+        .from(q(".crave-r-end"), { y: 32, opacity: 0, duration: 0.6 }, 0.7);
     }
 
     if (pausedRef.current) {
-      tl.progress(0.8).pause();
+      if (next === 2 && numRef.current) {
+        numRef.current.textContent = "30";
+      }
+      tl.progress(0.85).pause();
     }
   }, []);
 
@@ -380,6 +389,16 @@ export default function CravePromoReel() {
     showScene(0);
     return () => {
       tlRef.current?.kill();
+      tlRef.current = null;
+      const scenes = sceneRefs.current.filter(Boolean) as HTMLElement[];
+      scenes.forEach((scene) => {
+        const q = gsap.utils.selector(scene);
+        const targets = q(
+          ".l, .crave-r-logo, .crave-r-sub, .crave-r-fast, .crave-r-tape, .crave-r-tape div, .crave-r-ask, .crave-r-kit, .crave-r-dish, .crave-r-dish img, .crave-r-dish figcaption, .crave-r-big, .crave-r-s2 p, .crave-r-s2 h4, .crave-r-coupon, .crave-r-cta, .crave-r-s3 h4, .crave-r-tk, .crave-r-end"
+        );
+        gsap.killTweensOf(targets);
+        gsap.set(targets, { clearProps: "transform,opacity,clipPath" });
+      });
     };
   }, [showScene]);
 
