@@ -20,7 +20,7 @@ export default function CaseStudyScreenByScreen({
 }: CaseStudyScreenByScreenProps) {
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
-  const [isStickyMode, setIsStickyMode] = useState(true);
+  const [isStickyMode, setIsStickyMode] = useState(false);
 
   const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
@@ -41,17 +41,21 @@ export default function CaseStudyScreenByScreen({
 
     mm.add(
       {
-        desktop: "(min-width: 851px) and (prefers-reduced-motion: no-preference)",
-        mobile: "(max-width: 850px) and (prefers-reduced-motion: no-preference)",
-        reduced: "(prefers-reduced-motion: reduce)",
+        desktop:
+          "(min-width: 901px) and (min-height: 680px) and (prefers-reduced-motion: no-preference)",
+        mobile:
+          "(max-width: 900px), (max-height: 679px), (prefers-reduced-motion: reduce)",
       },
       (context) => {
-        const { reduced } = context.conditions ?? {};
+        const { desktop } = context.conditions ?? {};
 
-        if (reduced) {
+        if (!desktop) {
           setIsStickyMode(false);
           scrollTriggerRef.current = null;
-          card.style.setProperty("--scr-progress", "0");
+          card.style.setProperty(
+            "--scr-progress",
+            ((activeIdxRef.current + 1) / screens.length).toFixed(4)
+          );
           return;
         }
 
@@ -143,6 +147,12 @@ export default function CaseStudyScreenByScreen({
       setDirection(clamped >= activeIdxRef.current ? 1 : -1);
       activeIdxRef.current = clamped;
       setActiveIndex(clamped);
+    }
+    if (cardRef.current) {
+      cardRef.current.style.setProperty(
+        "--scr-progress",
+        ((clamped + 1) / screens.length).toFixed(4)
+      );
     }
   };
 

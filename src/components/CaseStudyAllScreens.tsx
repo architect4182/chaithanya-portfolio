@@ -113,8 +113,8 @@ export default function CaseStudyAllScreens({
 
     mm.add(
       {
-        motion: "(prefers-reduced-motion: no-preference)",
-        reduced: "(prefers-reduced-motion: reduce)",
+        motion: "(min-height: 580px) and (prefers-reduced-motion: no-preference)",
+        reduced: "(max-height: 579px), (prefers-reduced-motion: reduce)",
       },
       (context) => {
         const { reduced } = context.conditions ?? {};

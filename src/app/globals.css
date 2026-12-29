@@ -1901,31 +1901,34 @@ body {
     display: inline-block;
     width: fit-content;
     max-width: 100%;
-    padding: 5px;
-    border-radius: 15.5% / 7.2%;
+    padding: 3px;
+    border-radius: 15.6% / 7.2%;
     background: linear-gradient(
-        145deg,
-        #70747f 0%,
-        #32353d 24%,
-        #15171c 50%,
-        #444853 76%,
-        #22242b 100%
+        135deg,
+        #eceff4 0%,
+        #a5abb8 18%,
+        #4e535e 42%,
+        #c5cbd6 62%,
+        #5a606c 84%,
+        #cfd4de 100%
     );
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.48),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.72),
-        0 0 0 1px rgba(255, 255, 255, 0.16),
-        0 24px 48px -12px rgba(0, 0, 0, 0.65);
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.85),
+        inset 0 -1px 0.5px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(0, 0, 0, 0.42),
+        0 26px 52px -12px rgba(0, 0, 0, 0.58);
     box-sizing: border-box;
     flex-shrink: 0;
 }
 
 .iphone-18-pm-inner {
     position: relative;
-    border-radius: 13.5% / 6.3%;
-    padding: 3px;
-    background: #040406;
-    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+    border-radius: 14.1% / 6.5%;
+    padding: 5px;
+    background: #0a0a0d;
+    box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.14),
+        0 0 0 0.5px rgba(0, 0, 0, 0.75);
     overflow: hidden;
 }
 
@@ -1933,49 +1936,50 @@ body {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 12.2% / 5.7%;
+    border-radius: 11.4% / 5.25%;
 }
 
 .iphone-18-pm-btn {
     position: absolute;
     pointer-events: none;
-    background: linear-gradient(90deg, #626671, #272930);
+    background: linear-gradient(180deg, #f3f4f6 0%, #9ca3af 52%, #525762 100%);
+    box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.45);
     border-radius: 2px;
     z-index: 0;
 }
 
 .iphone-18-pm-action {
-    left: -2.5px;
+    left: -3px;
     top: 15%;
-    width: 2.5px;
+    width: 3px;
     height: 4.4%;
 }
 
 .iphone-18-pm-vol-up {
-    left: -2.5px;
+    left: -3px;
     top: 22.5%;
-    width: 2.5px;
+    width: 3px;
     height: 7.4%;
 }
 
 .iphone-18-pm-vol-down {
-    left: -2.5px;
+    left: -3px;
     top: 32%;
-    width: 2.5px;
+    width: 3px;
     height: 7.4%;
 }
 
 .iphone-18-pm-power {
-    right: -2.5px;
+    right: -3px;
     top: 24.5%;
-    width: 2.5px;
+    width: 3px;
     height: 11%;
 }
 
 .iphone-18-pm-camera {
-    right: -2.5px;
+    right: -3px;
     top: 56%;
-    width: 2.5px;
+    width: 3px;
     height: 6.8%;
 }
 
@@ -2490,25 +2494,25 @@ body {
 
 .cs-main .cs-hero.cs-hero-3d .cs-hero-f .iphone-18-pm-hero {
     width: var(--w);
-    padding: 4px;
+    padding: 2.5px;
     filter: brightness(var(--b)) blur(var(--bl));
     box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.42),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.7),
-        0 0 0 1px rgba(255, 255, 255, 0.14),
-        0 34px 64px rgba(0, 0, 0, 0.66);
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.78),
+        inset 0 -1px 0.5px rgba(0, 0, 0, 0.55),
+        0 0 0 1px rgba(0, 0, 0, 0.42),
+        0 32px 60px rgba(0, 0, 0, 0.62);
     animation: cs-hero-float 7s ease-in-out infinite;
     animation-delay: var(--d);
 }
 
 .cs-main .cs-hero.cs-hero-3d .cs-hero-f .iphone-18-pm-hero .iphone-18-pm-inner {
-    padding: 2px;
+    padding: 3.5px;
 }
 
 .cs-main .cs-hero.cs-hero-3d .cs-hero-f .iphone-18-pm-hero .iphone-18-pm-screen {
     width: 100%;
     height: auto;
-    border-radius: 12.2% / 5.7%;
+    border-radius: 11.4% / 5.25%;
 }
 
 .cs-main .cs-hero.cs-hero-3d .cs-hero-f:nth-child(n + 4) .iphone-18-pm-hero {
@@ -2592,11 +2596,11 @@ body {
     }
 
     .cs-main .cs-hero.cs-hero-3d .cs-hero-stage {
-        height: 335px;
+        height: 375px;
     }
 
     .cs-main .cs-hero.cs-hero-3d .cs-hero-world {
-        transform: scale(0.54);
+        transform: scale(0.52);
     }
 }
 
@@ -2853,12 +2857,23 @@ body {
 .cs-main .scr.cs-scr-managed .ph {
     width: clamp(200px, 19vw, 256px);
     height: auto;
-    border-radius: 12.2% / 5.7%;
+    border-radius: 11.4% / 5.25%;
 }
 
-@media (max-width: 850px) {
+@media (max-width: 900px) {
+    .cs-main .cs-scr-section {
+        margin-top: 64px;
+    }
+
+    .cs-main .cs-scr-section.is-sticky {
+        height: auto;
+    }
+
     .cs-main .cs-scr-section.is-sticky .cs-scr-sticky {
-        padding: 48px 0 82px;
+        position: relative;
+        height: auto;
+        padding: 0;
+        overflow: visible;
     }
 
     .cs-main .cs-scr-tabs {
@@ -2873,19 +2888,32 @@ body {
     }
 
     .cs-main .scr.cs-scr-managed {
+        flex-direction: column;
+        align-items: stretch;
         min-height: 0;
-        padding: 20px;
-        gap: 16px;
+        padding: 24px 20px;
+        gap: 24px;
+    }
+
+    .cs-main .scr>.cs-scr-copy {
+        flex: none;
+        width: 100%;
+    }
+
+    .cs-main .scr>.cs-scr-media {
+        width: 100%;
+        display: flex;
+        justify-content: center;
     }
 
     .cs-main .scr.cs-scr-managed .ph {
-        width: auto;
-        height: min(31svh, 280px);
+        width: min(232px, 66vw);
+        height: auto;
     }
 }
 
 @media (prefers-reduced-motion: reduce),
-(max-height: 620px) {
+(max-height: 679px) {
     .cs-main .cs-scr-section.is-sticky {
         height: auto;
     }
@@ -2894,6 +2922,7 @@ body {
         position: relative;
         height: auto;
         padding: 0;
+        overflow: visible;
     }
 }
 
@@ -3633,7 +3662,7 @@ body {
     display: block;
     height: min(54svh, 500px);
     width: auto;
-    border-radius: 12.2% / 5.7%;
+    border-radius: 11.4% / 5.25%;
 }
 
 .cs-main .cs-all-caption {
@@ -3647,25 +3676,30 @@ body {
 
 @media (max-width: 700px) {
     .cs-main .cs-all-pin {
-        gap: 16px;
-        padding: 60px 0 84px;
+        gap: 12px;
+        padding: 28px 0 78px;
     }
 
     .cs-main .cs-all-header {
-        padding: 0 20px;
+        padding: 0 18px;
+        gap: 10px;
+    }
+
+    .cs-main .cs-all-header h2 {
+        font-size: clamp(28px, 7.5vw, 42px);
     }
 
     .cs-main .cs-all-nav button {
-        font-size: 14px;
-        padding: 8px 14px;
+        font-size: 13.5px;
+        padding: 7px 13px;
     }
 
     .cs-main .cs-all-img {
-        height: min(44svh, 380px);
+        height: min(41svh, 350px);
     }
 
     .cs-main .cs-all-caption {
-        font-size: 15px;
+        font-size: 14.5px;
         margin-top: 10px;
     }
 }
@@ -3922,7 +3956,7 @@ body {
     display: block;
     width: 100%;
     height: auto;
-    border-radius: 12.2% / 5.7%;
+    border-radius: 11.4% / 5.25%;
 }
 
 .work .k {
@@ -4236,7 +4270,7 @@ body {
 .apps .iphone-18-pm-apps .iphone-18-pm-screen {
     width: 100%;
     height: auto;
-    border-radius: 12.2% / 5.7%;
+    border-radius: 11.4% / 5.25%;
 }
 
 .apps h2 {
@@ -5405,6 +5439,12 @@ html.theme-light .site-header-dark .half-theme-switch {
 @media (prefers-reduced-motion: reduce) {
     .half-theme-switch {
         transition: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-header nav {
+        gap: 11px;
     }
 }
 
@@ -7275,14 +7315,14 @@ html.theme-light .cs-scroll-top:focus-visible {
 
 @media (max-width: 680px) {
     .cs-scroll-top {
-        bottom: calc(4.4rem + env(safe-area-inset-bottom, 0px));
-        width: 42px;
-        height: 42px;
+        bottom: calc(4.2rem + env(safe-area-inset-bottom, 0px));
+        width: 38px;
+        height: 38px;
     }
 
     .cs-scroll-top svg {
-        width: 18px;
-        height: 18px;
+        width: 16px;
+        height: 16px;
     }
 }
 
