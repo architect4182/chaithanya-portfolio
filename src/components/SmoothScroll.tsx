@@ -167,7 +167,7 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
       // Featured web projects sticky stack
       revealEach(".web header", { y: 24, opacity: 0 }, "top 88%");
-      const stickyWeb = window.matchMedia("(min-width: 801px)").matches;
+      const stickyWeb = window.matchMedia("(min-width: 901px)").matches;
       gsap.utils.toArray<HTMLElement>(".web article").forEach((card, idx, all) => {
         const inner = Array.from(card.children) as HTMLElement[];
         if (inner.length) {
