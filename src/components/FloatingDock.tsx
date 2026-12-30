@@ -1,7 +1,28 @@
 "use client";
 
-import { useState, useEffect, useRef, Fragment } from "react";
+import { useState, useEffect, useRef, useSyncExternalStore, Fragment } from "react";
 import { usePathname } from "next/navigation";
+
+const THEME_STORAGE_KEY = "portfolio-theme";
+const THEME_EVENT = "portfolio-theme-change";
+
+function subscribeTheme(callback: () => void) {
+  window.addEventListener(THEME_EVENT, callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    window.removeEventListener(THEME_EVENT, callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getIsDarkSnapshot(): boolean {
+  if (typeof document === "undefined") return false;
+  return !document.documentElement.classList.contains("theme-light");
+}
+
+function getIsDarkServerSnapshot(): boolean {
+  return false;
+}
 
 interface DockItem {
   id: string;
@@ -120,7 +141,22 @@ export default function FloatingDock() {
   const [isPastHero, setIsPastHero] = useState(!isHomePage);
   const [isInContact, setIsInContact] = useState(false);
   const [isMorphing, setIsMorphing] = useState(false);
+  const isDark = useSyncExternalStore(
+    subscribeTheme,
+    getIsDarkSnapshot,
+    getIsDarkServerSnapshot
+  );
   const prevInContactRef = useRef(false);
+  const themeBtnRef = useRef<HTMLButtonElement>(null);
+  const fallbackTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (fallbackTimerRef.current !== null) {
+        window.clearTimeout(fallbackTimerRef.current);
+      }
+    };
+  }, []);
 
   useEffect(() => {
     if (prevInContactRef.current === isInContact) return;
@@ -183,6 +219,70 @@ export default function FloatingDock() {
     };
   }, [isHomePage]);
 
+  const toggleTheme = () => {
+    const nextDark = !isDark;
+    const applyTheme = () => {
+      document.documentElement.classList.toggle("theme-light", !nextDark);
+      try {
+        window.localStorage.setItem(THEME_STORAGE_KEY, nextDark ? "dark" : "light");
+      } catch {
+        // Ignore storage failures in restricted contexts
+      }
+      window.dispatchEvent(new CustomEvent(THEME_EVENT));
+    };
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const doc = document as Document & {
+      startViewTransition?: (cb: () => void) => { ready: Promise<void> };
+    };
+
+    if (!reduceMotion && typeof doc.startViewTransition === "function") {
+      const rect = themeBtnRef.current?.getBoundingClientRect();
+      const x = rect ? rect.left + rect.width / 2 : window.innerWidth / 2;
+      const y = rect ? rect.top + rect.height / 2 : window.innerHeight / 2;
+      const endRadius = Math.hypot(
+        Math.max(x, window.innerWidth - x),
+        Math.max(y, window.innerHeight - y)
+      );
+
+      const transition = doc.startViewTransition(() => {
+        applyTheme();
+      });
+
+      transition.ready
+        .then(() => {
+          document.documentElement.animate(
+            {
+              clipPath: [
+                `circle(0px at ${x}px ${y}px)`,
+                `circle(${endRadius}px at ${x}px ${y}px)`,
+              ],
+            },
+            {
+              duration: 580,
+              easing: "cubic-bezier(0.22, 1, 0.36, 1)",
+              pseudoElement: "::view-transition-new(root)",
+            }
+          );
+        })
+        .catch(() => {});
+      return;
+    }
+
+    if (!reduceMotion) {
+      document.documentElement.classList.add("theme-animating");
+      if (fallbackTimerRef.current !== null) {
+        window.clearTimeout(fallbackTimerRef.current);
+      }
+      fallbackTimerRef.current = window.setTimeout(() => {
+        document.documentElement.classList.remove("theme-animating");
+        fallbackTimerRef.current = null;
+      }, 520);
+    }
+
+    applyTheme();
+  };
+
   const isVisible = !isHomePage || isPastHero;
 
   return (
@@ -233,6 +333,40 @@ export default function FloatingDock() {
             </Fragment>
           );
         })}
+
+        <i
+          className={isInContact ? "sep is-hidden" : "sep"}
+          aria-hidden="true"
+        />
+        <button
+          ref={themeBtnRef}
+          type="button"
+          className={isInContact ? "dock-theme-btn is-hidden" : "dock-theme-btn"}
+          aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+          aria-pressed={isDark}
+          aria-hidden={isInContact || undefined}
+          tabIndex={!isVisible || isInContact ? -1 : undefined}
+          onClick={toggleTheme}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            className={isDark ? "dock-orb is-dark" : "dock-orb"}
+            aria-hidden="true"
+          >
+            <circle
+              cx="12"
+              cy="12"
+              r="9"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+            <path d="M12 3a9 9 0 0 0 0 18Z" fill="currentColor" />
+          </svg>
+          <span>{isDark ? "Light" : "Dark"}</span>
+        </button>
       </nav>
     </div>
   );

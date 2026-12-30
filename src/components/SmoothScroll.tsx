@@ -169,6 +169,8 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
 
       // Featured web projects sticky stack
       revealEach(".web header", { y: 24, opacity: 0 }, "top 88%");
+      // /motion-design page cards
+      revealBatch(".motion-page .motion-grid", ".motion-sample-card", 0.08, 28);
       const stickyWeb = window.matchMedia("(min-width: 901px)").matches;
       gsap.utils.toArray<HTMLElement>(".web article").forEach((card, idx, all) => {
         const inner = Array.from(card.children) as HTMLElement[];
@@ -215,11 +217,10 @@ export default function SmoothScroll({ children }: { children: React.ReactNode }
         "top 88%"
       );
 
-      // /projects page header & toolbar
-      revealBatch(".all", "h1, .bar", 0.1, 24);
+      // /projects page filter toolbar
+      revealEach(".all .bar", { y: 24, opacity: 0 }, "top 92%");
 
       // /mobile-apps showcase
-      revealEach(".apps h1", { y: 30, opacity: 0 }, "top 90%");
       gsap.utils.toArray<HTMLElement>(".apps article").forEach((article) => {
         const parts = gsap.utils.toArray<HTMLElement>(".stage, .info", article);
         if (parts.length) {

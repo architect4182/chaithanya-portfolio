@@ -12,6 +12,7 @@ interface NavbarProps {
 const PROJECT_OPTIONS = [
   { label: "Web", sub: "From pixels to platforms", href: "/projects" },
   { label: "Mobile", sub: "From pocket to platform", href: "/mobile-apps" },
+  { label: "Motion Design", sub: "Reels & interactive studies", href: "/motion-design" },
 ] as const;
 
 const THEME_STORAGE_KEY = "portfolio-theme";
