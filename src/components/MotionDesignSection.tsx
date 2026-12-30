@@ -310,13 +310,9 @@ export default function MotionDesignSection() {
       <div className="motion-work-grid">
         <div className="motion-work-col">
           <div className="motion-work-top">
-            <Link
-              href="/motion-design"
-              className="motion-work-beam"
-              aria-label="View motion design samples"
-            >
-              <i ref={beamCoreRef} aria-hidden="true" />
-            </Link>
+            <div className="motion-work-beam" aria-hidden="true">
+              <i ref={beamCoreRef} />
+            </div>
 
             <div className="motion-work-title">
               <Link ref={linkRef} href="/motion-design">
@@ -343,23 +339,20 @@ export default function MotionDesignSection() {
             </div>
           </div>
 
-          <Link
-            href="/motion-design"
-            className="motion-work-bars-link"
-            aria-label="Colour in motion showcase"
+          <div
+            ref={barsRef}
+            className="motion-work-bars"
+            role="img"
+            aria-label="Colour in motion"
           >
-            <div ref={barsRef} className="motion-work-bars" role="img" aria-label="Colour in motion">
-              {bars.map((bar) => (
-                <i key={bar.key} style={{ background: bar.color }} />
-              ))}
-            </div>
-          </Link>
+            {bars.map((bar) => (
+              <i key={bar.key} style={{ background: bar.color }} />
+            ))}
+          </div>
 
-          <Link
-            href="/motion-design"
+          <div
             className="motion-work-card motion-work-phones"
             style={{ aspectRatio: "681 / 257" }}
-            aria-label="Apple Universe motion showcase"
           >
             <video
               className="motion-card-media"
@@ -372,28 +365,24 @@ export default function MotionDesignSection() {
               preload="auto"
               suppressHydrationWarning
             />
-          </Link>
+          </div>
         </div>
 
         <div className="motion-work-col">
-          <Link
-            href="/motion-design"
+          <div
             className="motion-work-card motion-work-food"
             style={{ aspectRatio: "533 / 399" }}
-            aria-label="Crave food delivery motion study"
           >
             <img
               className="motion-card-media"
               src="https://res.cloudinary.com/difofj393/image/upload/v1797752509/crave-iphone16pro-home_xldpo4.png"
               alt="Food delivery app"
             />
-          </Link>
+          </div>
 
-          <Link
-            href="/motion-design"
+          <div
             className="motion-work-card motion-work-fashion"
             style={{ aspectRatio: "533 / 483" }}
-            aria-label="Figr interactive motion showcase"
           >
             <video
               className="motion-card-media"
@@ -406,7 +395,7 @@ export default function MotionDesignSection() {
               preload="auto"
               suppressHydrationWarning
             />
-          </Link>
+          </div>
         </div>
       </div>
     </section>

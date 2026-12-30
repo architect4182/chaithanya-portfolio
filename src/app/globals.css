@@ -4547,11 +4547,6 @@ html.theme-light .projects-fs-menu {
     stroke-dasharray: 1 1;
 }
 
-.motion-work-bars-link {
-    display: block;
-    text-decoration: none;
-}
-
 .motion-work-bars {
     display: flex;
     aspect-ratio: 719 / 404;
